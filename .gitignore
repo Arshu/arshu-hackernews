@@ -1,0 +1,20 @@
+# What a launch writes in this folder (the AST tools in ..\Tools work on it): session files, the cost log, the harness copies
+# of the skills, the defaults file, raw recordings. Only the GIFs and pages made from them are committed.
+.joint/
+.joint-cost/
+.claude/
+.agents/
+.pi/
+runJointLauncher.json
+JointCaptures/
+*.mkv
+
+# The tools themselves never live here (they are in ..\Tools); ignored in case a copy lands here.
+csharp/
+runJoint*AST*
+*.exe
+
+# joint-browser and joint-launcher come from the launcher's repository (hackernews.sh fetches them beside the skill); a
+# local copy (..\recordHackerNews.bat puts the fresh ones from ..\skills here) is never committed.
+skills/joint-browser/
+skills/joint-launcher/

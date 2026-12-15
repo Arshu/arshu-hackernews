@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>joint-hackernews: read Hacker News with your AI assistant</title>
+<meta name="description" content="Read Hacker News with your AI assistant beside you: topic groups, fast-rising stories, tidier threads and summaries when you ask. Read-only, free and open source (MIT).">
+<link rel="canonical" href="https://hackernews.arshucs.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="joint-hackernews: read Hacker News with your AI assistant">
+<meta property="og:description" content="Topic groups, fast-rising stories, tidier threads and summaries when you ask. It only reads: it never posts for you.">
+<meta property="og:url" content="https://hackernews.arshucs.com/">
+<meta property="og:image" content="https://hackernews.arshucs.com/assets/social-hn.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e8590c'/%3E%3Cpath d='M10 8l6 9 6-9M16 17v8' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f7f8fa; --surface: #ffffff; --ink: #16202c; --muted: #5b6775; --line: #dfe4ea;
+    --accent: #c2410c; --accent-ink: #ffffff; --code: #eef1f5; --radius: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f141a; --surface: #161d25; --ink: #e8edf3; --muted: #9aa7b5; --line: #26303b; --accent: #fb923c; --accent-ink: #1a0d04; --code: #1d2630; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .9em; background: var(--code); padding: .1em .35em; border-radius: 5px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 56px 0 28px; }
+  .kicker { text-transform: uppercase; letter-spacing: .08em; font-size: 13px; font-weight: 600; color: var(--accent); margin: 0 0 8px; }
+  h1 { font-size: clamp(30px, 4.6vw, 46px); line-height: 1.15; margin: 0 0 14px; text-wrap: balance; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 46em; margin: 0 0 24px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+  .btn.alt { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+  .hero { margin: 28px 0 0; }
+  h2 { font-size: 26px; margin: 44px 0 6px; }
+  .note { color: var(--muted); margin: 0 0 18px; max-width: 52em; }
+  .small { color: var(--muted); font-size: 14px; margin: -8px 0 18px; max-width: 60em; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 18px 0 0; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+  .card h3 { margin: 0 0 4px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  figure { margin: 0 0 30px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  figure img { display: block; width: 100%; height: auto; background: #fff; }
+  figcaption { padding: 12px 18px; font-size: 15px; color: var(--muted); border-top: 1px solid var(--line); }
+  figcaption strong { color: var(--ink); }
+  pre.cmd { margin: 0 0 12px; padding: 14px 16px; overflow-x: auto; background: var(--code); border: 1px solid var(--line); border-radius: var(--radius); font-size: 14px; line-height: 1.5; }
+  pre.cmd code { background: none; padding: 0; }
+  h3.sub { font-size: 18px; margin: 22px 0 6px; }
+  details.group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); margin: 0 0 12px; }
+  details.group > summary { cursor: pointer; padding: 12px 18px; }
+  details.group > summary span { color: var(--muted); }
+  details.group[open] > summary { border-bottom: 1px solid var(--line); }
+  details.group figure { margin: 16px; }
+  @media (max-width: 600px) {
+    header { padding: 32px 0 20px; }
+    .lead { font-size: 17px; }
+    details.group > summary { padding: 12px 14px; }
+    details.group figure { margin: 10px; }
+    figcaption { padding: 10px 12px; }
+    pre.cmd { font-size: 12.5px; }
+  }
+  footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 22px 0 40px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <p class="kicker">Active Browsing &middot; a skill for Arshu Launcher</p>
+  <h1>Read Hacker News with your AI assistant</h1>
+  <p class="lead">You browse Hacker News as usual. Your assistant sits beside you in its terminal, adds a few helpful things to the page and answers when you ask. It only reads: it never posts, replies or votes for you.</p>
+  <div class="row">
+    <a class="btn" href="#try-it">Try it</a>
+    <a class="btn alt" href="#see-it-run">See it run</a>
+    <a class="btn alt" href="https://github.com/Arshu/joint-hackernews">Source on GitHub</a>
+  </div>
+  <figure class="hero"><img src="assets/hn-5-grouping.gif" alt="The assistant's terminal on the left; on the right, the Hacker News front page grouped by topic" width="960" loading="lazy"><figcaption>The assistant on the left, Hacker News on the right, sorted into your topics.</figcaption></figure>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>What you get</h2>
+    <div class="cards">
+      <div class="card"><h3>A calmer front page</h3><p>Topic groups, badges for fast-rising stories and well-known submitters, and the stories you have opened dimmed.</p></div>
+      <div class="card"><h3>Easier threads</h3><p>Indent guides, the poster highlighted, a summary of the main positions, and noisy comments folded away.</p></div>
+      <div class="card"><h3>Yours to keep</h3><p>Bookmarks with notes and tags, kept on your own computer. Nothing is sent to Hacker News.</p></div>
+      <div class="card"><h3>The cost in view</h3><p>The free parts cost nothing. Summaries and sorting use the AI, and the bar at the bottom shows what the session has cost.</p></div>
+    </div>
+  </section>
+
+  <section id="see-it-run">
+    <h2>See it run</h2>
+    <p class="note">I recorded these on 16 December 2026 with the skill running and the AI cost bar on. Each clip shows one feature. What you see on Hacker News will differ: it is whatever was on the front page that night.</p>
+    <p class="small">The yellow rings and the drawn tooltip box in a few clips were added for the recording, to show where to look. They are not part of the skill. On a phone, tap a clip to open it full size.</p>
+    <details class="group" open><summary><strong>The front page</strong> <span>(5 clips)</span></summary>
+      <figure><a href="media/tutorial/00-open-hacker-news.gif" title="Open the full-size clip"><img src="media/tutorial/00-open-hacker-news.gif" alt="Open Hacker News. After three quick questions, Hacker News opens with the HN tab on the right and the AI cost bar at the bottom." width="960" height="786" loading="lazy"></a><figcaption><strong>Open Hacker News.</strong> After three quick questions, Hacker News opens with the HN tab on the right and the AI cost bar at the bottom.</figcaption></figure>
+      <figure><a href="media/tutorial/01-dock.gif" title="Open the full-size clip"><img src="media/tutorial/01-dock.gif" alt="The dock. The dock shows only what a Reader needs, and it can sit on any side of the page." width="960" height="786" loading="lazy"></a><figcaption><strong>The dock.</strong> The dock shows only what a Reader needs, and it can sit on any side of the page.</figcaption></figure>
+      <figure><a href="media/tutorial/02-front-page-signals.gif" title="Open the full-size clip"><img src="media/tutorial/02-front-page-signals.gif" alt="Front-page signals. Badges for well-known submitters and for stories climbing fast. A story you have opened is dimmed." width="960" height="786" loading="lazy"></a><figcaption><strong>Front-page signals.</strong> Badges for well-known submitters and for stories climbing fast. A story you have opened is dimmed.</figcaption></figure>
+      <figure><a href="media/tutorial/03-topic-groups.gif" title="Open the full-size clip"><img src="media/tutorial/03-topic-groups.gif" alt="Topic groups. Stories get topic badges for free from keywords. Click a group to see only those, or ask Claude to sort the rest." width="960" height="786" loading="lazy"></a><figcaption><strong>Topic groups.</strong> Stories get topic badges for free from keywords. Click a group to see only those, or ask Claude to sort the rest.</figcaption></figure>
+      <figure><a href="media/tutorial/04-article-summary.gif" title="Open the full-size clip"><img src="media/tutorial/04-article-summary.gif" alt="Article summary. Click the book on a story and Claude reads the article. The row then shows the reading time and a short summary." width="960" height="786" loading="lazy"></a><figcaption><strong>Article summary.</strong> Click the book on a story and Claude reads the article. The row then shows the reading time and a short summary.</figcaption></figure>
+    </details>
+    <details class="group"><summary><strong>Reading a discussion</strong> <span>(3 clips)</span></summary>
+      <figure><a href="media/tutorial/05-reading-a-thread.gif" title="Open the full-size clip"><img src="media/tutorial/05-reading-a-thread.gif" alt="Reading a thread. Indent guides, the original poster highlighted, and a dark or sepia theme if you prefer." width="960" height="786" loading="lazy"></a><figcaption><strong>Reading a thread.</strong> Indent guides, the original poster highlighted, and a dark or sepia theme if you prefer.</figcaption></figure>
+      <figure><a href="media/tutorial/06-thread-summary.gif" title="Open the full-size clip"><img src="media/tutorial/06-thread-summary.gif" alt="Thread summary. Claude sums up the main positions, and every point links to the comments it came from." width="960" height="786" loading="lazy"></a><figcaption><strong>Thread summary.</strong> Claude sums up the main positions, and every point links to the comments it came from.</figcaption></figure>
+      <figure><a href="media/tutorial/07-label-comments.gif" title="Open the full-size clip"><img src="media/tutorial/07-label-comments.gif" alt="Label comments. Snarky, low-value and repeated comments fold down to one line. You can still open any of them." width="960" height="786" loading="lazy"></a><figcaption><strong>Label comments.</strong> Snarky, low-value and repeated comments fold down to one line. You can still open any of them.</figcaption></figure>
+    </details>
+    <details class="group"><summary><strong>Keeping track</strong> <span>(3 clips)</span></summary>
+      <figure><a href="media/tutorial/08-bookmarks.gif" title="Open the full-size clip"><img src="media/tutorial/08-bookmarks.gif" alt="Bookmarks. Star a story or a comment, add a note and tags, then find it again on your own bookmarks page." width="960" height="786" loading="lazy"></a><figcaption><strong>Bookmarks.</strong> Star a story or a comment, add a note and tags, then find it again on your own bookmarks page.</figcaption></figure>
+      <figure><a href="media/tutorial/09-cost-and-guard.gif" title="Open the full-size clip"><img src="media/tutorial/09-cost-and-guard.gif" alt="Cost and the guard. At the bottom of every page: a reminder not to post AI-written text, and what the session has cost so far." width="960" height="786" loading="lazy"></a><figcaption><strong>Cost and the guard.</strong> At the bottom of every page: a reminder not to post AI-written text, and what the session has cost so far.</figcaption></figure>
+      <figure><a href="media/tutorial/10-worth-joining.gif" title="Open the full-size clip"><img src="media/tutorial/10-worth-joining.gif" alt="Worth joining. For people who like to take part: new, quiet threads in your topics, and Ask HN posts nobody has answered yet." width="960" height="786" loading="lazy"></a><figcaption><strong>Worth joining.</strong> For people who like to take part: new, quiet threads in your topics, and Ask HN posts nobody has answered yet.</figcaption></figure>
+    </details>
+  </section>
+
+  <section id="try-it">
+    <h2>Try it</h2>
+    <p class="note">You need your AI assistant (Claude Code, Codex or pi) installed and signed in, Chrome or Edge, and Node.js 20 or newer. One command downloads the launcher and this skill into <code>~/AIWork</code> and opens the two windows.</p>
+    <h3 class="sub">Windows (PowerShell)</h3>
+    <pre class="cmd"><code>irm https://raw.githubusercontent.com/Arshu/joint-hackernews/main/hackernews.ps1 | iex</code></pre>
+    <h3 class="sub">Mac and Linux</h3>
+    <pre class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/Arshu/joint-hackernews/main/hackernews.sh | sh</code></pre>
+    <p class="note">You can read <a href="https://github.com/Arshu/joint-hackernews/blob/main/hackernews.ps1">hackernews.ps1</a> or <a href="https://github.com/Arshu/joint-hackernews/blob/main/hackernews.sh">hackernews.sh</a> first. Already have the launcher? Pick <strong>joint-hackernews</strong> on its first page.</p>
+  </section>
+
+  <section>
+    <h2>Part of Arshu Launcher</h2>
+    <p class="note"><a href="https://launcher.arshucs.com">Arshu Launcher</a> opens your assistant's terminal next to a browser you share. This skill is its <strong>Active Browsing</strong> example.</p>
+    <div class="cards">
+      <div class="card"><h3>Active Testing</h3><p>Run test scenarios and watch every step live, with recordings and a report. Coming soon.</p></div>
+      <div class="card"><h3>Active Learning</h3><p>A hands-on lesson your assistant teaches and checks on your own PC. <a href="https://localai.arshucs.com">Local AI Learning</a></p></div>
+      <div class="card"><h3>Active Browsing</h3><p>Browse a site together, with new options on the page as you read. You are here.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>By Sridharan Srinivasan. MIT licensed. <a href="https://github.com/Arshu/joint-hackernews">Source on GitHub</a>.</p>
+  <p>An independent project, not affiliated with or endorsed by Y Combinator or Hacker News. Please do not post AI-written text on Hacker News: the people there want to read your own words.</p>
+</footer>
+</body>
+</html>

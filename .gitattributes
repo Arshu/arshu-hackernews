@@ -1,0 +1,6 @@
+# hackernews.sh is piped into sh: it needs LF.
+*.sh text eol=lf
+
+# The OCI skill layout the launcher's catalog points at: the digests are of these exact bytes, never convert them.
+skills/*/manifest.json -text
+skills/*/blobs/** -text
