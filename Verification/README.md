@@ -1,5 +1,25 @@
 # Verification: joint-hackernews
 
+## The skill, as recorded on 2026-12-16
+
+One screen recording per feature, made with the skill running and the AI cost bar on.
+
+| # | Task being verified | Recording | Result | Date |
+|---|---|---|---|---|
+| 00 | HN opens in its own tab with the HN ⚙ tab and the AI cost bar at the bottom. | [GIF](../media/tutorial/00-open-hacker-news.gif) | recorded | 2026-12-16 |
+| 01 | The dock opens with the Reader sections (Look, Stories, Topics, Bookmarks), moves to the left, then back to the right. | [GIF](../media/tutorial/01-dock.gif) | recorded | 2026-12-16 |
+| 02 | A karma badge (edent 35k) and a velocity badge (⚡N/h) ringed in turn; a story opened and Back: its row is dimmed. | [GIF](../media/tutorial/02-front-page-signals.gif) | recorded (The yellow ring around a badge is a recording aid (a temporary outline), not part of the skill; Dimming after Back needed a fix in hn-inject.js: Back restores the page from the back/forward cache, where the dimming did not run; the click now dims the row at once) | 2026-12-16 |
+| 03 | Keyword group badges; the AI chip filters the page; Ask Claude to classify, Claude handles it, the Others stories get groups; the cost bar rises ($1.23 to $1.42). | [GIF](../media/tutorial/03-topic-groups.gif) | recorded (Ring around a group badge is a recording aid) | 2026-12-16 |
+| 04 | 📖 on "This Weight Does Not Spark Joy" shows ⏳ queued; Claude handles it; the row shows "📖 4 min" with the summary as tooltip. | [GIF](../media/tutorial/04-article-summary.gif) | recorded (The tooltip box is a recording aid showing the badge's title text: a native tooltip is not drawn in a page capture) | 2026-12-16 |
+| 05 | The MacBooks keystroke thread opens with indent guides and the poster's comment highlighted; theme switched to dark, then sepia. | [GIF](../media/tutorial/05-reading-a-thread.gif) | recorded (No near-duplicate fold: none of the front-page threads that day had one together with poster replies (the Loop Engineering thread had one, but no poster replies and 228 comments)) | 2026-12-16 |
+| 06 | Summarise in the dock; Claude reads 98 of 141 comments and writes the summary box: positions citing commenters, "Written by Claude from 98 of 141 comments"; a jump link followed. | [GIF](../media/tutorial/06-thread-summary.gif) | recorded (Two recordings joined: the first jump-link click matched two links (that comment is cited twice) and failed; the jump was recorded as a second part. The first part ends at 40.8 s, before the failed click, since the second opens on the same view) | 2026-12-16 |
+| 07 | Label comments in the dock; Claude labels 16 comments; 12 snark, low-value and repeat comments fold to a stub; one "show" clicked. | [GIF](../media/tutorial/07-label-comments.gif) | recorded (No comment in the thread was a clear personal attack, so none is labelled attack; Label sensitivity (discussion.labels) raised from 1 to 3 for this clip so snark and low-value fold too, then set back to 1) | 2026-12-16 |
+| 08 | ☆ on the story and on a comment; a note and tags in the dock; Copy as Markdown; the bookmarks page opened and searched ("motion": 1 of 2). | [GIF](../media/tutorial/08-bookmarks.gif) | recorded (Two recordings joined: the bookmarks page opens in a new tab, and a recording follows the tab it started on; Copy as Markdown is in the dock, not on the bookmarks page; it is clicked in the dock; The bookmarks-page recording had three short light-coloured flashes (a capture glitch, about 4.25-5.0 s, 8.75-9.25 s, 9.75-10.5 s); they are cut, so the letters of "motion" being typed are not seen, only the result) | 2026-12-16 |
+| 09 | Scrolled to the bottom: the notice "Write your own words. Please don't post AI-generated comments, replies or submissions to HN." and the AI cost bar, both ringed. | [GIF](../media/tutorial/09-cost-and-guard.gif) | recorded (Ring is a recording aid) | 2026-12-16 |
+| 10 | reset, persona contributor, reload; the dock's Worth joining list (early, quiet threads in the groups, Ask HN with no answer); one opened. | [GIF](../media/tutorial/10-worth-joining.gif) | recorded | 2026-12-16 |
+
+## By feature, with video and screenshots (2026-11-10)
+
 The index for checking, by hand and by recording, what the `joint-hackernews` skill does. It is read-only: nothing is ever written to Hacker News. Persona, token level and dock side are asked once at the first run; the persona cannot be changed afterwards. Media sits in [media/](media/).
 
 Last recording: 2026-11-10 (Reader persona).
@@ -27,19 +47,3 @@ Which persona gets what (from modules.json): Reader = stories, look, bookmarks; 
 - The last verification date above and the Result and Date columns are filled in after each run.
 
 The launcher's own scenarios (12-27, on Windows, macOS and Linux) are in [Arshu/ArshuLauncher → Verification](https://github.com/Arshu/ArshuLauncher/blob/main/Verification/README.md).
-
-## Tutorial recordings (2026-12-16)
-
-One screen recording per feature, made with the skill running and the AI cost bar on.
-
-- [open hacker news](../media/tutorial/00-open-hacker-news.gif)
-- [dock](../media/tutorial/01-dock.gif)
-- [front page signals](../media/tutorial/02-front-page-signals.gif)
-- [topic groups](../media/tutorial/03-topic-groups.gif)
-- [article summary](../media/tutorial/04-article-summary.gif)
-- [reading a thread](../media/tutorial/05-reading-a-thread.gif)
-- [thread summary](../media/tutorial/06-thread-summary.gif)
-- [label comments](../media/tutorial/07-label-comments.gif)
-- [bookmarks](../media/tutorial/08-bookmarks.gif)
-- [cost and guard](../media/tutorial/09-cost-and-guard.gif)
-- [worth joining](../media/tutorial/10-worth-joining.gif)
