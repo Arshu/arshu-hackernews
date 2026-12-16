@@ -1,5 +1,13 @@
 # joint-hackernews
 
+> [!WARNING]
+> **Fully vibe coded and verified.** This software was written entirely with an AI coding assistant, Claude. It has been
+> deterministically verified with screen recordings using the [C# Launcher](https://launcher.arshucs.com), with a backing Lean4
+> implementation for proof and shape verification. It comes with no warranty (see the [MIT License](LICENSE)): use it at your
+> own risk.
+>
+> **Verification index:** [Verification/README.md](Verification/README.md) lists each feature with its screen recordings; the tutorial clips are under "See it run" below.
+
 Read Hacker News with your AI assistant beside you. You click around as usual; the assistant adds a few helpful things
 to the page and answers when you ask. Website: <https://hackernews.arshucs.com>.
 

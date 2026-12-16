@@ -27,3 +27,19 @@ Which persona gets what (from modules.json): Reader = stories, look, bookmarks; 
 - The last verification date above and the Result and Date columns are filled in after each run.
 
 The launcher's own scenarios (12-27, on Windows, macOS and Linux) are in [Arshu/ArshuLauncher → Verification](https://github.com/Arshu/ArshuLauncher/blob/main/Verification/README.md).
+
+## Tutorial recordings (2026-12-16)
+
+One screen recording per feature, made with the skill running and the AI cost bar on.
+
+- [open hacker news](../media/tutorial/00-open-hacker-news.gif)
+- [dock](../media/tutorial/01-dock.gif)
+- [front page signals](../media/tutorial/02-front-page-signals.gif)
+- [topic groups](../media/tutorial/03-topic-groups.gif)
+- [article summary](../media/tutorial/04-article-summary.gif)
+- [reading a thread](../media/tutorial/05-reading-a-thread.gif)
+- [thread summary](../media/tutorial/06-thread-summary.gif)
+- [label comments](../media/tutorial/07-label-comments.gif)
+- [bookmarks](../media/tutorial/08-bookmarks.gif)
+- [cost and guard](../media/tutorial/09-cost-and-guard.gif)
+- [worth joining](../media/tutorial/10-worth-joining.gif)
