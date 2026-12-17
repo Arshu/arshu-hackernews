@@ -11,7 +11,7 @@ description: Browse Hacker News together with the user in the joint session's sh
 launcher started with `--folder`: under that folder; no such file: `Joint session browser: no session file`).
 Skip it when this conversation already shows that line.
 
-The user watches the shared browser (DevTools on 127.0.0.1:9222) and **navigates by clicking in it**. You inject
+The user watches the shared browser (DevTools on 127.0.0.1, at the `cdp` of the session's file) and **navigates by clicking in it**. You inject
 options into the Hacker News pages they visit and help read: classify stories, summarise and label a thread. Plan:
 `PLAN/Done/PLAN_HACKERNEWS.md` in the repository.
 
@@ -30,7 +30,7 @@ this skill and `joint-browser` is generic; what they do with them is theirs. On 
 ## Use on other sites, terms and law
 
 This skill is built and tested for Hacker News only, which is a public site that allows normal reading. The same
-technique (a Chrome with DevTools on 127.0.0.1:9222, scripts injected into the page) can technically change what any
+technique (a Chrome with DevTools on 127.0.0.1, scripts injected into the page) can technically change what any
 site shows, but that does not make it allowed elsewhere:
 
 - Sites such as Facebook, X, TikTok and Google have terms that prohibit accessing their service through automated
@@ -52,7 +52,10 @@ The AI cost is the joint session's own cost bar at the very bottom of every page
 Hacker News bar sits just above it and shows no cost. The cost is read from this session's transcript, and a session that changes folder (even into a
 subfolder) is not counted: the line would show $0.00 for the whole session.
 
-1. `node <this folder>/../joint-browser/browser.mjs status` must name a `browser` (Node 20+, Playwright, the session's
+**Port.** The DevTools port is not always 9222. `hn.mjs` reads it from the session's file by itself; `browser.mjs` does not, so add
+`--cdp <cdp>` (the `cdp` value of the session's file) to every `browser.mjs` command of this skill.
+
+1. `node <this folder>/../joint-browser/browser.mjs status --cdp <cdp>` must name a `browser` (Node 20+, Playwright, the session's
    browser). If not, follow joint-browser's section 0 and ask the user to start the launcher.
 2. `node <this folder>/hn.mjs start`: the daemon (it stays attached, so the options survive every navigation).
    It reads the AI cost with `ArshuCostAST.cs`; `status` shows `cost` (an `error` there is shown in the dock as

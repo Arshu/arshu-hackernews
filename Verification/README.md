@@ -4,6 +4,7 @@
 
 One screen recording per feature, made with the skill running and the AI cost bar on.
 
+<!-- recordings:start -->
 | # | Task being verified | Recording | Result | Date |
 |---|---|---|---|---|
 | 00 | HN opens in its own tab with the HN ⚙ tab and the AI cost bar at the bottom. | [GIF](../media/tutorial/00-open-hacker-news.gif) | recorded | 2026-12-16 |
@@ -17,6 +18,7 @@ One screen recording per feature, made with the skill running and the AI cost ba
 | 08 | ☆ on the story and on a comment; a note and tags in the dock; Copy as Markdown; the bookmarks page opened and searched ("motion": 1 of 2). | [GIF](../media/tutorial/08-bookmarks.gif) | recorded (Two recordings joined: the bookmarks page opens in a new tab, and a recording follows the tab it started on; Copy as Markdown is in the dock, not on the bookmarks page; it is clicked in the dock; The bookmarks-page recording had three short light-coloured flashes (a capture glitch, about 4.25-5.0 s, 8.75-9.25 s, 9.75-10.5 s); they are cut, so the letters of "motion" being typed are not seen, only the result) | 2026-12-16 |
 | 09 | Scrolled to the bottom: the notice "Write your own words. Please don't post AI-generated comments, replies or submissions to HN." and the AI cost bar, both ringed. | [GIF](../media/tutorial/09-cost-and-guard.gif) | recorded (Ring is a recording aid) | 2026-12-16 |
 | 10 | reset, persona contributor, reload; the dock's Worth joining list (early, quiet threads in the groups, Ask HN with no answer); one opened. | [GIF](../media/tutorial/10-worth-joining.gif) | recorded | 2026-12-16 |
+<!-- recordings:end -->
 
 ## By feature, with video and screenshots (2026-11-10)
 

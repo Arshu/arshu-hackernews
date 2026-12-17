@@ -1,0 +1,1177 @@
+{
+  "_": "Hacker News scenarios moved out of ArshuTools CI/Scenarios.json on 2026-12-15 (owner): HN, HNC, HNA, the hackernews group and skill entry. To be wired into this repository's own verification by the session that owns it.",
+  "skills": {
+    "hackernews": {
+      "groups": [
+        "hackernews"
+      ],
+      "variants": [
+        "published",
+        "ast"
+      ],
+      "tools": [
+        "launcher"
+      ]
+    }
+  },
+  "groups": {
+    "hackernews": "hackernews"
+  },
+  "runs": {
+    "launcher/published": {
+      "hackernews": "scenarios"
+    },
+    "launcher/ast": {
+      "hackernews": "scenarios"
+    }
+  },
+  "scenarios": [
+    {
+      "id": "HN",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "",
+        "media": "reader",
+        "page": "",
+        "title": "Hacker News with the Reader persona",
+        "task": "The joint-hackernews skill launched from a plain terminal and used with the Reader persona.",
+        "what": "The joint-hackernews skill launched from a plain terminal and used with the Reader persona.",
+        "who": "",
+        "cost": "",
+        "verify": [],
+        "mustNot": "",
+        "automated": "",
+        "steps": [
+          {
+            "do": "mark",
+            "name": "start"
+          },
+          {
+            "do": "terminal"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "${run} --harness ${harness} --skill joint-hackernews",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "mark",
+            "name": "launch"
+          },
+          {
+            "do": "session",
+            "seconds": 60
+          },
+          {
+            "do": "skipHarness",
+            "value": false
+          },
+          {
+            "do": "port"
+          },
+          {
+            "do": "placed",
+            "target": "term"
+          },
+          {
+            "do": "waitText",
+            "target": "term",
+            "text": "How do you use Hacker News",
+            "seconds": 150
+          },
+          {
+            "do": "mark",
+            "name": "picker"
+          },
+          {
+            "do": "form",
+            "text": "Reader|Balanced|Right"
+          },
+          {
+            "do": "mark",
+            "name": "submitted"
+          },
+          {
+            "do": "pageEval",
+            "name": "the dock tab is on the Hacker News page",
+            "text": "!!document.getElementById('hn-tab')",
+            "seconds": 300
+          },
+          {
+            "do": "wait",
+            "seconds": 2
+          },
+          {
+            "do": "mark",
+            "name": "opened"
+          },
+          {
+            "do": "mark",
+            "name": "front"
+          },
+          {
+            "do": "wait",
+            "seconds": 3
+          },
+          {
+            "do": "pageScroll",
+            "y": 900,
+            "seconds": 9
+          },
+          {
+            "do": "wait",
+            "seconds": 2
+          },
+          {
+            "do": "pageScroll",
+            "y": -900,
+            "seconds": 7
+          },
+          {
+            "do": "mark",
+            "name": "scrolled"
+          },
+          {
+            "do": "pageEval",
+            "name": "the AI group is removed (daemon option) so a theme on the page fits no group; the Reader's options are restored at the end of the run",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});const all=s.options.list.groups;const g=all.filter(x=>x.name!=='AI');if(g.length!==all.length-1)return false;sessionStorage.setItem('hn-gbase',String(g.length));await window.__hnBridge({type:'setOption',path:'list.groups',value:g});const t=await window.__hnBridge({type:'hello'});return t.options.list.groups.length===g.length})()",
+            "seconds": 10
+          },
+          {
+            "do": "mark",
+            "name": "ask"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "Group the front page by topic, with at least 4 stories in every group",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "quiet",
+            "target": "term",
+            "quiet": 5,
+            "seconds": 300
+          },
+          {
+            "do": "mark",
+            "name": "autogroup_ask"
+          },
+          {
+            "do": "form",
+            "text": "Yes|AI|Add"
+          },
+          {
+            "do": "mark",
+            "name": "autogroup_answered"
+          },
+          {
+            "do": "quiet",
+            "target": "term",
+            "quiet": 5,
+            "seconds": 300
+          },
+          {
+            "do": "pageEval",
+            "name": "the agent added a group to the Reader's groups (the proposal was accepted, the AI group had been removed)",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});return s.options.list.groups.length>=Number(sessionStorage.getItem('hn-gbase'))+1})()",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the page uses a group the agent added: its chip in the dock counts at least 4 stories and the rows are coloured",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});const b=Number(sessionStorage.getItem('hn-gbase'));const a=s.options.list.groups.slice(b).map(x=>x.name);const ok=a.some(g=>{const c=[...document.querySelectorAll('.chip')].find(x=>x.dataset.group===g);return !!c&&Number(c.textContent.split('·').pop())>=4});return ok&&document.querySelectorAll('tr.hn-g').length>0})()",
+            "seconds": 90
+          },
+          {
+            "do": "mark",
+            "name": "autogroup_end"
+          },
+          {
+            "do": "mark",
+            "name": "grouped"
+          },
+          {
+            "do": "pageScroll",
+            "y": 700,
+            "seconds": 7
+          },
+          {
+            "do": "wait",
+            "seconds": 1
+          },
+          {
+            "do": "mark",
+            "name": "shown"
+          },
+          {
+            "do": "mark",
+            "name": "dock_start"
+          },
+          {
+            "do": "wait",
+            "seconds": 2
+          },
+          {
+            "do": "pageEval",
+            "name": "the dock is open",
+            "text": "(()=>{const h=document.documentElement;if(!h.classList.contains('hn-open'))document.getElementById('hn-tab').click();return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "wait",
+            "seconds": 4
+          },
+          {
+            "do": "pageEval",
+            "name": "the dock scrolled to its end",
+            "text": "(()=>{const p=document.getElementById('hn-panel');p.scrollTo({top:p.scrollHeight,behavior:'smooth'});return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "wait",
+            "seconds": 4
+          },
+          {
+            "do": "mark",
+            "name": "dock_end"
+          },
+          {
+            "do": "mark",
+            "name": "article_start"
+          },
+          {
+            "do": "pageEval",
+            "name": "a story's 📖 button was pressed (queued)",
+            "text": "(()=>{const b=document.querySelector(\"[data-article]\");if(!b)return false;b.click();return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "wait",
+            "seconds": 4
+          },
+          {
+            "do": "mark",
+            "name": "article_queued"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "handle the HN requests",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "quiet",
+            "target": "term",
+            "quiet": 5,
+            "seconds": 300
+          },
+          {
+            "do": "mark",
+            "name": "article_handled"
+          },
+          {
+            "do": "wait",
+            "seconds": 4
+          },
+          {
+            "do": "mark",
+            "name": "article_end"
+          },
+          {
+            "do": "mark",
+            "name": "thread_start"
+          },
+          {
+            "do": "pageEval",
+            "name": "the most discussed story's comments were opened",
+            "text": "(()=>{const a=[...document.querySelectorAll('.subline a')].filter(x=>/comment/.test(x.textContent)).sort((p,q)=>parseInt(q.textContent)-parseInt(p.textContent))[0];if(!a)return false;a.click();return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "pageEval",
+            "name": "the thread page shows the dock tab and comments",
+            "text": "!!document.getElementById('hn-tab')&&!!document.querySelector('tr.comtr')",
+            "seconds": 30
+          },
+          {
+            "do": "wait",
+            "seconds": 3
+          },
+          {
+            "do": "pageScroll",
+            "y": 1400,
+            "seconds": 12
+          },
+          {
+            "do": "wait",
+            "seconds": 2
+          },
+          {
+            "do": "mark",
+            "name": "thread_end"
+          },
+          {
+            "do": "mark",
+            "name": "summary_start"
+          },
+          {
+            "do": "pageEval",
+            "name": "the dock is open",
+            "text": "(()=>{const h=document.documentElement;if(!h.classList.contains('hn-open'))document.getElementById('hn-tab').click();return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "pageEval",
+            "name": "Summarise was pressed (queued)",
+            "text": "(()=>{const b=document.querySelector(\"[data-ask=summary]\");if(!b)return false;b.click();return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "wait",
+            "seconds": 4
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "handle the HN requests",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "quiet",
+            "target": "term",
+            "quiet": 5,
+            "seconds": 300
+          },
+          {
+            "do": "pageEval",
+            "name": "the summary box is on the page",
+            "text": "!!document.getElementById('hn-sum')",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the summary box holds real text (an overview/positions body over 40 characters, not just heading and footer)",
+            "text": "(()=>{const b=document.getElementById('hn-sum');if(!b)return false;const c=b.cloneNode(true);c.querySelectorAll('h3,.m').forEach(n=>n.remove());const t=c.textContent.trim();return t.length>40&&!/^(working|…|\\.\\.\\.)/i.test(t)&&c.querySelectorAll('li').length>=1})()",
+            "seconds": 10
+          },
+          {
+            "do": "pageEval",
+            "name": "the summary box scrolled into view",
+            "text": "(()=>{document.getElementById('hn-sum').scrollIntoView({behavior:'smooth',block:'start'});return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "wait",
+            "seconds": 6
+          },
+          {
+            "do": "mark",
+            "name": "summary_end"
+          },
+          {
+            "do": "mark",
+            "name": "labels_start"
+          },
+          {
+            "do": "pageEval",
+            "name": "the dock is open",
+            "text": "(()=>{const h=document.documentElement;if(!h.classList.contains('hn-open'))document.getElementById('hn-tab').click();return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "pageEval",
+            "name": "Label comments was pressed (queued)",
+            "text": "(()=>{const b=document.querySelector(\"[data-ask=labels]\");if(!b)return false;b.click();return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "wait",
+            "seconds": 4
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "handle the HN requests",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "quiet",
+            "target": "term",
+            "quiet": 5,
+            "seconds": 300
+          },
+          {
+            "do": "pageEval",
+            "name": "a comment is folded or marked and scrolled into view",
+            "text": "(()=>{const s=document.querySelector('.hn-stub, .hn-good');if(!s)return false;s.scrollIntoView({behavior:'smooth',block:'center'});return true})()",
+            "seconds": 60
+          },
+          {
+            "do": "wait",
+            "seconds": 6
+          },
+          {
+            "do": "mark",
+            "name": "labels_end"
+          },
+          {
+            "do": "mark",
+            "name": "bookmarks_start"
+          },
+          {
+            "do": "pageGoto",
+            "text": "https://news.ycombinator.com/"
+          },
+          {
+            "do": "pageEval",
+            "name": "the front page shows the stars",
+            "text": "document.querySelectorAll('.hn-star').length>3",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the first story was starred",
+            "text": "(()=>{const s=document.querySelectorAll('.hn-star');if(s.length<3)return false;s[0].click();return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "wait",
+            "seconds": 3
+          },
+          {
+            "do": "pageEval",
+            "name": "the first story shows as starred",
+            "text": "(()=>{const s=document.querySelectorAll('.hn-star');return s.length>=3&&s[0].textContent==='★'})()",
+            "seconds": 10
+          },
+          {
+            "do": "pageEval",
+            "name": "the third story was starred",
+            "text": "(()=>{const s=document.querySelectorAll('.hn-star')[2];if(!s)return false;s.click();return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "wait",
+            "seconds": 3
+          },
+          {
+            "do": "pageEval",
+            "name": "the third story shows as starred",
+            "text": "(()=>{const s=document.querySelectorAll('.hn-star');return s.length>=3&&s[2].textContent==='★'})()",
+            "seconds": 10
+          },
+          {
+            "do": "pageEval",
+            "name": "stories 2 and 4 to 11 were starred too (twelve in all)",
+            "text": "(async()=>{for(const i of [1,3,4,5,6,7,8,9,10,11]){const s=document.querySelectorAll('.hn-star')[i];if(!s)return false;s.click();await new Promise(r=>setTimeout(r,500))}return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "wait",
+            "seconds": 4
+          },
+          {
+            "do": "pageEval",
+            "name": "the dock is open",
+            "text": "(()=>{const h=document.documentElement;if(!h.classList.contains('hn-open'))document.getElementById('hn-tab').click();return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "pageEval",
+            "name": "the bookmarks scrolled to their end",
+            "text": "(()=>{const p=document.getElementById('hn-panel');p.scrollTo({top:p.scrollHeight,behavior:'smooth'});return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "wait",
+            "seconds": 5
+          },
+          {
+            "do": "pageEval",
+            "name": "twelve stars are set; the dock lists only the latest 5 (newest first, as the daemon's savedAt says), says 'The latest 5 of 12' and links to all 12",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});const all=[];for(const g of Object.keys(s.bookmarks))for(const d of Object.keys(s.bookmarks[g]))for(const e of s.bookmarks[g][d])all.push(e);if(all.length!==12)return false;all.sort((a,b)=>(b.savedAt||'').localeCompare(a.savedAt||''));const want=all.slice(0,5).map(e=>e.title);const got=[...document.querySelectorAll('#hn-panel .bm .be')].map(e=>e.querySelector('a').textContent);const p=document.getElementById('hn-panel').textContent;const l=document.getElementById('hn-allbm');const r=JSON.stringify(got)===JSON.stringify(want)&&/Bookmarks \\(12\\)/.test(p)&&/The latest 5 of 12/.test(p)&&!!l&&l.textContent.startsWith('All 12 bookmarks')&&[...document.querySelectorAll('.hn-star')].filter(x=>x.textContent==='★').length===12;if(!r)throw new Error(JSON.stringify({all:all.length,got,want,panel:p.slice(0,300),link:l&&l.textContent,set:[...document.querySelectorAll('.hn-star')].filter(x=>x.textContent==='★').length}));return true})()",
+            "seconds": 20
+          },
+          {
+            "do": "mark",
+            "name": "bookmarks_end"
+          },
+          {
+            "do": "mark",
+            "name": "bmpage_start"
+          },
+          {
+            "do": "pageEval",
+            "name": "the 'All 12 bookmarks' link (opens a new tab) was clicked",
+            "text": "(()=>{const a=document.getElementById('hn-allbm');if(!a||a.getAttribute('href')!=='/joint-bookmarks'||a.getAttribute('target')!=='_blank')return false;a.click();return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "pageUse",
+            "text": "joint-bookmarks",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the bookmarks page shows all 12 bookmarks on one page (25 per page) and no dock",
+            "text": "(()=>{const r=location.pathname==='/joint-bookmarks'&&document.querySelectorAll('.row').length===12&&/^12 bookmarks/.test(document.getElementById('count').textContent)&&/page 1 of 1/.test(document.getElementById('pos').textContent)&&!document.getElementById('hn-tab');if(!r)throw new Error(JSON.stringify({path:location.pathname,rows:document.querySelectorAll('.row').length,count:(document.getElementById('count')||{}).textContent,pos:(document.getElementById('pos')||{}).textContent,tab:!!document.getElementById('hn-tab'),err:(document.getElementById('err')||{}).textContent,bridge:typeof window.__hnBridge,body:document.body.innerText.slice(0,160)}));return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "wait",
+            "seconds": 3
+          },
+          {
+            "do": "pageEval",
+            "name": "10 per page was chosen",
+            "text": "(()=>{const s=document.getElementById('size');if(!s)return false;s.value='10';s.dispatchEvent(new Event('change'));return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "pageEval",
+            "name": "the list is paged: 10 rows, page 1 of 2",
+            "text": "(()=>{const r=document.querySelectorAll('.row').length===10&&/page 1 of 2/.test(document.getElementById('pos').textContent)&&!document.getElementById('pager').hidden;if(!r)throw new Error(JSON.stringify({path:location.pathname,rows:document.querySelectorAll('.row').length,count:(document.getElementById('count')||{}).textContent,pos:(document.getElementById('pos')||{}).textContent,tab:!!document.getElementById('hn-tab'),err:(document.getElementById('err')||{}).textContent,bridge:typeof window.__hnBridge,body:document.body.innerText.slice(0,160)}));return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "wait",
+            "seconds": 3
+          },
+          {
+            "do": "pageEval",
+            "name": "a word of the third title was typed into the search",
+            "text": "(()=>{const a=document.querySelectorAll('.row .t a');if(a.length<3)return false;const w=(a[2].textContent.match(/[A-Za-z]{5,}/g)||[]).sort((x,y)=>y.length-x.length)[0];if(!w)return false;sessionStorage.setItem('bmword',w);const q=document.getElementById('q');q.value=w;q.dispatchEvent(new Event('input'));return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "pageEval",
+            "name": "the search narrowed the list: every row holds the word and the count says 'n of 12 bookmarks match'",
+            "text": "(()=>{const w=(sessionStorage.getItem('bmword')||'').toLowerCase();const rows=[...document.querySelectorAll('.row')];return !!w&&rows.length>=1&&rows.length<10&&rows.every(r=>r.textContent.toLowerCase().includes(w))&&/\\d+ of 12 bookmarks match/.test(document.getElementById('count').textContent)})()",
+            "seconds": 10
+          },
+          {
+            "do": "wait",
+            "seconds": 3
+          },
+          {
+            "do": "pageEval",
+            "name": "the filters were cleared",
+            "text": "(()=>{document.getElementById('clear').click();return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "pageEval",
+            "name": "all 12 are back, 10 on the page, the search box is empty",
+            "text": "document.querySelectorAll('.row').length===10&&/^12 bookmarks/.test(document.getElementById('count').textContent)&&document.getElementById('q').value===''",
+            "seconds": 10
+          },
+          {
+            "do": "pageEval",
+            "name": "a note was typed on the first bookmark",
+            "text": "(()=>{const i=document.querySelector('.row input[data-note]');if(!i)return false;i.value='recorded note';i.dispatchEvent(new Event('change',{bubbles:true}));return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "pageEval",
+            "name": "the note reached the bookmarks file (read back through the daemon)",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});return Object.values(s.bookmarks).some(g=>Object.values(g).some(d=>d.some(e=>e.note==='recorded note')))})()",
+            "seconds": 20
+          },
+          {
+            "do": "pageEval",
+            "name": "the next page button was pressed",
+            "text": "(()=>{const b=document.getElementById('next');if(!b||b.disabled)return false;b.click();return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "pageEval",
+            "name": "page 2 of 2 shows the last 2 bookmarks",
+            "text": "document.querySelectorAll('.row').length===2&&/page 2 of 2/.test(document.getElementById('pos').textContent)",
+            "seconds": 10
+          },
+          {
+            "do": "wait",
+            "seconds": 3
+          },
+          {
+            "do": "pageClose"
+          },
+          {
+            "do": "pageEval",
+            "name": "the Hacker News tab is still there with its dock",
+            "text": "location.pathname==='/'&&!!document.getElementById('hn-tab')",
+            "seconds": 10
+          },
+          {
+            "do": "mark",
+            "name": "bmpage_end"
+          },
+          {
+            "do": "pageGoto",
+            "text": "https://news.ycombinator.com/"
+          },
+          {
+            "do": "mark",
+            "name": "mute_start"
+          },
+          {
+            "do": "pageEval",
+            "name": "the front page offers mute buttons (the first story's row is the one muted)",
+            "text": "document.querySelectorAll('.hn-mutebtn').length>3",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the first story's mute button was pressed",
+            "text": "(()=>{if(window.__hnMuteBase!==undefined)return true;const b=document.querySelector('.hn-mutebtn');if(!b)return false;const st=b.parentElement.querySelector('.hn-star');const tr=st&&document.getElementById(st.dataset.star);if(!tr)return false;window.__hnMuteBase=window.__hnMuted;window.__hnMuteId=tr.id;sessionStorage.setItem('hn-mute',JSON.stringify({base:window.__hnMuted,id:tr.id}));window.__hnMuteKind=b.dataset.kind;window.__hnMuteVal=b.dataset.value;b.click();return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "wait",
+            "seconds": 2
+          },
+          {
+            "do": "pageEval",
+            "name": "the first story's row is muted (class hn-muted, display none) and the muted count rose",
+            "text": "(()=>{const tr=document.getElementById(window.__hnMuteId);if(!tr)return false;return tr.classList.contains('hn-muted')&&getComputedStyle(tr).display==='none'&&window.__hnMuted>window.__hnMuteBase})()",
+            "diag": "(()=>{const tr=document.getElementById(window.__hnMuteId);return JSON.stringify({url:location.href,id:window.__hnMuteId,base:window.__hnMuteBase,muted:window.__hnMuted,kind:window.__hnMuteKind,val:window.__hnMuteVal,bridge:typeof window.__hnBridge,row:tr?{cls:tr.className,disp:getComputedStyle(tr).display}:null,btns:document.querySelectorAll('.hn-mutebtn').length,ss:sessionStorage.getItem('hn-mute')})})()",
+            "seconds": 15
+          },
+          {
+            "do": "wait",
+            "seconds": 4
+          },
+          {
+            "do": "mark",
+            "name": "mute_end"
+          },
+          {
+            "do": "pageEval",
+            "name": "the mute was undone through the daemon (the dock has no undo control)",
+            "text": "(()=>{if(!window.__hnBridge||!window.__hnMuteVal)return false;window.__hnBridge({type:'mute',kind:window.__hnMuteKind,value:window.__hnMuteVal,on:false});return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "wait",
+            "seconds": 2
+          },
+          {
+            "do": "pageGoto",
+            "text": "https://news.ycombinator.com/"
+          },
+          {
+            "do": "pageEval",
+            "name": "after the undo no story is muted and the first row is shown again",
+            "text": "(async()=>{const m=JSON.parse(sessionStorage.getItem('hn-mute')||'{}');const tr=document.getElementById(m.id||'');const s=await window.__hnBridge({type:'hello'});const r=document.querySelectorAll('.hn-star').length>3&&window.__hnMuted===m.base&&!!tr&&!tr.classList.contains('hn-muted')&&getComputedStyle(tr).display!=='none';if(!r)throw new Error(JSON.stringify({muted:window.__hnMuted,saved:m,tr:!!tr,cls:tr&&tr.className,disp:tr&&getComputedStyle(tr).display,mute:s.options.list.mute,stars:document.querySelectorAll('.hn-star').length}));return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "mark",
+            "name": "cost_start"
+          },
+          {
+            "do": "pageEval",
+            "name": "the Hacker News bar sits above the AI cost bar, which shows its figures",
+            "text": "(()=>{const f=document.getElementById('hn-foot'),b=document.getElementById('jc-costbar');if(!(f&&b&&b.__bar&&b.__c))return false;const ok=/^AI cost:\\s*Session\\s*\\$\\d+\\.\\d\\d\\*?\\s*\\|\\s*Group .+\\$\\d+\\.\\d\\d\\*?$/.test(b.__c.textContent.trim());return ok&&!/AI cost/.test(f.textContent)&&f.getBoundingClientRect().bottom<=b.__bar.getBoundingClientRect().top+1})()",
+            "seconds": 60
+          },
+          {
+            "do": "wait",
+            "seconds": 6
+          },
+          {
+            "do": "mark",
+            "name": "cost_end"
+          },
+          {
+            "do": "screenshot"
+          },
+          {
+            "do": "mark",
+            "name": "end"
+          }
+        ],
+        "gifs": [
+          {
+            "name": "01-launch",
+            "from": "launch",
+            "to": "picker",
+            "pad": 1,
+            "page": "01-persona-and-launch.md",
+            "caption": "Launch"
+          },
+          {
+            "name": "01-persona",
+            "from": "picker",
+            "to": "submitted",
+            "pad": 1,
+            "page": "01-persona-and-launch.md",
+            "caption": "Persona choice"
+          },
+          {
+            "name": "01-opens",
+            "from": "submitted",
+            "to": "opened",
+            "pad": 1,
+            "page": "01-persona-and-launch.md",
+            "caption": "Opens HN"
+          },
+          {
+            "name": "03-signals",
+            "from": "front",
+            "to": "scrolled",
+            "pad": 1,
+            "page": "03-front-page-signals.md",
+            "caption": "Signals"
+          },
+          {
+            "name": "04-classify",
+            "from": "ask",
+            "to": "grouped",
+            "pad": 1,
+            "page": "04-topic-groups.md",
+            "caption": "Classify"
+          },
+          {
+            "name": "04-groups",
+            "from": "grouped",
+            "to": "shown",
+            "pad": 1,
+            "page": "04-topic-groups.md",
+            "caption": "Groups"
+          },
+          {
+            "name": "04-autogroup",
+            "from": "autogroup_ask",
+            "to": "autogroup_end",
+            "pad": 1,
+            "page": "04-topic-groups.md",
+            "caption": "Proposes a group"
+          },
+          {
+            "name": "02-dock",
+            "from": "dock_start",
+            "to": "dock_end",
+            "pad": 1,
+            "page": "02-dock.md",
+            "caption": "Dock"
+          },
+          {
+            "name": "05-article",
+            "from": "article_start",
+            "to": "article_end",
+            "pad": 1,
+            "page": "05-article-summary.md",
+            "caption": "Article summary"
+          },
+          {
+            "name": "06-thread",
+            "from": "thread_start",
+            "to": "thread_end",
+            "pad": 1,
+            "page": "06-thread-reading.md",
+            "caption": "Thread"
+          },
+          {
+            "name": "07-summary",
+            "from": "summary_start",
+            "to": "summary_end",
+            "pad": 1,
+            "page": "07-thread-summary.md",
+            "caption": "Thread summary"
+          },
+          {
+            "name": "08-labels",
+            "from": "labels_start",
+            "to": "labels_end",
+            "pad": 1,
+            "page": "08-label-comments.md",
+            "caption": "Labels"
+          },
+          {
+            "name": "09-bookmarks",
+            "from": "bookmarks_start",
+            "to": "bookmarks_end",
+            "pad": 1,
+            "page": "09-bookmarks.md",
+            "caption": "Bookmarks"
+          },
+          {
+            "name": "09-bookmarks-page",
+            "from": "bmpage_start",
+            "to": "bmpage_end",
+            "pad": 1,
+            "page": "09-bookmarks.md",
+            "caption": "Bookmarks page"
+          },
+          {
+            "name": "03-mute",
+            "from": "mute_start",
+            "to": "mute_end",
+            "pad": 1,
+            "page": "03-front-page-signals.md",
+            "caption": "Mute a story"
+          },
+          {
+            "name": "11-cost",
+            "from": "cost_start",
+            "to": "cost_end",
+            "pad": 1,
+            "page": "11-cost-and-guard.md",
+            "caption": "Cost bar"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HNC",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "",
+        "media": "contributor",
+        "page": "",
+        "title": "Hacker News with the Contributor persona",
+        "task": "The joint-hackernews skill launched from a plain terminal and used with the Contributor persona.",
+        "what": "The joint-hackernews skill launched from a plain terminal and used with the Contributor persona.",
+        "who": "",
+        "cost": "",
+        "verify": [],
+        "mustNot": "",
+        "automated": "",
+        "steps": [
+          {
+            "do": "mark",
+            "name": "start"
+          },
+          {
+            "do": "terminal"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "${run} --harness ${harness} --skill joint-hackernews",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "mark",
+            "name": "launch"
+          },
+          {
+            "do": "session",
+            "seconds": 60
+          },
+          {
+            "do": "skipHarness",
+            "value": false
+          },
+          {
+            "do": "port"
+          },
+          {
+            "do": "placed",
+            "target": "term"
+          },
+          {
+            "do": "waitText",
+            "target": "term",
+            "text": "How do you use Hacker News",
+            "seconds": 150
+          },
+          {
+            "do": "mark",
+            "name": "picker"
+          },
+          {
+            "do": "form",
+            "text": "Contributor|Balanced|Right"
+          },
+          {
+            "do": "mark",
+            "name": "submitted"
+          },
+          {
+            "do": "pageEval",
+            "name": "the dock tab is on the Hacker News page",
+            "text": "!!document.getElementById('hn-tab')",
+            "seconds": 300
+          },
+          {
+            "do": "wait",
+            "seconds": 2
+          },
+          {
+            "do": "mark",
+            "name": "opened"
+          },
+          {
+            "do": "mark",
+            "name": "joining_start"
+          },
+          {
+            "do": "pageEval",
+            "name": "the dock is open",
+            "text": "(()=>{const h=document.documentElement;if(!h.classList.contains('hn-open'))document.getElementById('hn-tab').click();return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "pageEval",
+            "name": "the worth-joining list is in the dock",
+            "text": "!!document.querySelector('#hn-panel [data-oppref]')",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the dock scrolled to its end",
+            "text": "(()=>{const p=document.getElementById('hn-panel');p.scrollTo({top:p.scrollHeight,behavior:'smooth'});return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "wait",
+            "seconds": 6
+          },
+          {
+            "do": "mark",
+            "name": "joining_end"
+          },
+          {
+            "do": "screenshot"
+          },
+          {
+            "do": "mark",
+            "name": "end"
+          }
+        ],
+        "gifs": [
+          {
+            "name": "10-launch",
+            "from": "launch",
+            "to": "picker",
+            "pad": 1,
+            "page": "10-worth-joining.md",
+            "caption": "Contributor launch"
+          },
+          {
+            "name": "10-persona",
+            "from": "picker",
+            "to": "submitted",
+            "pad": 1,
+            "page": "10-worth-joining.md",
+            "caption": "Contributor persona"
+          },
+          {
+            "name": "10-opens",
+            "from": "submitted",
+            "to": "opened",
+            "pad": 1,
+            "page": "10-worth-joining.md",
+            "caption": "Contributor opens HN"
+          },
+          {
+            "name": "10-joining",
+            "from": "joining_start",
+            "to": "joining_end",
+            "pad": 1,
+            "page": "10-worth-joining.md",
+            "caption": "Worth joining"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HNA",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "",
+        "media": "reader",
+        "page": "",
+        "title": "Hacker News article requests handled by a watcher",
+        "task": "The joint-hackernews skill used with the Reader persona; the agent watches the request queue (Monitor tool in claude, a wait loop in codex and pi) and answers article requests without \"handle the HN requests\".",
+        "what": "Auto-handling of the HN request queue.",
+        "who": "",
+        "cost": "",
+        "verify": [],
+        "mustNot": "",
+        "automated": "",
+        "steps": [
+          {
+            "do": "mark",
+            "name": "start"
+          },
+          {
+            "do": "terminal"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "${run} --harness ${harness} --skill joint-hackernews",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "mark",
+            "name": "launch"
+          },
+          {
+            "do": "session",
+            "seconds": 60
+          },
+          {
+            "do": "skipHarness",
+            "value": false
+          },
+          {
+            "do": "port"
+          },
+          {
+            "do": "placed",
+            "target": "term"
+          },
+          {
+            "do": "waitText",
+            "target": "term",
+            "text": "How do you use Hacker News",
+            "seconds": 150
+          },
+          {
+            "do": "mark",
+            "name": "picker"
+          },
+          {
+            "do": "form",
+            "text": "Reader|Balanced|Right"
+          },
+          {
+            "do": "mark",
+            "name": "submitted"
+          },
+          {
+            "do": "pageEval",
+            "name": "the dock tab is on the Hacker News page",
+            "text": "!!document.getElementById('hn-tab')",
+            "seconds": 300
+          },
+          {
+            "do": "wait",
+            "seconds": 2
+          },
+          {
+            "do": "mark",
+            "name": "opened"
+          },
+          {
+            "do": "mark",
+            "name": "auto_start"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "Handle the HN article requests automatically from now on: watch the queue for article requests only, process each one as it arrives, and keep watching until I tell you to stop. Do not wait for me to say handle the HN requests. If you watch with a command that has a timeout, use a 30 second timeout and start it again each time it times out.",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "wait",
+            "seconds": 20
+          },
+          {
+            "do": "pageEval",
+            "name": "nothing is queued yet and the agent has not been asked to handle anything else",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});return s.queue.filter(r=>r.status==='queued'||r.status==='processing').length===0})()",
+            "seconds": 10
+          },
+          {
+            "do": "pageEval",
+            "name": "the first story 📖 button was pressed (queued); no \"handle the HN requests\" is typed",
+            "text": "(()=>{const b=[...document.querySelectorAll('[data-article]')].filter(x=>{const r=document.querySelector('tr.athing[id=\"'+x.dataset.article+'\"]'),a=r&&r.querySelector('.titleline a');if(!a)return false;const t=(a.textContent+' '+a.href).toLowerCase();return !t.includes('[pdf]')&&!t.includes('.pdf')});if(b.length<1)return false;b[0].click();return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "pageEval",
+            "name": "the first article request left the queued state and is done without a prompt from the user (the watcher woke the agent)",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});const soft=e=>['nothing to summar','title line','only the title','js-rendered','script-rendered','javascript','rendered','pdf','paywall','paper text','login','blocked','readable','no text','empty','could not read','cannot read','unreadable','the site answered','linked site','site returned','http 4','http 5','could not be fetched','fetch failed'].some(f=>String(e||'').toLowerCase().includes(f));return s.queue.filter(r=>r.kind==='article'&&(r.status==='done'||(r.status==='failed'&&soft(r.error)))).length>=1})()",
+            "seconds": 300,
+            "diag": "window.__hnBridge({type:'hello'}).then(s=>s.queue)"
+          },
+          {
+            "do": "pageEval",
+            "name": "the first story shows a summary badge on the page",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});const soft=e=>['nothing to summar','title line','only the title','js-rendered','script-rendered','javascript','rendered','pdf','paywall','paper text','login','blocked','readable','no text','empty','could not read','cannot read','unreadable','the site answered','linked site','site returned','http 4','http 5','could not be fetched','fetch failed'].some(f=>String(e||'').toLowerCase().includes(f));return !!document.querySelector('.hn-art:not(.hn-queued)')||s.queue.some(r=>r.kind==='article'&&r.status==='failed'&&soft(r.error))})()",
+            "seconds": 60
+          },
+          {
+            "do": "mark",
+            "name": "auto_first"
+          },
+          {
+            "do": "pageEval",
+            "name": "a second story 📖 button was pressed (queued): the agent went back to watching after the first",
+            "text": "(()=>{const b=[...document.querySelectorAll('[data-article]')].filter(x=>{const r=document.querySelector('tr.athing[id=\"'+x.dataset.article+'\"]'),a=r&&r.querySelector('.titleline a');if(!a)return false;const t=(a.textContent+' '+a.href).toLowerCase();return !t.includes('[pdf]')&&!t.includes('.pdf')});if(b.length<1)return false;b[0].click();return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "pageEval",
+            "name": "the second article request is done too, again without a prompt",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});const soft=e=>['nothing to summar','title line','only the title','js-rendered','script-rendered','javascript','rendered','pdf','paywall','paper text','login','blocked','readable','no text','empty','could not read','cannot read','unreadable','the site answered','linked site','site returned','http 4','http 5','could not be fetched','fetch failed'].some(f=>String(e||'').toLowerCase().includes(f));return s.queue.filter(r=>r.kind==='article'&&(r.status==='done'||(r.status==='failed'&&soft(r.error)))).length>=2})()",
+            "seconds": 300,
+            "diag": "window.__hnBridge({type:'hello'}).then(s=>s.queue)"
+          },
+          {
+            "do": "pageEval",
+            "name": "no article request failed",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});const soft=e=>['nothing to summar','title line','only the title','js-rendered','script-rendered','javascript','rendered','pdf','paywall','paper text','login','blocked','readable','no text','empty','could not read','cannot read','unreadable','the site answered','linked site','site returned','http 4','http 5','could not be fetched','fetch failed'].some(f=>String(e||'').toLowerCase().includes(f));return s.queue.filter(r=>r.status==='failed'&&!soft(r.error)).length===0})()",
+            "seconds": 10,
+            "diag": "window.__hnBridge({type:'hello'}).then(s=>s.queue)"
+          },
+          {
+            "do": "mark",
+            "name": "auto_second"
+          },
+          {
+            "do": "type",
+            "target": "term",
+            "text": "Stop watching the HN queue now.",
+            "enter": true,
+            "ms": 10
+          },
+          {
+            "do": "wait",
+            "seconds": 15
+          },
+          {
+            "do": "pageEval",
+            "name": "a third story 📖 button was pressed (queued) after the watcher was stopped",
+            "text": "(()=>{const b=[...document.querySelectorAll('[data-article]')].filter(x=>{const r=document.querySelector('tr.athing[id=\"'+x.dataset.article+'\"]'),a=r&&r.querySelector('.titleline a');if(!a)return false;const t=(a.textContent+' '+a.href).toLowerCase();return !t.includes('[pdf]')&&!t.includes('.pdf')});if(b.length<1)return false;b[0].click();return true})()",
+            "seconds": 10
+          },
+          {
+            "do": "wait",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the third request is still queued: nothing watches any more",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});const soft=e=>['nothing to summar','title line','only the title','js-rendered','script-rendered','javascript','rendered','pdf','paywall','paper text','login','blocked','readable','no text','empty','could not read','cannot read','unreadable','the site answered','linked site','site returned','http 4','http 5','could not be fetched','fetch failed'].some(f=>String(e||'').toLowerCase().includes(f));return s.queue.filter(r=>r.kind==='article'&&r.status==='queued').length>=1&&s.queue.filter(r=>r.kind==='article'&&(r.status==='done'||(r.status==='failed'&&soft(r.error)))).length===2})()",
+            "seconds": 10,
+            "diag": "window.__hnBridge({type:'hello'}).then(s=>s.queue)"
+          },
+          {
+            "do": "mark",
+            "name": "auto_end"
+          }
+        ],
+        "gifs": []
+      }
+    }
+  ]
+}

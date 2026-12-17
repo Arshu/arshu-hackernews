@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // joint-hackernews: the helper behind the skill. `serve` is a daemon that stays attached to the joint session's browser
-// (CDP, default http://127.0.0.1:9222), injects hn-inject.js into every news.ycombinator.com document (so the options
+// (CDP: the session's DevTools address, see sessionCdp below), injects hn-inject.js into every news.ycombinator.com document (so the options
 // survive navigation, including the user's own clicks), looks up what HN's CSP stops the page fetching (user karma),
 // keeps the options and Claude's annotations, and reads the AI cost for the dock. The other commands talk to it over
 // 127.0.0.1 with a token.
@@ -32,7 +32,15 @@ const HOME = path.join(os.homedir(), '.joint-hackernews');
 // the harness this skill lives under (.agents = codex, .pi = pi): the worker and the cost reader use it, so another harness's calls never mix in
 const HARNESS = HERE.includes(`${path.sep}.agents${path.sep}`) ? 'codex' : HERE.includes(`${path.sep}.pi${path.sep}`) ? 'pi' : 'claude';
 const AGENT = { claude: 'Claude', codex: 'Codex', pi: 'Pi' }[HARNESS];   // the name the dock shows in its labels
-const CDP = process.env.JOINT_CDP || `http://127.0.0.1:${process.env.JOINT_CDP_PORT || 9222}`;
+// the session's browser: JOINT_CDP, else JOINT_CDP_PORT, else the `cdp` the launcher recorded in the working folder's session.json (the newer of the
+// desktop and the web one; an AST launcher takes a free port, and a harness it did not start has no variable), else 9222
+function sessionCdp() {
+  return ['joint-launcher', 'joint-launcher-web'].flatMap((tool) => {
+    const file = path.join(process.cwd(), '.joint', tool, 'session.json');
+    try { const { cdp } = JSON.parse(fs.readFileSync(file, 'utf8')); return cdp ? [{ cdp, at: fs.statSync(file).mtimeMs }] : []; } catch { return []; }
+  }).sort((a, b) => b.at - a.at)[0]?.cdp;
+}
+const CDP = process.env.JOINT_CDP || (process.env.JOINT_CDP_PORT ? `http://127.0.0.1:${process.env.JOINT_CDP_PORT}` : sessionCdp() || 'http://127.0.0.1:9222');
 const PLAYWRIGHT_DIR = path.join(os.homedir(), '.joint-browser', 'node');
 const F = { daemon: path.join(HOME, 'daemon.json'), options: path.join(HOME, 'options.json'), ann: path.join(HOME, 'annotations.json'),
   karma: path.join(HOME, 'karma.json'), costBase: path.join(HOME, 'cost-base.json'), bookmarks: path.join(HOME, 'bookmarks.json'), requests: path.join(HOME, 'requests.json'), log: path.join(HOME, 'daemon.log') };
