@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>joint-hackernews: read Hacker News with your AI assistant</title>
+<title>arshu-hackernews: read Hacker News with your AI assistant</title>
 <meta name="description" content="Read Hacker News with your AI assistant beside you: topic groups, fast-rising stories, tidier threads and summaries when you ask. Read-only, free and open source (MIT).">
 <link rel="canonical" href="https://hackernews.arshucs.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="joint-hackernews: read Hacker News with your AI assistant">
+<meta property="og:title" content="arshu-hackernews: read Hacker News with your AI assistant">
 <meta property="og:description" content="Topic groups, fast-rising stories, tidier threads and summaries when you ask. It only reads: it never posts for you.">
 <meta property="og:url" content="https://hackernews.arshucs.com/">
 <meta property="og:image" content="https://hackernews.arshucs.com/assets/social-hn.png">
@@ -65,9 +65,9 @@
 </style>
 </head>
 <body>
-<div role="note" style="max-width:52rem;margin:16px auto;padding:12px 16px;border:1px solid #d9a400;border-left-width:6px;border-radius:8px"><!-- disclaimer:start v=2 base=https://github.com/Arshu/joint-hackernews/blob/main/ -->
+<div role="note" style="max-width:52rem;margin:16px auto;padding:12px 16px;border:1px solid #d9a400;border-left-width:6px;border-radius:8px"><!-- disclaimer:start v=2 base=https://github.com/Arshu/arshu-hackernews/blob/main/ -->
 <p><strong>Fully vibe engineered and verified.</strong> This software was written entirely with an AI coding assistant, Claude, and verified in two ways. <a href="https://launcher.arshucs.com/Verification/behaviour-report.html">Behaviour Verification</a> is the screen recordings made with the <a href="https://launcher.arshucs.com">C# Launcher</a>, listed in the Verification Index, and the tests that apply. <a href="https://launcher.arshucs.com/Verification/structure-report.html">Structure Verification</a> is the shape, proof and function shape checks against a backing Lean4 implementation. It comes with no warranty (see the <a href="https://launcher.arshucs.com/license.html">MIT License</a>): use it at your own risk.</p>
-<p><strong>Verification index:</strong> <a href="https://github.com/Arshu/joint-hackernews/blob/main/Verification/README.md">Verification/README.md</a> lists what was verified and its screen recordings.</p>
+<p><strong>Verification index:</strong> <a href="https://github.com/Arshu/arshu-hackernews/blob/main/Verification/README.md">Verification/README.md</a> lists what was verified; its screen recordings are being re-made.</p>
 <p><strong>Working today, not perfect.</strong> Verified here means it passed the checks we wrote, on the dates shown. A requirement or a check may be missing or wrong, so the honest claim is that it works as far as we know today; it will improve as issues are found. Read the <a href="https://launcher.arshucs.com/Verification/verification-report.html">verification report</a>.</p>
 <p><strong>Contributing:</strong> code contributions are not accepted; see <a href="#contributing">Contributing</a>.</p>
 <!-- disclaimer:end --></div>
@@ -78,9 +78,8 @@
   <div class="row">
     <a class="btn" href="#try-it">Try it</a>
     <a class="btn alt" href="#see-it-run">See it run</a>
-    <a class="btn alt" href="https://github.com/Arshu/joint-hackernews">Source on GitHub</a>
+    <a class="btn alt" href="https://github.com/Arshu/arshu-hackernews">Source on GitHub</a>
   </div>
-  <figure class="hero"><img src="assets/hn-5-grouping.gif" alt="The assistant's terminal on the left; on the right, the Hacker News front page grouped by topic" width="960" loading="lazy"><figcaption>The assistant on the left, Hacker News on the right, sorted into your topics.</figcaption></figure>
 </header>
 
 <main class="wrap">
@@ -96,42 +95,24 @@
 
   <section id="see-it-run">
     <h2>See it run</h2>
-    <p class="note">I recorded these on 16 December 2026 with the skill running and the AI cost bar on. Each clip shows one feature. What you see on Hacker News will differ: it is whatever was on the front page that night.</p>
-    <p class="small">The yellow rings and the drawn tooltip box in a few clips were added for the recording, to show where to look. They are not part of the skill. On a phone, tap a clip to open it full size.</p>
-    <details class="group" open><summary><strong>The front page</strong> <span>(5 clips)</span></summary>
-      <figure><a href="media/tutorial/00-open-hacker-news.gif" title="Open the full-size clip"><img src="media/tutorial/00-open-hacker-news.gif" alt="Open Hacker News. After three quick questions, Hacker News opens with the HN tab on the right and the AI cost bar at the bottom." width="960" height="786" loading="lazy"></a><figcaption><strong>Open Hacker News.</strong> After three quick questions, Hacker News opens with the HN tab on the right and the AI cost bar at the bottom.</figcaption></figure>
-      <figure><a href="media/tutorial/01-dock.gif" title="Open the full-size clip"><img src="media/tutorial/01-dock.gif" alt="The dock. The dock shows only what a Reader needs, and it can sit on any side of the page." width="960" height="786" loading="lazy"></a><figcaption><strong>The dock.</strong> The dock shows only what a Reader needs, and it can sit on any side of the page.</figcaption></figure>
-      <figure><a href="media/tutorial/02-front-page-signals.gif" title="Open the full-size clip"><img src="media/tutorial/02-front-page-signals.gif" alt="Front-page signals. Badges for well-known submitters and for stories climbing fast. A story you have opened is dimmed." width="960" height="786" loading="lazy"></a><figcaption><strong>Front-page signals.</strong> Badges for well-known submitters and for stories climbing fast. A story you have opened is dimmed.</figcaption></figure>
-      <figure><a href="media/tutorial/03-topic-groups.gif" title="Open the full-size clip"><img src="media/tutorial/03-topic-groups.gif" alt="Topic groups. Stories get topic badges for free from keywords. Click a group to see only those, or ask Claude to sort the rest." width="960" height="786" loading="lazy"></a><figcaption><strong>Topic groups.</strong> Stories get topic badges for free from keywords. Click a group to see only those, or ask Claude to sort the rest.</figcaption></figure>
-      <figure><a href="media/tutorial/04-article-summary.gif" title="Open the full-size clip"><img src="media/tutorial/04-article-summary.gif" alt="Article summary. Click the book on a story and Claude reads the article. The row then shows the reading time and a short summary." width="960" height="786" loading="lazy"></a><figcaption><strong>Article summary.</strong> Click the book on a story and Claude reads the article. The row then shows the reading time and a short summary.</figcaption></figure>
-    </details>
-    <details class="group"><summary><strong>Reading a discussion</strong> <span>(3 clips)</span></summary>
-      <figure><a href="media/tutorial/05-reading-a-thread.gif" title="Open the full-size clip"><img src="media/tutorial/05-reading-a-thread.gif" alt="Reading a thread. Indent guides, the original poster highlighted, and a dark or sepia theme if you prefer." width="960" height="786" loading="lazy"></a><figcaption><strong>Reading a thread.</strong> Indent guides, the original poster highlighted, and a dark or sepia theme if you prefer.</figcaption></figure>
-      <figure><a href="media/tutorial/06-thread-summary.gif" title="Open the full-size clip"><img src="media/tutorial/06-thread-summary.gif" alt="Thread summary. Claude sums up the main positions, and every point links to the comments it came from." width="960" height="786" loading="lazy"></a><figcaption><strong>Thread summary.</strong> Claude sums up the main positions, and every point links to the comments it came from.</figcaption></figure>
-      <figure><a href="media/tutorial/07-label-comments.gif" title="Open the full-size clip"><img src="media/tutorial/07-label-comments.gif" alt="Label comments. Snarky, low-value and repeated comments fold down to one line. You can still open any of them." width="960" height="786" loading="lazy"></a><figcaption><strong>Label comments.</strong> Snarky, low-value and repeated comments fold down to one line. You can still open any of them.</figcaption></figure>
-    </details>
-    <details class="group"><summary><strong>Keeping track</strong> <span>(3 clips)</span></summary>
-      <figure><a href="media/tutorial/08-bookmarks.gif" title="Open the full-size clip"><img src="media/tutorial/08-bookmarks.gif" alt="Bookmarks. Star a story or a comment, add a note and tags, then find it again on your own bookmarks page." width="960" height="786" loading="lazy"></a><figcaption><strong>Bookmarks.</strong> Star a story or a comment, add a note and tags, then find it again on your own bookmarks page.</figcaption></figure>
-      <figure><a href="media/tutorial/09-cost-and-guard.gif" title="Open the full-size clip"><img src="media/tutorial/09-cost-and-guard.gif" alt="Cost and the guard. At the bottom of every page: a reminder not to post AI-written text, and what the session has cost so far." width="960" height="786" loading="lazy"></a><figcaption><strong>Cost and the guard.</strong> At the bottom of every page: a reminder not to post AI-written text, and what the session has cost so far.</figcaption></figure>
-      <figure><a href="media/tutorial/10-worth-joining.gif" title="Open the full-size clip"><img src="media/tutorial/10-worth-joining.gif" alt="Worth joining. For people who like to take part: new, quiet threads in your topics, and Ask HN posts nobody has answered yet." width="960" height="786" loading="lazy"></a><figcaption><strong>Worth joining.</strong> For people who like to take part: new, quiet threads in your topics, and Ask HN posts nobody has answered yet.</figcaption></figure>
-    </details>
+    <p class="note">The recordings are being re-made with the current Arshu launcher, in Claude Desktop. They will be back here when they are done.</p>
   </section>
 
   <section id="try-it">
     <h2>Try it</h2>
-    <p class="note">You need your AI assistant (Claude Code, Codex or pi) installed and signed in, Chrome or Edge, and Node.js 20 or newer. One command downloads the launcher and this skill into <code>~/AIWork</code> and opens the two windows.</p>
+    <p class="note">You need your AI assistant (Claude Code, Codex or pi) installed and signed in, Chrome or Edge, Node.js 20 or newer and .NET 10 or newer (the <a href="https://launcher.arshucs.com/docs/INSTALL-WITH-CLAUDE.html">install text</a> pasted into your assistant installs them). One command downloads the launcher's source file and this skill into <code>~/AIWork</code> and opens the two windows.</p>
     <h3 class="sub">Windows (PowerShell)</h3>
-    <pre class="cmd"><code>irm https://raw.githubusercontent.com/Arshu/joint-hackernews/main/hackernews.ps1 | iex</code></pre>
+    <pre class="cmd"><code>irm https://raw.githubusercontent.com/Arshu/arshu-hackernews/main/hackernews.ps1 | iex</code></pre>
     <h3 class="sub">Mac and Linux</h3>
-    <pre class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/Arshu/joint-hackernews/main/hackernews.sh | sh</code></pre>
-    <p class="note">You can read <a href="https://github.com/Arshu/joint-hackernews/blob/main/hackernews.ps1">hackernews.ps1</a> or <a href="https://github.com/Arshu/joint-hackernews/blob/main/hackernews.sh">hackernews.sh</a> first. Already have the launcher? Pick <strong>joint-hackernews</strong> on its first page.</p>
+    <pre class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/Arshu/arshu-hackernews/main/hackernews.sh | sh</code></pre>
+    <p class="note">You can read <a href="https://github.com/Arshu/arshu-hackernews/blob/main/hackernews.ps1">hackernews.ps1</a> or <a href="https://github.com/Arshu/arshu-hackernews/blob/main/hackernews.sh">hackernews.sh</a> first. Already have the launcher? Pick <strong>arshu-hackernews</strong> on its first page.</p>
   </section>
 
   <section>
     <h2>Part of Arshu Launcher</h2>
     <p class="note"><a href="https://launcher.arshucs.com">Arshu Launcher</a> opens your assistant's terminal next to a browser you share. This skill is its <strong>Active Browsing</strong> example.</p>
     <div class="cards">
-      <div class="card"><h3>Active Testing</h3><p>Run test scenarios and watch every step live, with recordings and a report. <a href="https://github.com/Arshu/joint-launcher-verify">joint-launcher-verify</a></p></div>
+      <div class="card"><h3>Active Testing</h3><p>Run test scenarios and watch every step live, with recordings and a report. <a href="https://github.com/Arshu/arshu-launcher-verify">arshu-launcher-verify</a></p></div>
       <div class="card"><h3>Active Learning</h3><p>A hands-on lesson your assistant teaches and checks on your own PC. <a href="https://localai.arshucs.com">Local AI Learning</a></p></div>
       <div class="card"><h3>Active Browsing</h3><p>Browse a site together, with new options on the page as you read. You are here.</p></div>
     </div>
@@ -139,7 +120,7 @@
 </main>
 
 <section id="contributing" class="wrap">
-<!-- contributing:start v=1 base=https://github.com/Arshu/joint-hackernews/blob/main/ -->
+<!-- contributing:start v=1 base=https://github.com/Arshu/arshu-hackernews/blob/main/ -->
 <h2>Contributing</h2>
 <p>This is a free and open source project under the <a href="https://launcher.arshucs.com/license.html">MIT License</a>. You are free to use, share and change it, even in a paid service.</p>
 <p><strong>Code contributions are not accepted.</strong> Only the maintainer changes this repository.</p>
@@ -153,7 +134,7 @@
 <!-- contributing:end -->
 </section>
 <footer class="wrap">
-  <p>By Sridharan Srinivasan. MIT licensed. <a href="https://github.com/Arshu/joint-hackernews">Source on GitHub</a>.</p>
+  <p>By Sridharan Srinivasan. MIT licensed. <a href="https://github.com/Arshu/arshu-hackernews">Source on GitHub</a>.</p>
   <p>An independent project, not affiliated with or endorsed by Y Combinator or Hacker News. Please do not post AI-written text on Hacker News: the people there want to read your own words.</p>
 </footer>
 </body>

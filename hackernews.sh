@@ -1,46 +1,29 @@
 #!/bin/sh
-# Arshu Launcher, Hacker News demo: downloads the launcher and the read-only Hacker News skill into ~/AIWork
+# Arshu Launcher, Hacker News demo: downloads the launcher's source file and the read-only Hacker News skill into ~/AIWork
 # and opens a terminal and a shared browser side by side on it. Usage: curl -fsSL <this file> | sh   (or: sh hackernews.sh [claude|codex|pi])
-# Needs your assistant installed and signed in, Chrome or Edge, and Node.js 20+. Nothing else is installed.
+# Needs your assistant installed and signed in, .NET 10+, Chrome or Edge, and Node.js 20+. Nothing else is installed.
 set -eu
 harness="${1:-claude}"
 base=https://raw.githubusercontent.com/Arshu/ArshuLauncher/main
-hnbase=https://raw.githubusercontent.com/Arshu/joint-hackernews/main
-rel=https://github.com/Arshu/ArshuLauncher/releases/latest/download
+hnbase=https://raw.githubusercontent.com/Arshu/arshu-hackernews/main
 case "$(uname -s)" in
-  Darwin) os=osx ;;
-  Linux) os=linux ;;
+  Darwin|Linux) ;;
   *) echo "Use hackernews.ps1 on Windows."; exit 1 ;;
 esac
-case "$(uname -m)" in
-  x86_64|amd64) arch=x64 ;;
-  arm64|aarch64) arch=arm64 ;;
-  *) echo "Unsupported CPU: $(uname -m)"; exit 1 ;;
-esac
+# The launcher is its one source file; it needs .NET 10 or newer (the assistant install text in the launcher's docs installs it).
+command -v dotnet >/dev/null 2>&1 && [ "$(dotnet --version | cut -d. -f1)" -ge 10 ] || { echo ".NET 10 or newer is needed: see https://launcher.arshucs.com/docs/INSTALL-WITH-CLAUDE.html (paste its text into your assistant)."; exit 1; }
 dir="$HOME/AIWork"
-mkdir -p "$dir/skills/joint-browser" "$dir/skills/joint-hackernews"
+mkdir -p "$dir/skills/arshu-browser" "$dir/skills/arshu-hackernews"
 cd "$dir"
-# The launcher is downloaded when it is missing or is not the latest release's (the release publishes the SHA-256 of each file).
-asset="runJointLauncher-$os-$arch"
-sha256() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | cut -d' ' -f1; else shasum -a 256 "$1" | cut -d' ' -f1; fi; }
-want=$(curl -fsSL https://api.github.com/repos/Arshu/ArshuLauncher/releases/latest | tr -d ' \n' | sed 's/},{/}\n{/g' | grep "\"name\":\"$asset\"" | sed 's/.*"digest":"sha256:\([0-9a-f]*\)".*/\1/')
-[ -n "$want" ] && [ "${#want}" = 64 ] || { echo "The latest release lists no $asset (or no digest for it)."; exit 1; }
-have=""
-[ -f runJointLauncher ] && have=$(sha256 runJointLauncher)
-if [ "$have" != "$want" ]; then
-  curl -fsSL "$rel/$asset" -o runJointLauncher.new
-  [ "$(sha256 runJointLauncher.new)" = "$want" ] || { echo "The downloaded $asset does not match the release's SHA-256."; rm -f runJointLauncher.new; exit 1; }
-  chmod +x runJointLauncher.new
-  mv -f runJointLauncher.new runJointLauncher
-fi
-# joint-browser comes from the launcher's repository, joint-hackernews from this one.
-for f in joint-browser/SKILL.md joint-browser/browser.mjs; do
+curl -fsSL "$base/csharp/Tools/ArshuLauncher/runArshuLauncher.cs" -o runArshuLauncher.cs
+# arshu-browser comes from the launcher's repository, arshu-hackernews from this one.
+for f in arshu-browser/SKILL.md arshu-browser/browser.mjs; do
   curl -fsSL "$base/skills/$f" -o "skills/$f"
 done
-for f in joint-hackernews/SKILL.md joint-hackernews/hn.mjs joint-hackernews/hn-inject.js joint-hackernews/modules.json; do
+for f in arshu-hackernews/SKILL.md arshu-hackernews/hn.mjs arshu-hackernews/hn-inject.js arshu-hackernews/modules.json; do
   curl -fsSL "$hnbase/skills/$f" -o "skills/$f"
 done
-[ -f runJointLauncher.json ] || printf '{\n  "DefaultHarness": "claude",\n  "DefaultSkill": "",\n  "DefaultPosition": "left:right",\n  "DefaultRatio": "1:2",\n  "DefaultBrowser": "",\n  "Skills": { "joint-hackernews": "skills/joint-hackernews/SKILL.md" }\n}\n' > runJointLauncher.json
+[ -f runArshuLauncher.json ] || printf '{\n  "DefaultHarness": "claude",\n  "DefaultSkill": "",\n  "DefaultPosition": "left:right",\n  "DefaultRatio": "1:2",\n  "DefaultBrowser": "",\n  "Skills": { "arshu-hackernews": "skills/arshu-hackernews/SKILL.md" }\n}\n' > runArshuLauncher.json
 echo "Folder: $dir"
 # Run from inside an assistant session (or any program whose input is no console, which `curl | sh` is) the launcher refuses --skill:
 # open a terminal of its own. The assistant is recognised as the launcher does: Claude Code and pi mark their children, any harness
@@ -54,5 +37,5 @@ while [ "$inside" = 0 ] && [ "${pid:-0}" -gt 1 ] && [ "$n" -lt 32 ]; do
   pid=$(ps -o ppid= -p "$pid" | tr -d ' ')
   n=$((n + 1))
 done
-if [ "$inside" = 1 ]; then exec ./runJointLauncher --harness "$harness" --skill joint-hackernews --newterminal; fi
-exec ./runJointLauncher --harness "$harness" --skill joint-hackernews
+if [ "$inside" = 1 ]; then exec dotnet run runArshuLauncher.cs -- --harness "$harness" --skill arshu-hackernews --newterminal; fi
+exec dotnet run runArshuLauncher.cs -- --harness "$harness" --skill arshu-hackernews

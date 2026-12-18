@@ -35,8 +35,8 @@
         "media": "reader",
         "page": "",
         "title": "Hacker News with the Reader persona",
-        "task": "The joint-hackernews skill launched from a plain terminal and used with the Reader persona.",
-        "what": "The joint-hackernews skill launched from a plain terminal and used with the Reader persona.",
+        "task": "The arshu-hackernews skill launched from a plain terminal and used with the Reader persona.",
+        "what": "The arshu-hackernews skill launched from a plain terminal and used with the Reader persona.",
         "who": "",
         "cost": "",
         "verify": [],
@@ -53,7 +53,7 @@
           {
             "do": "type",
             "target": "term",
-            "text": "${run} --harness ${harness} --skill joint-hackernews",
+            "text": "${run} --harness ${harness} --skill arshu-hackernews",
             "enter": true,
             "ms": 10
           },
@@ -511,18 +511,18 @@
           {
             "do": "pageEval",
             "name": "the 'All 12 bookmarks' link (opens a new tab) was clicked",
-            "text": "(()=>{const a=document.getElementById('hn-allbm');if(!a||a.getAttribute('href')!=='/joint-bookmarks'||a.getAttribute('target')!=='_blank')return false;a.click();return true})()",
+            "text": "(()=>{const a=document.getElementById('hn-allbm');if(!a||a.getAttribute('href')!=='/arshu-bookmarks'||a.getAttribute('target')!=='_blank')return false;a.click();return true})()",
             "seconds": 10
           },
           {
             "do": "pageUse",
-            "text": "joint-bookmarks",
+            "text": "arshu-bookmarks",
             "seconds": 30
           },
           {
             "do": "pageEval",
             "name": "the bookmarks page shows all 12 bookmarks on one page (25 per page) and no dock",
-            "text": "(()=>{const r=location.pathname==='/joint-bookmarks'&&document.querySelectorAll('.row').length===12&&/^12 bookmarks/.test(document.getElementById('count').textContent)&&/page 1 of 1/.test(document.getElementById('pos').textContent)&&!document.getElementById('hn-tab');if(!r)throw new Error(JSON.stringify({path:location.pathname,rows:document.querySelectorAll('.row').length,count:(document.getElementById('count')||{}).textContent,pos:(document.getElementById('pos')||{}).textContent,tab:!!document.getElementById('hn-tab'),err:(document.getElementById('err')||{}).textContent,bridge:typeof window.__hnBridge,body:document.body.innerText.slice(0,160)}));return true})()",
+            "text": "(()=>{const r=location.pathname==='/arshu-bookmarks'&&document.querySelectorAll('.row').length===12&&/^12 bookmarks/.test(document.getElementById('count').textContent)&&/page 1 of 1/.test(document.getElementById('pos').textContent)&&!document.getElementById('hn-tab');if(!r)throw new Error(JSON.stringify({path:location.pathname,rows:document.querySelectorAll('.row').length,count:(document.getElementById('count')||{}).textContent,pos:(document.getElementById('pos')||{}).textContent,tab:!!document.getElementById('hn-tab'),err:(document.getElementById('err')||{}).textContent,bridge:typeof window.__hnBridge,body:document.body.innerText.slice(0,160)}));return true})()",
             "seconds": 30
           },
           {
@@ -840,8 +840,8 @@
         "media": "contributor",
         "page": "",
         "title": "Hacker News with the Contributor persona",
-        "task": "The joint-hackernews skill launched from a plain terminal and used with the Contributor persona.",
-        "what": "The joint-hackernews skill launched from a plain terminal and used with the Contributor persona.",
+        "task": "The arshu-hackernews skill launched from a plain terminal and used with the Contributor persona.",
+        "what": "The arshu-hackernews skill launched from a plain terminal and used with the Contributor persona.",
         "who": "",
         "cost": "",
         "verify": [],
@@ -858,7 +858,7 @@
           {
             "do": "type",
             "target": "term",
-            "text": "${run} --harness ${harness} --skill joint-hackernews",
+            "text": "${run} --harness ${harness} --skill arshu-hackernews",
             "enter": true,
             "ms": 10
           },
@@ -996,7 +996,7 @@
         "media": "reader",
         "page": "",
         "title": "Hacker News article requests handled by a watcher",
-        "task": "The joint-hackernews skill used with the Reader persona; the agent watches the request queue (Monitor tool in claude, a wait loop in codex and pi) and answers article requests without \"handle the HN requests\".",
+        "task": "The arshu-hackernews skill used with the Reader persona; the agent watches the request queue (Monitor tool in claude, a wait loop in codex and pi) and answers article requests without \"handle the HN requests\".",
         "what": "Auto-handling of the HN request queue.",
         "who": "",
         "cost": "",
@@ -1014,7 +1014,7 @@
           {
             "do": "type",
             "target": "term",
-            "text": "${run} --harness ${harness} --skill joint-hackernews",
+            "text": "${run} --harness ${harness} --skill arshu-hackernews",
             "enter": true,
             "ms": 10
           },
