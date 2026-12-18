@@ -159,7 +159,8 @@ function findCostReader() {
   if (process.env.ARSHU_COST_READER) return process.env.ARSHU_COST_READER;   // the launcher's: the script, or a tool binary that carries the reader
   for (let dir of [process.cwd(), HERE]) {
     for (let i = 0; i < 8; i++, dir = path.dirname(dir)) {
-      for (const rel of ['csharp/ArshuCost/ArshuCostAST.cs', 'ArshuCost/ArshuCostAST.cs', 'ArshuCostAST.cs']) {
+      // runArshuLauncher.cs carries the reader behind --cost: a session in a desktop app (claudeapp, codexapp) has no ARSHU_COST_READER, the launcher script in the folder is the reader
+      for (const rel of ['csharp/ArshuCost/ArshuCostAST.cs', 'ArshuCost/ArshuCostAST.cs', 'ArshuCostAST.cs', 'runArshuLauncher.cs']) {
         const f = path.join(dir, rel); if (fs.existsSync(f)) return f;
       }
     }
