@@ -55,7 +55,9 @@ comment labels) cost tokens; everything else is free. How each feature was check
 
 ## See it run
 
-The recordings that were here are being re-made with the current Arshu launcher, in Claude Desktop. They will be back when they are done.
+In Claude Desktop, with the launcher open: the assistant finds the skill, opens Hacker News in the shared browser on the right, groups the front page by topic and lists the groups. The cost bar stays at the bottom.
+
+![In Claude Desktop the assistant opens Hacker News in the shared browser, groups the front page by topic and lists the groups in the chat](assets/hackernews-groups.gif)
 
 ## The other examples
 
