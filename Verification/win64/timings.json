@@ -1,5 +1,23 @@
 {
   "claudeapp": {
-    "HN": { "seconds": 122.1, "pass": true, "date": "2026-12-19", "host": "I9PC" }
+    "HN": { "seconds": 147.5, "pass": true, "date": "2026-12-19", "host": "I9PC" },
+    "HN06": { "seconds": 0.1, "pass": true, "date": "2026-12-19", "host": "I9PC" },
+    "HN07": { "seconds": 0.0, "pass": true, "date": "2026-12-19", "host": "I9PC" },
+    "HN08": { "seconds": 0.3, "pass": true, "date": "2026-12-19", "host": "I9PC" },
+    "HN12": { "seconds": 0.1, "pass": true, "date": "2026-12-19", "host": "I9PC" },
+    "HN13": { "seconds": 0.0, "pass": true, "date": "2026-12-19", "host": "I9PC" },
+    "HN14": { "seconds": 0.1, "pass": true, "date": "2026-12-19", "host": "I9PC" },
+    "HN15": { "seconds": 0.1, "pass": true, "date": "2026-12-19", "host": "I9PC" },
+    "HN17": { "seconds": 0.0, "pass": true, "date": "2026-12-19", "host": "I9PC" },
+    "HN18": { "seconds": 0.1, "pass": true, "date": "2026-12-19", "host": "I9PC" },
+    "HN19": { "seconds": 0.1, "pass": true, "date": "2026-12-19", "host": "I9PC" },
+    "HN25": { "seconds": 0.2, "pass": true, "date": "2026-12-19", "host": "I9PC" },
+    "HN26": { "seconds": 8.5, "pass": true, "date": "2026-12-19", "host": "I9PC" },
+    "HN27": { "seconds": 0.1, "pass": true, "date": "2026-12-19", "host": "I9PC" },
+    "HN28": { "seconds": 0.1, "pass": true, "date": "2026-12-19", "host": "I9PC" },
+    "HN29": { "seconds": 0.2, "pass": true, "date": "2026-12-19", "host": "I9PC" },
+    "HN30": { "seconds": 6.3, "pass": true, "date": "2026-12-19", "host": "I9PC" },
+    "HN35": { "seconds": 0.0, "pass": true, "date": "2026-12-19", "host": "I9PC" },
+    "HN36": { "seconds": 1.0, "pass": true, "date": "2026-12-19", "host": "I9PC" }
   }
 }
