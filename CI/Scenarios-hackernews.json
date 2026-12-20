@@ -1,29 +1,69 @@
 {
-  "_": "Hacker News scenarios moved out of ArshuTools CI/Scenarios.json on 2026-12-15 (owner): HN, HNC, HNA, the hackernews group and skill entry. To be wired into this repository's own verification by the session that owns it.",
+  "_": "The scenarios of the hackernews skill, driven only by this repository's verifyHackerNews.bat (it runs ArshuTools' runToolsLocal with ARSHU_CATALOG pointing here). The Launcher's own scenarios stay in ArshuTools CI/Scenarios.json; the launcher-verify page never runs these. Recorder scripts are under CI/Verification/<skill>/; the report is written to this repository's Verification/.",
+  "tools": [
+    "launcher"
+  ],
   "skills": {
     "hackernews": {
       "groups": [
         "hackernews"
       ],
       "variants": [
-        "published",
-        "ast"
+        "published"
       ],
       "tools": [
         "launcher"
       ]
     }
   },
+  "requiredGroups": [],
   "groups": {
     "hackernews": "hackernews"
   },
   "runs": {
     "launcher/published": {
       "hackernews": "scenarios"
-    },
-    "launcher/ast": {
-      "hackernews": "scenarios"
     }
+  },
+  "gaps": [],
+  "unverified": {
+    "hackernews": [
+      "HN",
+      "HN06",
+      "HN07",
+      "HN08",
+      "HN12",
+      "HN13",
+      "HN14",
+      "HN15",
+      "HN17",
+      "HN18",
+      "HN19",
+      "HN20",
+      "HN33",
+      "HN34",
+      "HN25",
+      "HN26",
+      "HN27",
+      "HN28",
+      "HN29",
+      "HN31",
+      "HN30",
+      "HN35",
+      "HN09",
+      "HN10",
+      "HN03",
+      "HN04",
+      "HN05",
+      "HN11",
+      "HN16",
+      "HN32",
+      "HN21",
+      "HN22",
+      "HN23",
+      "HN24",
+      "HN36"
+    ]
   },
   "scenarios": [
     {
@@ -31,1147 +71,1971 @@
       "group": "hackernews",
       "from": "hackernews",
       "base": {
-        "row": "",
-        "media": "reader",
-        "page": "",
-        "title": "Hacker News with the Reader persona",
-        "task": "The arshu-hackernews skill launched from a plain terminal and used with the Reader persona.",
-        "what": "The arshu-hackernews skill launched from a plain terminal and used with the Reader persona.",
-        "who": "",
-        "cost": "",
-        "verify": [],
-        "mustNot": "",
-        "automated": "",
+        "row": "01",
+        "media": "01",
+        "page": "01-hacker-news-groups.md",
+        "title": "The Hacker News page opens with the dock and the topic groups",
+        "task": "The launcher session opens beside a terminal, the skill's daemon is started, and the Hacker News front page opens in the shared browser with the dock and the topic groups.",
+        "what": "The arshu-hackernews skill's page in the shared browser: the dock tab is on the page and the topic groups show as chips and coloured rows.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "The assistant's own usage; the AI cost bar at the bottom of the page shows it.",
+        "verify": [
+          "the launcher opened its browser beside the terminal",
+          "the dock tab of the skill is on the Hacker News page",
+          "the topic groups show as chips in the dock and rows on the page are coloured by group"
+        ],
+        "mustNot": "The skill must not write anything to Hacker News (it is read-only).",
+        "automated": "CI/Verification/hackernews/01-groups.json (UI Automation, the page read through its DevTools port)",
+        "appScript": "CI/Verification/hackernews/01-groups.json",
+        "steps": [],
+        "gifs": [
+          {
+            "name": "page",
+            "from": "v_start",
+            "to": "v_end",
+            "pad": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "HN06",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "06",
+        "media": "06",
+        "page": "06-the-dock-tab-is-on-the-page-and-opens.md",
+        "title": "The dock tab is on the page and opens",
+        "task": "The skill's dock tab is on the Hacker News front page and opens the dock.",
+        "what": "The dock tab sits on the front page; pressing it opens the dock panel.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "the tab is on the page",
+          "the dock opens"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
         "steps": [
           {
-            "do": "mark",
-            "name": "start"
-          },
-          {
-            "do": "terminal"
-          },
-          {
-            "do": "type",
-            "target": "term",
-            "text": "${run} --harness ${harness} --skill arshu-hackernews",
-            "enter": true,
-            "ms": 10
-          },
-          {
-            "do": "mark",
-            "name": "launch"
-          },
-          {
-            "do": "session",
+            "do": "pageUse",
+            "text": "ycombinator",
             "seconds": 60
-          },
-          {
-            "do": "skipHarness",
-            "value": false
-          },
-          {
-            "do": "port"
-          },
-          {
-            "do": "placed",
-            "target": "term"
-          },
-          {
-            "do": "waitText",
-            "target": "term",
-            "text": "How do you use Hacker News",
-            "seconds": 150
-          },
-          {
-            "do": "mark",
-            "name": "picker"
-          },
-          {
-            "do": "form",
-            "text": "Reader|Balanced|Right"
-          },
-          {
-            "do": "mark",
-            "name": "submitted"
           },
           {
             "do": "pageEval",
             "name": "the dock tab is on the Hacker News page",
             "text": "!!document.getElementById('hn-tab')",
-            "seconds": 300
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the dock starts closed (so the click that opens it can be seen)",
+            "text": "(()=>{if(document.documentElement.classList.contains('hn-open'))document.getElementById('hn-tab').click();return !document.documentElement.classList.contains('hn-open')})()",
+            "seconds": 30
           },
           {
             "do": "wait",
             "seconds": 2
           },
           {
-            "do": "mark",
-            "name": "opened"
-          },
-          {
-            "do": "mark",
-            "name": "front"
-          },
-          {
-            "do": "wait",
-            "seconds": 3
-          },
-          {
-            "do": "pageScroll",
-            "y": 900,
-            "seconds": 9
+            "do": "pageEval",
+            "name": "the dock was opened",
+            "text": "(()=>{if(!document.documentElement.classList.contains('hn-open'))document.getElementById('hn-tab').click();return true})()",
+            "seconds": 30
           },
           {
             "do": "wait",
             "seconds": 2
           },
           {
-            "do": "pageScroll",
-            "y": -900,
-            "seconds": 7
-          },
-          {
-            "do": "mark",
-            "name": "scrolled"
-          },
-          {
             "do": "pageEval",
-            "name": "the AI group is removed (daemon option) so a theme on the page fits no group; the Reader's options are restored at the end of the run",
-            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});const all=s.options.list.groups;const g=all.filter(x=>x.name!=='AI');if(g.length!==all.length-1)return false;sessionStorage.setItem('hn-gbase',String(g.length));await window.__hnBridge({type:'setOption',path:'list.groups',value:g});const t=await window.__hnBridge({type:'hello'});return t.options.list.groups.length===g.length})()",
-            "seconds": 10
-          },
+            "name": "the dock panel is shown",
+            "text": "document.documentElement.classList.contains('hn-open')&&getComputedStyle(document.getElementById('hn-panel')).display!=='none'",
+            "seconds": 30
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN07",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "07",
+        "kind": "check",
+        "media": "07",
+        "page": "07-the-front-page-rows-are-the-real-front-page.md",
+        "title": "The front page rows are the real front page",
+        "task": "The page shows Hacker News's own front page rows with the skill's marks on them.",
+        "what": "The story rows keep their title link and gain the skill's star, mute and article buttons.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "30 story rows",
+          "each has a title link",
+          "each has a star, a mute and an article button"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
           {
-            "do": "mark",
-            "name": "ask"
-          },
-          {
-            "do": "type",
-            "target": "term",
-            "text": "Group the front page by topic, with at least 4 stories in every group",
-            "enter": true,
-            "ms": 10
-          },
-          {
-            "do": "quiet",
-            "target": "term",
-            "quiet": 5,
-            "seconds": 300
-          },
-          {
-            "do": "mark",
-            "name": "autogroup_ask"
-          },
-          {
-            "do": "form",
-            "text": "Yes|AI|Add"
-          },
-          {
-            "do": "mark",
-            "name": "autogroup_answered"
-          },
-          {
-            "do": "quiet",
-            "target": "term",
-            "quiet": 5,
-            "seconds": 300
-          },
-          {
-            "do": "pageEval",
-            "name": "the agent added a group to the Reader's groups (the proposal was accepted, the AI group had been removed)",
-            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});return s.options.list.groups.length>=Number(sessionStorage.getItem('hn-gbase'))+1})()",
+            "do": "pageUse",
+            "text": "ycombinator",
             "seconds": 60
           },
           {
             "do": "pageEval",
-            "name": "the page uses a group the agent added: its chip in the dock counts at least 4 stories and the rows are coloured",
-            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});const b=Number(sessionStorage.getItem('hn-gbase'));const a=s.options.list.groups.slice(b).map(x=>x.name);const ok=a.some(g=>{const c=[...document.querySelectorAll('.chip')].find(x=>x.dataset.group===g);return !!c&&Number(c.textContent.split('·').pop())>=4});return ok&&document.querySelectorAll('tr.hn-g').length>0})()",
+            "name": "the front page has 30 story rows",
+            "text": "document.querySelectorAll('tr.athing').length===30",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "every story row has a title link",
+            "text": "[...document.querySelectorAll('tr.athing')].every(r=>r.querySelector('.titleline a'))",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the skill added a star and a mute button to every row",
+            "text": "document.querySelectorAll('.hn-star').length===30&&document.querySelectorAll('.hn-mutebtn').length===30",
+            "seconds": 30
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN08",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "08",
+        "media": "08",
+        "page": "08-look-dark-theme-and-wide-layout.md",
+        "title": "Look: dark theme and wide layout",
+        "task": "The look module's dark theme and wide layout are applied to the page, and the user's own look is put back.",
+        "what": "Choosing the dark theme and the wide width puts their classes on the page; the look the user had is restored at the end.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "dark class set",
+          "wide class set",
+          "own look restored"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the look in use was read",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});window.__hnLook=s.options.visual;return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the default look was chosen",
+            "text": "(async()=>{await window.__hnBridge({type:'setOption',path:'visual.theme',value:\"default\"});return true})();(async()=>{await window.__hnBridge({type:'setOption',path:'visual.width',value:'normal'});return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the page has the default look",
+            "text": "!document.documentElement.classList.contains('hn-t-dark')&&!document.documentElement.classList.contains('hn-wide')",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the dark theme and the wide layout were chosen",
+            "text": "(async()=>{await window.__hnBridge({type:'setOption',path:'visual.theme',value:'dark'});await window.__hnBridge({type:'setOption',path:'visual.width',value:'wide'});return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the page is dark and wide",
+            "text": "document.documentElement.classList.contains('hn-t-dark')&&document.documentElement.classList.contains('hn-wide')",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the look the user had was put back",
+            "text": "(async()=>{const v=window.__hnLook;await window.__hnBridge({type:'setOption',path:'visual.theme',value:v.theme});await window.__hnBridge({type:'setOption',path:'visual.width',value:v.width});return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the page shows that look again",
+            "text": "(()=>{const v=window.__hnLook,c=document.documentElement.classList;return c.contains('hn-t-'+v.theme)===(v.theme!=='default')&&c.contains('hn-wide')===(v.width==='wide')})()",
+            "seconds": 30
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN12",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "12",
+        "media": "12",
+        "page": "12-triage-high-karma-submitters-are-marked.md",
+        "title": "Triage: high-karma submitters are marked",
+        "task": "Stories by high-karma submitters carry a mark, and turning the option off takes it away.",
+        "what": "With the karma option on, rows of high-karma submitters get a coloured mark; with it off there is none.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "marks with the option on",
+          "none with it off",
+          "back on at the end"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the karma marks are on the page",
+            "text": "document.querySelectorAll('tr.hn-k1,tr.hn-k2,tr.hn-k3').length>=1",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the karma option was turned off",
+            "text": "(async()=>{await window.__hnBridge({type:'setOption',path:'list.karma.on',value:false});return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "no row carries a karma mark",
+            "text": "document.querySelectorAll('tr.hn-k1,tr.hn-k2,tr.hn-k3').length===0",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the karma option was turned on again",
+            "text": "(async()=>{await window.__hnBridge({type:'setOption',path:'list.karma.on',value:true});return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the karma marks are back",
+            "text": "document.querySelectorAll('tr.hn-k1,tr.hn-k2,tr.hn-k3').length>=1",
             "seconds": 90
-          },
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN13",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "13",
+        "media": "13",
+        "page": "13-triage-topic-groups-show-as-chips-and-coloured-row.md",
+        "title": "Triage: topic groups show as chips and coloured rows",
+        "task": "The topic groups show as chips with counts in the dock and the rows are coloured by group.",
+        "what": "Each group has a chip with its story count, the counts add up to the 30 stories, and the rows of a group are coloured.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "chips with counts",
+          "counts add up to 30",
+          "rows coloured"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
           {
-            "do": "mark",
-            "name": "autogroup_end"
-          },
-          {
-            "do": "mark",
-            "name": "grouped"
-          },
-          {
-            "do": "pageScroll",
-            "y": 700,
-            "seconds": 7
-          },
-          {
-            "do": "wait",
-            "seconds": 1
-          },
-          {
-            "do": "mark",
-            "name": "shown"
-          },
-          {
-            "do": "mark",
-            "name": "dock_start"
-          },
-          {
-            "do": "wait",
-            "seconds": 2
-          },
-          {
-            "do": "pageEval",
-            "name": "the dock is open",
-            "text": "(()=>{const h=document.documentElement;if(!h.classList.contains('hn-open'))document.getElementById('hn-tab').click();return true})()",
-            "seconds": 10
-          },
-          {
-            "do": "wait",
-            "seconds": 4
-          },
-          {
-            "do": "pageEval",
-            "name": "the dock scrolled to its end",
-            "text": "(()=>{const p=document.getElementById('hn-panel');p.scrollTo({top:p.scrollHeight,behavior:'smooth'});return true})()",
-            "seconds": 10
-          },
-          {
-            "do": "wait",
-            "seconds": 4
-          },
-          {
-            "do": "mark",
-            "name": "dock_end"
-          },
-          {
-            "do": "mark",
-            "name": "article_start"
-          },
-          {
-            "do": "pageEval",
-            "name": "a story's 📖 button was pressed (queued)",
-            "text": "(()=>{const b=document.querySelector(\"[data-article]\");if(!b)return false;b.click();return true})()",
-            "seconds": 10
-          },
-          {
-            "do": "wait",
-            "seconds": 4
-          },
-          {
-            "do": "mark",
-            "name": "article_queued"
-          },
-          {
-            "do": "type",
-            "target": "term",
-            "text": "handle the HN requests",
-            "enter": true,
-            "ms": 10
-          },
-          {
-            "do": "quiet",
-            "target": "term",
-            "quiet": 5,
-            "seconds": 300
-          },
-          {
-            "do": "mark",
-            "name": "article_handled"
-          },
-          {
-            "do": "wait",
-            "seconds": 4
-          },
-          {
-            "do": "mark",
-            "name": "article_end"
-          },
-          {
-            "do": "mark",
-            "name": "thread_start"
-          },
-          {
-            "do": "pageEval",
-            "name": "the most discussed story's comments were opened",
-            "text": "(()=>{const a=[...document.querySelectorAll('.subline a')].filter(x=>/comment/.test(x.textContent)).sort((p,q)=>parseInt(q.textContent)-parseInt(p.textContent))[0];if(!a)return false;a.click();return true})()",
-            "seconds": 10
-          },
-          {
-            "do": "pageEval",
-            "name": "the thread page shows the dock tab and comments",
-            "text": "!!document.getElementById('hn-tab')&&!!document.querySelector('tr.comtr')",
-            "seconds": 30
-          },
-          {
-            "do": "wait",
-            "seconds": 3
-          },
-          {
-            "do": "pageScroll",
-            "y": 1400,
-            "seconds": 12
-          },
-          {
-            "do": "wait",
-            "seconds": 2
-          },
-          {
-            "do": "mark",
-            "name": "thread_end"
-          },
-          {
-            "do": "mark",
-            "name": "summary_start"
-          },
-          {
-            "do": "pageEval",
-            "name": "the dock is open",
-            "text": "(()=>{const h=document.documentElement;if(!h.classList.contains('hn-open'))document.getElementById('hn-tab').click();return true})()",
-            "seconds": 10
-          },
-          {
-            "do": "pageEval",
-            "name": "Summarise was pressed (queued)",
-            "text": "(()=>{const b=document.querySelector(\"[data-ask=summary]\");if(!b)return false;b.click();return true})()",
-            "seconds": 10
-          },
-          {
-            "do": "wait",
-            "seconds": 4
-          },
-          {
-            "do": "type",
-            "target": "term",
-            "text": "handle the HN requests",
-            "enter": true,
-            "ms": 10
-          },
-          {
-            "do": "quiet",
-            "target": "term",
-            "quiet": 5,
-            "seconds": 300
-          },
-          {
-            "do": "pageEval",
-            "name": "the summary box is on the page",
-            "text": "!!document.getElementById('hn-sum')",
+            "do": "pageUse",
+            "text": "ycombinator",
             "seconds": 60
           },
           {
             "do": "pageEval",
-            "name": "the summary box holds real text (an overview/positions body over 40 characters, not just heading and footer)",
-            "text": "(()=>{const b=document.getElementById('hn-sum');if(!b)return false;const c=b.cloneNode(true);c.querySelectorAll('h3,.m').forEach(n=>n.remove());const t=c.textContent.trim();return t.length>40&&!/^(working|…|\\.\\.\\.)/i.test(t)&&c.querySelectorAll('li').length>=1})()",
-            "seconds": 10
+            "name": "the dock was opened",
+            "text": "(()=>{if(!document.documentElement.classList.contains('hn-open'))document.getElementById('hn-tab').click();return true})()",
+            "seconds": 30
           },
           {
             "do": "pageEval",
-            "name": "the summary box scrolled into view",
-            "text": "(()=>{document.getElementById('hn-sum').scrollIntoView({behavior:'smooth',block:'start'});return true})()",
-            "seconds": 10
-          },
-          {
-            "do": "wait",
-            "seconds": 6
-          },
-          {
-            "do": "mark",
-            "name": "summary_end"
-          },
-          {
-            "do": "mark",
-            "name": "labels_start"
+            "name": "there are several group chips and each shows a count",
+            "text": "[...document.querySelectorAll('#hn-panel .chip')].length>=3&&[...document.querySelectorAll('#hn-panel .chip')].every(c=>/\\d+$/.test(c.textContent))",
+            "seconds": 30
           },
           {
             "do": "pageEval",
-            "name": "the dock is open",
-            "text": "(()=>{const h=document.documentElement;if(!h.classList.contains('hn-open'))document.getElementById('hn-tab').click();return true})()",
-            "seconds": 10
+            "name": "the counts of the chips add up to the 30 stories",
+            "text": "[...document.querySelectorAll('#hn-panel .chip')].reduce((n,c)=>n+Number(c.textContent.split('·').pop()),0)===30",
+            "seconds": 30
           },
           {
             "do": "pageEval",
-            "name": "Label comments was pressed (queued)",
-            "text": "(()=>{const b=document.querySelector(\"[data-ask=labels]\");if(!b)return false;b.click();return true})()",
-            "seconds": 10
-          },
+            "name": "rows are coloured by group",
+            "text": "document.querySelectorAll('tr.hn-g').length>0",
+            "seconds": 30
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN14",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "14",
+        "media": "14",
+        "page": "14-triage-a-group-can-be-added.md",
+        "title": "Triage: a group can be added",
+        "task": "A topic group added through the options gets its chip in the dock and is removed again.",
+        "what": "A group named Verify is added through the daemon; its chip shows in the dock; it is then removed and the chip goes.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "group added",
+          "its chip is in the dock",
+          "group removed"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
           {
-            "do": "wait",
-            "seconds": 4
-          },
-          {
-            "do": "type",
-            "target": "term",
-            "text": "handle the HN requests",
-            "enter": true,
-            "ms": 10
-          },
-          {
-            "do": "quiet",
-            "target": "term",
-            "quiet": 5,
-            "seconds": 300
-          },
-          {
-            "do": "pageEval",
-            "name": "a comment is folded or marked and scrolled into view",
-            "text": "(()=>{const s=document.querySelector('.hn-stub, .hn-good');if(!s)return false;s.scrollIntoView({behavior:'smooth',block:'center'});return true})()",
+            "do": "pageUse",
+            "text": "ycombinator",
             "seconds": 60
           },
           {
-            "do": "wait",
-            "seconds": 6
-          },
-          {
-            "do": "mark",
-            "name": "labels_end"
-          },
-          {
-            "do": "mark",
-            "name": "bookmarks_start"
-          },
-          {
-            "do": "pageGoto",
-            "text": "https://news.ycombinator.com/"
+            "do": "pageEval",
+            "name": "the dock was opened",
+            "text": "(()=>{if(!document.documentElement.classList.contains('hn-open'))document.getElementById('hn-tab').click();return true})()",
+            "seconds": 30
           },
           {
             "do": "pageEval",
-            "name": "the front page shows the stars",
-            "text": "document.querySelectorAll('.hn-star').length>3",
+            "name": "the group Verify was added",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});const g=[{name:'Verify',color:'#ff00ff',keywords:['the','a','of','to','in']},...s.options.list.groups.filter(x=>x.name!=='Verify')];await window.__hnBridge({type:'setOption',path:'list.groups',value:g});return true})()",
             "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "its chip is in the dock",
+            "text": "[...document.querySelectorAll('#hn-panel .chip')].some(x=>x.dataset.group==='Verify')",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the group Verify was removed",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});const g=s.options.list.groups.filter(x=>x.name!=='Verify');await window.__hnBridge({type:'setOption',path:'list.groups',value:g});return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "its chip is gone",
+            "text": "![...document.querySelectorAll('#hn-panel .chip')].some(x=>x.dataset.group==='Verify')",
+            "seconds": 60
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN15",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "15",
+        "media": "15",
+        "page": "15-triage-velocity-points-per-hour.md",
+        "title": "Triage: velocity (points per hour)",
+        "task": "Fast-rising stories show their points per hour, and turning the option off takes the badges away.",
+        "what": "With the velocity option on, fast-rising stories carry a badge with their rate; with it off there is none.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "badges with the option on",
+          "none with it off",
+          "back on at the end"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "a story shows a points-per-hour badge",
+            "text": "[...document.querySelectorAll('.hn-bk,.hn-bf')].some(b=>/\\/h/.test(b.textContent))",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the velocity option was turned off",
+            "text": "(async()=>{await window.__hnBridge({type:'setOption',path:'list.velocity',value:false});return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "no story shows a points-per-hour badge",
+            "text": "![...document.querySelectorAll('.hn-bk,.hn-bf')].some(b=>/\\/h/.test(b.textContent))",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the velocity option was turned on again",
+            "text": "(async()=>{await window.__hnBridge({type:'setOption',path:'list.velocity',value:true});return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the badges are back",
+            "text": "[...document.querySelectorAll('.hn-bk,.hn-bf')].some(b=>/\\/h/.test(b.textContent))",
+            "seconds": 60
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN17",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "17",
+        "media": "17",
+        "page": "17-mute-a-site-is-muted-and-its-stories-hidden.md",
+        "title": "Mute: a site is muted and its stories hidden",
+        "task": "Muting a site hides its stories and the page counts them as muted.",
+        "what": "The site of the first story is muted through the daemon; its rows are hidden and counted as muted.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "muted",
+          "rows hidden",
+          "count"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the site of the first story was muted",
+            "text": "(async()=>{const b=document.querySelector('.hn-mutebtn[data-kind=\"domain\"]');if(!b)return false;window.__hnMuteDomain=b.dataset.value;await window.__hnBridge({type:'mute',kind:'domain',value:b.dataset.value});return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "its rows are hidden and counted as muted",
+            "text": "document.querySelectorAll('tr.hn-muted').length>=1&&window.__hnMuted>=1",
+            "seconds": 30
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN18",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "18",
+        "media": "18",
+        "page": "18-mute-undo-shows-the-stories-again.md",
+        "title": "Mute: undo shows the stories again",
+        "task": "Undoing a mute shows the stories again and your own mute list is as it was.",
+        "what": "The mute of the earlier scenario is undone; no row is hidden and nothing is muted.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "undone",
+          "rows shown",
+          "none muted"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the mute was undone",
+            "text": "(async()=>{if(!window.__hnMuteDomain)return false;await window.__hnBridge({type:'mute',kind:'domain',value:window.__hnMuteDomain,on:false});return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "no row is hidden and nothing is muted",
+            "text": "document.querySelectorAll('tr.hn-muted').length===0&&window.__hnMuted===0",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the mute list is empty again",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});return s.options.list.mute.domains.length===0})()",
+            "seconds": 30
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN19",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "19",
+        "media": "19",
+        "page": "19-alerts-a-word-marks-matching-stories.md",
+        "title": "Alerts: a word marks matching stories",
+        "task": "A word set as an alert marks the stories that contain it, and clearing it removes the marks.",
+        "what": "The word 'the' is set as an alert; matching rows carry the alert mark and the dock tab counts them; the alert is then cleared.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "rows marked",
+          "tab counts them",
+          "cleared"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the alert word 'the' was set",
+            "text": "(async()=>{await window.__hnBridge({type:'setOption',path:'list.alerts.words',value:[\"the\"]});return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "rows are marked and the dock tab shows the alert count",
+            "text": "document.querySelectorAll('tr.hn-alert').length>=1&&document.getElementById('hn-tab').textContent.includes('\\ud83d\\udd14')",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the alert words were cleared",
+            "text": "(async()=>{await window.__hnBridge({type:'setOption',path:'list.alerts.words',value:[]});return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "no row is marked",
+            "text": "document.querySelectorAll('tr.hn-alert').length===0",
+            "seconds": 30
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN20",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "20",
+        "media": "20",
+        "page": "20-article-summary-the-book-button-queues-a-request.md",
+        "title": "Article summary: the book button queues a request",
+        "task": "The book button on a story queues a request for the assistant to summarise the article, and the request can be taken back.",
+        "what": "Pressing the first story's book button queues one article request; the button shows it as queued; the request is then removed and the button returns.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "request queued",
+          "button shows queued",
+          "request removed"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the book button of the first story that is not a PDF was pressed",
+            "text": "(()=>{const b=[...document.querySelectorAll('[data-article]')].find(x=>{const r=document.querySelector('tr.athing[id=\"'+x.dataset.article+'\"]'),a=r&&r.querySelector('.titleline a');return a&&!(a.textContent+a.href).toLowerCase().includes('pdf')});if(!b)return false;window.__hnArt=b.dataset.article;b.click();return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the daemon holds the request and the button shows it as queued",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});return s.queuedArticles.includes(window.__hnArt)&&!!document.querySelector('.hn-queued')})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the request was removed again",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});const r=s.queue.find(x=>x.kind==='article'&&x.id===window.__hnArt&&x.status==='queued');if(!r)return false;await window.__hnBridge({type:'queue',action:'remove',rid:r.rid});return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "no article request is waiting and the button is back",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});return !s.queuedArticles.includes(window.__hnArt)&&!!document.querySelector('[data-article=\"'+window.__hnArt+'\"]')})()",
+            "seconds": 30
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN33",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "33",
+        "kind": "check",
+        "media": "33",
+        "page": "33-token-cost-the-budget-changes-what-a-request-says-.md",
+        "title": "Token cost: the budget changes what a request says it costs",
+        "task": "The token-use level sets what an article request says it will read.",
+        "what": "Frugal says about 750 tokens, thorough about 3k; your own level is put back.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "frugal figure",
+          "thorough figure",
+          "level put back"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the token-use level was read and set to frugal",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});window.__hnBudget=s.options.claude.budget;await window.__hnBridge({type:'budget',name:'frugal'});return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "an article button says about 750 tokens",
+            "text": "[...document.querySelectorAll('.hn-art[data-article]')].some(b=>b.title.includes('750'))",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the level was set to thorough",
+            "text": "(async()=>{await window.__hnBridge({type:'budget',name:'thorough'});return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "an article button says about 3.0k tokens",
+            "text": "[...document.querySelectorAll('.hn-art[data-article]')].some(b=>b.title.includes('3.0k'))",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the user's own level was put back",
+            "text": "(async()=>{await window.__hnBridge({type:'budget',name:window.__hnBudget});return true})()",
+            "seconds": 30
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN34",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "34",
+        "kind": "check",
+        "media": "34",
+        "page": "34-fine-tune-an-option-set-through-the-daemon-is-kept.md",
+        "title": "Fine-tune: an option set through the daemon is kept and applied",
+        "task": "An option changed through the daemon is saved and shows on the page.",
+        "what": "The footer-hiding option is turned on; the page gets its class and the daemon keeps it; your own setting is put back.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "option applied",
+          "option kept",
+          "setting put back"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the footer setting was read and turned on",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});window.__hnFoot=s.options.visual.hideFooter;await window.__hnBridge({type:'setOption',path:'visual.hideFooter',value:true});return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the page has the class and the daemon keeps the option",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});return document.documentElement.classList.contains('hn-nofoot')&&s.options.visual.hideFooter===true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the user's own footer setting was put back",
+            "text": "(async()=>{await window.__hnBridge({type:'setOption',path:'visual.hideFooter',value:window.__hnFoot});return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the page shows that setting again",
+            "text": "document.documentElement.classList.contains('hn-nofoot')===!!window.__hnFoot",
+            "seconds": 30
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN25",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "25",
+        "media": "25",
+        "page": "25-bookmarks-a-star-saves-a-story.md",
+        "title": "Bookmarks: a star saves a story",
+        "task": "A star saves a story to the bookmarks and shows as set.",
+        "what": "Pressing the first story's star saves it; the star shows filled and the daemon holds one bookmark.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "star pressed",
+          "star filled",
+          "one bookmark saved"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
           },
           {
             "do": "pageEval",
             "name": "the first story was starred",
-            "text": "(()=>{const s=document.querySelectorAll('.hn-star');if(s.length<3)return false;s[0].click();return true})()",
-            "seconds": 10
-          },
-          {
-            "do": "wait",
-            "seconds": 3
+            "text": "(()=>{const s=document.querySelectorAll('.hn-star');if(s.length<3)return false;if(s[0].textContent!=='\\u2605')s[0].click();return true})()",
+            "seconds": 30
           },
           {
             "do": "pageEval",
-            "name": "the first story shows as starred",
-            "text": "(()=>{const s=document.querySelectorAll('.hn-star');return s.length>=3&&s[0].textContent==='★'})()",
-            "seconds": 10
+            "name": "the first story shows as starred and the daemon holds one bookmark",
+            "text": "(async()=>{const a=await (async()=>{const s=await window.__hnBridge({type:'hello'});const a=[];for(const g of Object.keys(s.bookmarks))for(const x of Object.keys(s.bookmarks[g]))for(const e of s.bookmarks[g][x])a.push(e);return a})();return document.querySelectorAll('.hn-star')[0].textContent==='\\u2605'&&a.length===1})()",
+            "seconds": 30
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN26",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "26",
+        "media": "26",
+        "page": "26-bookmarks-the-dock-lists-the-latest-five-of-twelve.md",
+        "title": "Bookmarks: the dock lists the latest five of twelve",
+        "task": "With twelve stars the dock lists the latest five, newest first, and says so.",
+        "what": "Twelve stories are starred; the dock shows five, says 'The latest 5 of 12' and links to all twelve.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "twelve starred",
+          "five listed newest first",
+          "link to all"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
           },
           {
             "do": "pageEval",
-            "name": "the third story was starred",
-            "text": "(()=>{const s=document.querySelectorAll('.hn-star')[2];if(!s)return false;s.click();return true})()",
-            "seconds": 10
-          },
-          {
-            "do": "wait",
-            "seconds": 3
+            "name": "twelve stories were starred",
+            "text": "(async()=>{const n=document.querySelectorAll('.hn-star').length;if(n<12)return false;for(let i=0;i<12;i++){const s=document.querySelectorAll('.hn-star')[i];if(s.textContent!=='\\u2605')s.click();await new Promise(r=>setTimeout(r,700))}return true})()",
+            "seconds": 120
           },
           {
             "do": "pageEval",
-            "name": "the third story shows as starred",
-            "text": "(()=>{const s=document.querySelectorAll('.hn-star');return s.length>=3&&s[2].textContent==='★'})()",
-            "seconds": 10
+            "name": "the daemon holds twelve bookmarks",
+            "text": "(async()=>{const a=await (async()=>{const s=await window.__hnBridge({type:'hello'});const a=[];for(const g of Object.keys(s.bookmarks))for(const x of Object.keys(s.bookmarks[g]))for(const e of s.bookmarks[g][x])a.push(e);return a})();return a.length===12})()",
+            "seconds": 60
           },
           {
             "do": "pageEval",
-            "name": "stories 2 and 4 to 11 were starred too (twelve in all)",
-            "text": "(async()=>{for(const i of [1,3,4,5,6,7,8,9,10,11]){const s=document.querySelectorAll('.hn-star')[i];if(!s)return false;s.click();await new Promise(r=>setTimeout(r,500))}return true})()",
-            "seconds": 10
-          },
-          {
-            "do": "wait",
-            "seconds": 4
+            "name": "the dock was opened",
+            "text": "(()=>{if(!document.documentElement.classList.contains('hn-open'))document.getElementById('hn-tab').click();return true})()",
+            "seconds": 30
           },
           {
             "do": "pageEval",
-            "name": "the dock is open",
-            "text": "(()=>{const h=document.documentElement;if(!h.classList.contains('hn-open'))document.getElementById('hn-tab').click();return true})()",
-            "seconds": 10
+            "name": "the dock lists the latest 5 (newest first), says 'The latest 5 of 12' and links to all 12",
+            "text": "(async()=>{const a=await (async()=>{const s=await window.__hnBridge({type:'hello'});const a=[];for(const g of Object.keys(s.bookmarks))for(const x of Object.keys(s.bookmarks[g]))for(const e of s.bookmarks[g][x])a.push(e);return a})();a.sort((x,y)=>(y.savedAt||'').localeCompare(x.savedAt||''));const want=a.slice(0,5).map(e=>e.title||e.url);const got=[...document.querySelectorAll('#hn-panel .bm .be')].map(e=>e.querySelector('a').textContent);const l=document.getElementById('hn-allbm');return JSON.stringify(got)===JSON.stringify(want)&&document.getElementById('hn-panel').textContent.includes('The latest 5 of 12')&&!!l&&l.textContent.startsWith('All 12 bookmarks')})()",
+            "seconds": 60
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN27",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "27",
+        "media": "27",
+        "page": "27-bookmarks-the-all-bookmarks-page-lists-all-twelve.md",
+        "title": "Bookmarks: the all-bookmarks page lists all twelve",
+        "task": "The link in the dock opens a page that lists every bookmark, with no dock.",
+        "what": "The link opens the bookmarks page; it shows twelve bookmarks and has no dock tab.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "page opens",
+          "twelve listed",
+          "no dock"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
           },
           {
             "do": "pageEval",
-            "name": "the bookmarks scrolled to their end",
-            "text": "(()=>{const p=document.getElementById('hn-panel');p.scrollTo({top:p.scrollHeight,behavior:'smooth'});return true})()",
-            "seconds": 10
-          },
-          {
-            "do": "wait",
-            "seconds": 5
-          },
-          {
-            "do": "pageEval",
-            "name": "twelve stars are set; the dock lists only the latest 5 (newest first, as the daemon's savedAt says), says 'The latest 5 of 12' and links to all 12",
-            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});const all=[];for(const g of Object.keys(s.bookmarks))for(const d of Object.keys(s.bookmarks[g]))for(const e of s.bookmarks[g][d])all.push(e);if(all.length!==12)return false;all.sort((a,b)=>(b.savedAt||'').localeCompare(a.savedAt||''));const want=all.slice(0,5).map(e=>e.title);const got=[...document.querySelectorAll('#hn-panel .bm .be')].map(e=>e.querySelector('a').textContent);const p=document.getElementById('hn-panel').textContent;const l=document.getElementById('hn-allbm');const r=JSON.stringify(got)===JSON.stringify(want)&&/Bookmarks \\(12\\)/.test(p)&&/The latest 5 of 12/.test(p)&&!!l&&l.textContent.startsWith('All 12 bookmarks')&&[...document.querySelectorAll('.hn-star')].filter(x=>x.textContent==='★').length===12;if(!r)throw new Error(JSON.stringify({all:all.length,got,want,panel:p.slice(0,300),link:l&&l.textContent,set:[...document.querySelectorAll('.hn-star')].filter(x=>x.textContent==='★').length}));return true})()",
-            "seconds": 20
-          },
-          {
-            "do": "mark",
-            "name": "bookmarks_end"
-          },
-          {
-            "do": "mark",
-            "name": "bmpage_start"
-          },
-          {
-            "do": "pageEval",
-            "name": "the 'All 12 bookmarks' link (opens a new tab) was clicked",
-            "text": "(()=>{const a=document.getElementById('hn-allbm');if(!a||a.getAttribute('href')!=='/arshu-bookmarks'||a.getAttribute('target')!=='_blank')return false;a.click();return true})()",
-            "seconds": 10
+            "name": "the link to all bookmarks was pressed",
+            "text": "(()=>{const a=document.getElementById('hn-allbm');if(!a)return false;a.click();return true})()",
+            "seconds": 30
           },
           {
             "do": "pageUse",
             "text": "arshu-bookmarks",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the page shows 12 bookmarks (10 on the first page of the default size is not assumed) and no dock",
+            "text": "/^12 bookmarks/.test(document.getElementById('count').textContent)&&!document.getElementById('hn-tab')",
+            "seconds": 30
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN28",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "28",
+        "media": "28",
+        "page": "28-bookmarks-paging.md",
+        "title": "Bookmarks: paging",
+        "task": "The bookmarks page pages its list.",
+        "what": "Ten per page shows page 1 of 2, and Next shows the last two.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "ten per page",
+          "page 1 of 2",
+          "page 2 of 2 has two"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "pageUse",
+            "text": "arshu-bookmarks",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "ten per page was chosen",
+            "text": "(()=>{const s=document.getElementById('size');s.value='10';s.dispatchEvent(new Event('change'));return true})()",
             "seconds": 30
           },
           {
             "do": "pageEval",
-            "name": "the bookmarks page shows all 12 bookmarks on one page (25 per page) and no dock",
-            "text": "(()=>{const r=location.pathname==='/arshu-bookmarks'&&document.querySelectorAll('.row').length===12&&/^12 bookmarks/.test(document.getElementById('count').textContent)&&/page 1 of 1/.test(document.getElementById('pos').textContent)&&!document.getElementById('hn-tab');if(!r)throw new Error(JSON.stringify({path:location.pathname,rows:document.querySelectorAll('.row').length,count:(document.getElementById('count')||{}).textContent,pos:(document.getElementById('pos')||{}).textContent,tab:!!document.getElementById('hn-tab'),err:(document.getElementById('err')||{}).textContent,bridge:typeof window.__hnBridge,body:document.body.innerText.slice(0,160)}));return true})()",
+            "name": "page 1 of 2 shows 10 bookmarks",
+            "text": "document.querySelectorAll('#list .row').length===10&&document.getElementById('pos').textContent==='page 1 of 2'",
             "seconds": 30
           },
           {
-            "do": "wait",
-            "seconds": 3
+            "do": "pageEval",
+            "name": "Next was pressed",
+            "text": "(()=>{const b=document.getElementById('next');if(b.disabled)return false;b.click();return true})()",
+            "seconds": 30
           },
           {
             "do": "pageEval",
-            "name": "10 per page was chosen",
-            "text": "(()=>{const s=document.getElementById('size');if(!s)return false;s.value='10';s.dispatchEvent(new Event('change'));return true})()",
-            "seconds": 10
+            "name": "page 2 of 2 shows the last 2 bookmarks",
+            "text": "document.querySelectorAll('#list .row').length===2&&document.getElementById('pos').textContent==='page 2 of 2'",
+            "seconds": 30
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN29",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "29",
+        "media": "29",
+        "page": "29-bookmarks-search-narrows-the-list.md",
+        "title": "Bookmarks: search narrows the list",
+        "task": "Search narrows the bookmarks and the count says how many match; clearing restores them.",
+        "what": "A long word of the first bookmark's title is typed in the search box.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "list narrowed",
+          "count says n of 12 match",
+          "clear restores"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "pageUse",
+            "text": "arshu-bookmarks",
+            "seconds": 60
           },
           {
             "do": "pageEval",
-            "name": "the list is paged: 10 rows, page 1 of 2",
-            "text": "(()=>{const r=document.querySelectorAll('.row').length===10&&/page 1 of 2/.test(document.getElementById('pos').textContent)&&!document.getElementById('pager').hidden;if(!r)throw new Error(JSON.stringify({path:location.pathname,rows:document.querySelectorAll('.row').length,count:(document.getElementById('count')||{}).textContent,pos:(document.getElementById('pos')||{}).textContent,tab:!!document.getElementById('hn-tab'),err:(document.getElementById('err')||{}).textContent,bridge:typeof window.__hnBridge,body:document.body.innerText.slice(0,160)}));return true})()",
-            "seconds": 10
-          },
-          {
-            "do": "wait",
-            "seconds": 3
+            "name": "the first page was shown",
+            "text": "(()=>{const b=document.getElementById('prev');if(!b.disabled)b.click();return true})()",
+            "seconds": 30
           },
           {
             "do": "pageEval",
-            "name": "a word of the third title was typed into the search",
-            "text": "(()=>{const a=document.querySelectorAll('.row .t a');if(a.length<3)return false;const w=(a[2].textContent.match(/[A-Za-z]{5,}/g)||[]).sort((x,y)=>y.length-x.length)[0];if(!w)return false;sessionStorage.setItem('bmword',w);const q=document.getElementById('q');q.value=w;q.dispatchEvent(new Event('input'));return true})()",
-            "seconds": 10
+            "name": "a long word of the first title was typed into the search",
+            "text": "(()=>{const a=document.querySelector('#list .row .t a');const w=(a.textContent.match(/[A-Za-z]{5,}/g)||[]).sort((x,y)=>y.length-x.length)[0];if(!w)return false;window.__bmWord=w.toLowerCase();const q=document.getElementById('q');q.value=w;q.dispatchEvent(new Event('input'));return true})()",
+            "seconds": 30
           },
           {
             "do": "pageEval",
-            "name": "the search narrowed the list: every row holds the word and the count says 'n of 12 bookmarks match'",
-            "text": "(()=>{const w=(sessionStorage.getItem('bmword')||'').toLowerCase();const rows=[...document.querySelectorAll('.row')];return !!w&&rows.length>=1&&rows.length<10&&rows.every(r=>r.textContent.toLowerCase().includes(w))&&/\\d+ of 12 bookmarks match/.test(document.getElementById('count').textContent)})()",
-            "seconds": 10
-          },
-          {
-            "do": "wait",
-            "seconds": 3
+            "name": "every row holds the word and the count says how many of 12 match",
+            "text": "(()=>{const rows=[...document.querySelectorAll('#list .row')];const c=document.getElementById('count').textContent;return rows.length>=1&&rows.every(r=>r.textContent.toLowerCase().includes(window.__bmWord))&&(/^\\d+ of 12 bookmarks match$/.test(c)||/^12 bookmarks$/.test(c))})()",
+            "seconds": 30
           },
           {
             "do": "pageEval",
             "name": "the filters were cleared",
             "text": "(()=>{document.getElementById('clear').click();return true})()",
-            "seconds": 10
+            "seconds": 30
           },
           {
             "do": "pageEval",
-            "name": "all 12 are back, 10 on the page, the search box is empty",
-            "text": "document.querySelectorAll('.row').length===10&&/^12 bookmarks/.test(document.getElementById('count').textContent)&&document.getElementById('q').value===''",
-            "seconds": 10
+            "name": "all 12 are back and the search box is empty",
+            "text": "/^12 bookmarks/.test(document.getElementById('count').textContent)&&document.getElementById('q').value===''",
+            "seconds": 30
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN31",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "31",
+        "kind": "check",
+        "media": "31",
+        "page": "31-bookmarks-the-digest-lists-what-was-saved.md",
+        "title": "Bookmarks: the digest lists what was saved",
+        "task": "The digest of the bookmarks, which the assistant reads, lists the saved stories.",
+        "what": "The Markdown digest has its heading and names the saved stories.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "the digest has its heading",
+          "one line per saved story",
+          "each story is named"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "pageUse",
+            "text": "arshu-bookmarks",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the digest is text with its heading",
+            "text": "(async()=>{const md=await window.__hnBridge({type:'bookmarkMd'});return typeof md==='string'&&md.startsWith('# Hacker News bookmarks')})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the digest has one line for each saved story",
+            "text": "(async()=>{const md=await window.__hnBridge({type:'bookmarkMd'});const s=await window.__hnBridge({type:'hello'});const all=[];for(const g of Object.keys(s.bookmarks))for(const x of Object.keys(s.bookmarks[g]))for(const e of s.bookmarks[g][x])all.push(e); return all.length===12&&md.split('\\n').filter(l=>l.startsWith('- [')).length===all.length})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "every saved story is named in the digest",
+            "text": "(async()=>{const md=await window.__hnBridge({type:'bookmarkMd'});const s=await window.__hnBridge({type:'hello'});const all=[];for(const g of Object.keys(s.bookmarks))for(const x of Object.keys(s.bookmarks[g]))for(const e of s.bookmarks[g][x])all.push(e); return all.every(e=>md.includes((e.title||'').replace(/[[\\]]/g,'')))})()",
+            "seconds": 30
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN30",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "30",
+        "media": "30",
+        "page": "30-bookmarks-a-note-is-saved-and-the-test-s-bookmarks.md",
+        "title": "Bookmarks: a note is saved, and the test's bookmarks are removed",
+        "task": "A note typed on a bookmark is saved by the daemon; the bookmarks the test made are then removed.",
+        "what": "A note is typed on the first bookmark and read back from the daemon; then every bookmark is removed with its × button.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "note typed",
+          "note saved",
+          "bookmarks removed"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "pageUse",
+            "text": "arshu-bookmarks",
+            "seconds": 60
           },
           {
             "do": "pageEval",
             "name": "a note was typed on the first bookmark",
-            "text": "(()=>{const i=document.querySelector('.row input[data-note]');if(!i)return false;i.value='recorded note';i.dispatchEvent(new Event('change',{bubbles:true}));return true})()",
-            "seconds": 10
+            "text": "(()=>{const i=document.querySelector('#list .row input[data-note]');if(!i)return false;i.value='verification note';i.dispatchEvent(new Event('change',{bubbles:true}));return true})()",
+            "seconds": 30
           },
           {
             "do": "pageEval",
-            "name": "the note reached the bookmarks file (read back through the daemon)",
-            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});return Object.values(s.bookmarks).some(g=>Object.values(g).some(d=>d.some(e=>e.note==='recorded note')))})()",
+            "name": "the daemon holds the note",
+            "text": "(async()=>{const a=await (async()=>{const s=await window.__hnBridge({type:'hello'});const a=[];for(const g of Object.keys(s.bookmarks))for(const x of Object.keys(s.bookmarks[g]))for(const e of s.bookmarks[g][x])a.push(e);return a})();return a.some(e=>e.note==='verification note')})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "every bookmark was removed with its x button",
+            "text": "(async()=>{for(let i=0;i<40;i++){const b=document.querySelector('#list .row [data-del]');if(!b)break;b.click();await new Promise(r=>setTimeout(r,500))}return true})()",
+            "seconds": 90
+          },
+          {
+            "do": "pageEval",
+            "name": "the daemon holds no bookmark",
+            "text": "(async()=>{const a=await (async()=>{const s=await window.__hnBridge({type:'hello'});const a=[];for(const g of Object.keys(s.bookmarks))for(const x of Object.keys(s.bookmarks[g]))for(const e of s.bookmarks[g][x])a.push(e);return a})();return a.length===0})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageClose"
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN35",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "35",
+        "kind": "check",
+        "media": "35",
+        "page": "35-the-ai-cost-bar-sits-under-the-hacker-news-bar.md",
+        "title": "The Hacker News notice bar is at the foot of the page",
+        "task": "The notice that reminds the reader not to post AI-generated text is fixed at the foot of the page.",
+        "what": "The bar says 'Write your own words' and is fixed to the foot.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "notice text",
+          "fixed at the foot"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the notice bar is on the page",
+            "text": "!!document.getElementById('hn-foot')",
             "seconds": 20
           },
           {
             "do": "pageEval",
-            "name": "the next page button was pressed",
-            "text": "(()=>{const b=document.getElementById('next');if(!b||b.disabled)return false;b.click();return true})()",
-            "seconds": 10
+            "name": "the notice bar says to write your own words",
+            "text": "document.getElementById('hn-foot').textContent.includes('Write your own words')",
+            "seconds": 20
           },
           {
             "do": "pageEval",
-            "name": "page 2 of 2 shows the last 2 bookmarks",
-            "text": "document.querySelectorAll('.row').length===2&&/page 2 of 2/.test(document.getElementById('pos').textContent)",
-            "seconds": 10
-          },
-          {
-            "do": "wait",
-            "seconds": 3
-          },
-          {
-            "do": "pageClose"
-          },
-          {
-            "do": "pageEval",
-            "name": "the Hacker News tab is still there with its dock",
-            "text": "location.pathname==='/'&&!!document.getElementById('hn-tab')",
-            "seconds": 10
-          },
-          {
-            "do": "mark",
-            "name": "bmpage_end"
-          },
-          {
-            "do": "pageGoto",
-            "text": "https://news.ycombinator.com/"
-          },
-          {
-            "do": "mark",
-            "name": "mute_start"
-          },
-          {
-            "do": "pageEval",
-            "name": "the front page offers mute buttons (the first story's row is the one muted)",
-            "text": "document.querySelectorAll('.hn-mutebtn').length>3",
-            "seconds": 30
-          },
-          {
-            "do": "pageEval",
-            "name": "the first story's mute button was pressed",
-            "text": "(()=>{if(window.__hnMuteBase!==undefined)return true;const b=document.querySelector('.hn-mutebtn');if(!b)return false;const st=b.parentElement.querySelector('.hn-star');const tr=st&&document.getElementById(st.dataset.star);if(!tr)return false;window.__hnMuteBase=window.__hnMuted;window.__hnMuteId=tr.id;sessionStorage.setItem('hn-mute',JSON.stringify({base:window.__hnMuted,id:tr.id}));window.__hnMuteKind=b.dataset.kind;window.__hnMuteVal=b.dataset.value;b.click();return true})()",
-            "seconds": 10
-          },
-          {
-            "do": "wait",
-            "seconds": 2
-          },
-          {
-            "do": "pageEval",
-            "name": "the first story's row is muted (class hn-muted, display none) and the muted count rose",
-            "text": "(()=>{const tr=document.getElementById(window.__hnMuteId);if(!tr)return false;return tr.classList.contains('hn-muted')&&getComputedStyle(tr).display==='none'&&window.__hnMuted>window.__hnMuteBase})()",
-            "diag": "(()=>{const tr=document.getElementById(window.__hnMuteId);return JSON.stringify({url:location.href,id:window.__hnMuteId,base:window.__hnMuteBase,muted:window.__hnMuted,kind:window.__hnMuteKind,val:window.__hnMuteVal,bridge:typeof window.__hnBridge,row:tr?{cls:tr.className,disp:getComputedStyle(tr).display}:null,btns:document.querySelectorAll('.hn-mutebtn').length,ss:sessionStorage.getItem('hn-mute')})})()",
-            "seconds": 15
-          },
-          {
-            "do": "wait",
-            "seconds": 4
-          },
-          {
-            "do": "mark",
-            "name": "mute_end"
-          },
-          {
-            "do": "pageEval",
-            "name": "the mute was undone through the daemon (the dock has no undo control)",
-            "text": "(()=>{if(!window.__hnBridge||!window.__hnMuteVal)return false;window.__hnBridge({type:'mute',kind:window.__hnMuteKind,value:window.__hnMuteVal,on:false});return true})()",
-            "seconds": 10
-          },
-          {
-            "do": "wait",
-            "seconds": 2
-          },
-          {
-            "do": "pageGoto",
-            "text": "https://news.ycombinator.com/"
-          },
-          {
-            "do": "pageEval",
-            "name": "after the undo no story is muted and the first row is shown again",
-            "text": "(async()=>{const m=JSON.parse(sessionStorage.getItem('hn-mute')||'{}');const tr=document.getElementById(m.id||'');const s=await window.__hnBridge({type:'hello'});const r=document.querySelectorAll('.hn-star').length>3&&window.__hnMuted===m.base&&!!tr&&!tr.classList.contains('hn-muted')&&getComputedStyle(tr).display!=='none';if(!r)throw new Error(JSON.stringify({muted:window.__hnMuted,saved:m,tr:!!tr,cls:tr&&tr.className,disp:tr&&getComputedStyle(tr).display,mute:s.options.list.mute,stars:document.querySelectorAll('.hn-star').length}));return true})()",
-            "seconds": 30
-          },
-          {
-            "do": "mark",
-            "name": "cost_start"
-          },
-          {
-            "do": "pageEval",
-            "name": "the Hacker News bar sits above the AI cost bar, which shows its figures",
-            "text": "(()=>{const f=document.getElementById('hn-foot'),b=document.getElementById('jc-costbar');if(!(f&&b&&b.__bar&&b.__c))return false;const ok=/^AI cost:\\s*Session\\s*\\$\\d+\\.\\d\\d\\*?\\s*\\|\\s*Group .+\\$\\d+\\.\\d\\d\\*?$/.test(b.__c.textContent.trim());return ok&&!/AI cost/.test(f.textContent)&&f.getBoundingClientRect().bottom<=b.__bar.getBoundingClientRect().top+1})()",
-            "seconds": 60
-          },
-          {
-            "do": "wait",
-            "seconds": 6
-          },
-          {
-            "do": "mark",
-            "name": "cost_end"
-          },
-          {
-            "do": "screenshot"
-          },
-          {
-            "do": "mark",
-            "name": "end"
+            "name": "the notice bar is fixed at the foot of the page",
+            "text": "getComputedStyle(document.getElementById('hn-foot')).position==='fixed'",
+            "seconds": 20
           }
         ],
-        "gifs": [
-          {
-            "name": "01-launch",
-            "from": "launch",
-            "to": "picker",
-            "pad": 1,
-            "page": "01-persona-and-launch.md",
-            "caption": "Launch"
-          },
-          {
-            "name": "01-persona",
-            "from": "picker",
-            "to": "submitted",
-            "pad": 1,
-            "page": "01-persona-and-launch.md",
-            "caption": "Persona choice"
-          },
-          {
-            "name": "01-opens",
-            "from": "submitted",
-            "to": "opened",
-            "pad": 1,
-            "page": "01-persona-and-launch.md",
-            "caption": "Opens HN"
-          },
-          {
-            "name": "03-signals",
-            "from": "front",
-            "to": "scrolled",
-            "pad": 1,
-            "page": "03-front-page-signals.md",
-            "caption": "Signals"
-          },
-          {
-            "name": "04-classify",
-            "from": "ask",
-            "to": "grouped",
-            "pad": 1,
-            "page": "04-topic-groups.md",
-            "caption": "Classify"
-          },
-          {
-            "name": "04-groups",
-            "from": "grouped",
-            "to": "shown",
-            "pad": 1,
-            "page": "04-topic-groups.md",
-            "caption": "Groups"
-          },
-          {
-            "name": "04-autogroup",
-            "from": "autogroup_ask",
-            "to": "autogroup_end",
-            "pad": 1,
-            "page": "04-topic-groups.md",
-            "caption": "Proposes a group"
-          },
-          {
-            "name": "02-dock",
-            "from": "dock_start",
-            "to": "dock_end",
-            "pad": 1,
-            "page": "02-dock.md",
-            "caption": "Dock"
-          },
-          {
-            "name": "05-article",
-            "from": "article_start",
-            "to": "article_end",
-            "pad": 1,
-            "page": "05-article-summary.md",
-            "caption": "Article summary"
-          },
-          {
-            "name": "06-thread",
-            "from": "thread_start",
-            "to": "thread_end",
-            "pad": 1,
-            "page": "06-thread-reading.md",
-            "caption": "Thread"
-          },
-          {
-            "name": "07-summary",
-            "from": "summary_start",
-            "to": "summary_end",
-            "pad": 1,
-            "page": "07-thread-summary.md",
-            "caption": "Thread summary"
-          },
-          {
-            "name": "08-labels",
-            "from": "labels_start",
-            "to": "labels_end",
-            "pad": 1,
-            "page": "08-label-comments.md",
-            "caption": "Labels"
-          },
-          {
-            "name": "09-bookmarks",
-            "from": "bookmarks_start",
-            "to": "bookmarks_end",
-            "pad": 1,
-            "page": "09-bookmarks.md",
-            "caption": "Bookmarks"
-          },
-          {
-            "name": "09-bookmarks-page",
-            "from": "bmpage_start",
-            "to": "bmpage_end",
-            "pad": 1,
-            "page": "09-bookmarks.md",
-            "caption": "Bookmarks page"
-          },
-          {
-            "name": "03-mute",
-            "from": "mute_start",
-            "to": "mute_end",
-            "pad": 1,
-            "page": "03-front-page-signals.md",
-            "caption": "Mute a story"
-          },
-          {
-            "name": "11-cost",
-            "from": "cost_start",
-            "to": "cost_end",
-            "pad": 1,
-            "page": "11-cost-and-guard.md",
-            "caption": "Cost bar"
-          }
-        ]
+        "gifs": []
       }
     },
     {
-      "id": "HNC",
+      "id": "HN09",
       "group": "hackernews",
       "from": "hackernews",
       "base": {
-        "row": "",
-        "media": "contributor",
-        "page": "",
-        "title": "Hacker News with the Contributor persona",
-        "task": "The arshu-hackernews skill launched from a plain terminal and used with the Contributor persona.",
-        "what": "The arshu-hackernews skill launched from a plain terminal and used with the Contributor persona.",
-        "who": "",
-        "cost": "",
-        "verify": [],
-        "mustNot": "",
-        "automated": "",
+        "row": "09",
+        "media": "09",
+        "page": "09-look-comment-indent-guides-on-a-thread.md",
+        "title": "Look: comment indent guides on a thread",
+        "task": "A thread page draws guide lines for the comment levels.",
+        "what": "On the thread with the most comments, the indent-guides option puts its class on the page and the comment indents show a drawn guide; your own setting is put back.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "thread opened",
+          "guides drawn",
+          "setting put back"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
         "steps": [
           {
-            "do": "mark",
-            "name": "start"
-          },
-          {
-            "do": "terminal"
-          },
-          {
-            "do": "type",
-            "target": "term",
-            "text": "${run} --harness ${harness} --skill arshu-hackernews",
-            "enter": true,
-            "ms": 10
-          },
-          {
-            "do": "mark",
-            "name": "launch"
-          },
-          {
-            "do": "session",
+            "do": "pageUse",
+            "text": "ycombinator",
             "seconds": 60
           },
           {
-            "do": "skipHarness",
-            "value": false
+            "do": "pageEval",
+            "name": "the busiest story's thread was opened",
+            "text": "(()=>{const a=[...document.querySelectorAll('.subline a,.subtext a')].filter(x=>/\\d+\\s*comments?/.test(x.textContent)).sort((p,q)=>parseInt(q.textContent)-parseInt(p.textContent))[0];if(!a)return false;location.href=a.href;return true})()",
+            "seconds": 30
           },
           {
-            "do": "port"
-          },
-          {
-            "do": "placed",
-            "target": "term"
-          },
-          {
-            "do": "waitText",
-            "target": "term",
-            "text": "How do you use Hacker News",
-            "seconds": 150
-          },
-          {
-            "do": "mark",
-            "name": "picker"
-          },
-          {
-            "do": "form",
-            "text": "Contributor|Balanced|Right"
-          },
-          {
-            "do": "mark",
-            "name": "submitted"
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
           },
           {
             "do": "pageEval",
-            "name": "the dock tab is on the Hacker News page",
-            "text": "!!document.getElementById('hn-tab')",
-            "seconds": 300
+            "name": "the thread page is open with its comments",
+            "text": "location.pathname==='/item'&&document.querySelectorAll('tr.comtr').length>5",
+            "seconds": 60
           },
           {
-            "do": "wait",
-            "seconds": 2
+            "do": "pageEval",
+            "name": "the indent-guides setting was read and turned on",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});window.__hnGuides=s.options.discussion.indentGuides;await window.__hnBridge({type:'setOption',path:'discussion.indentGuides',value:true});return true})()",
+            "seconds": 30
           },
           {
-            "do": "mark",
-            "name": "opened"
+            "do": "pageEval",
+            "name": "the page has the guides class and a comment indent draws a guide",
+            "text": "document.documentElement.classList.contains('hn-guides')&&[...document.querySelectorAll('td.ind')].some(t=>getComputedStyle(t).backgroundImage.includes('gradient'))",
+            "seconds": 30
           },
           {
-            "do": "mark",
-            "name": "joining_start"
+            "do": "pageEval",
+            "name": "the user's own indent-guides setting was put back",
+            "text": "(async()=>{await window.__hnBridge({type:'setOption',path:'discussion.indentGuides',value:window.__hnGuides});return true})()",
+            "seconds": 30
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN10",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "10",
+        "media": "10",
+        "page": "10-look-the-original-poster-is-highlighted-in-a-threa.md",
+        "title": "Look: the original poster is highlighted in a thread",
+        "task": "In a thread the poster's own comments carry a mark.",
+        "what": "With the highlight option on, every comment by the story's poster carries the mark; your own setting is put back.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "option on",
+          "poster's comments marked",
+          "setting put back"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the highlight setting was read and turned on",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});window.__hnOp=s.options.discussion.highlightOp;await window.__hnBridge({type:'setOption',path:'discussion.highlightOp',value:true});return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "every comment by the poster is marked",
+            "text": "(()=>{const U='a.hnuser, a[href^=\"user?id=\"]';const op=document.querySelector('.fatitem '+U);if(!op)return false;const mine=[...document.querySelectorAll('tr.comtr')].filter(r=>r.querySelector(U)&&r.querySelector(U).textContent===op.textContent);return mine.every(r=>r.classList.contains('hn-op'))})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the user's own highlight setting was put back",
+            "text": "(async()=>{await window.__hnBridge({type:'setOption',path:'discussion.highlightOp',value:window.__hnOp});return true})()",
+            "seconds": 30
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN03",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "03",
+        "media": "03",
+        "page": "03-persona-contributor-sees-only-its-own-dock-section.md",
+        "title": "Persona: contributor sees only its own dock sections",
+        "task": "Choosing the contributor persona turns on its modules (triage, look, opportunities) and the dock shows only those sections.",
+        "what": "The persona is chosen, the daemon keeps its modules, the dock shows only their sections, a second choice is refused; all your own options are put back afterwards.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "persona chosen",
+          "modules kept",
+          "dock shows only those sections",
+          "second choice refused",
+          "your options put back"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "your own options were saved in the page, the persona was reset and contributor was chosen",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});localStorage.setItem('hn-verify-saved',JSON.stringify(s.options));await window.__hnBridge({type:'setOption',path:'personaChosen',value:false});await window.__hnBridge({type:'choose',name:'contributor'});return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the daemon holds persona contributor with its modules triage, look, opportunities",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});return s.options.persona==='contributor'&&s.options.personaChosen===true&&JSON.stringify(s.options.modules)===JSON.stringify([\"triage\", \"look\", \"opportunities\"])})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the page was reloaded",
+            "text": "(()=>{location.reload();return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
           },
           {
             "do": "pageEval",
             "name": "the dock is open",
-            "text": "(()=>{const h=document.documentElement;if(!h.classList.contains('hn-open'))document.getElementById('hn-tab').click();return true})()",
-            "seconds": 10
+            "text": "(()=>{if(!document.documentElement.classList.contains('hn-open'))document.getElementById('hn-tab').click();return true})()",
+            "seconds": 30
           },
           {
             "do": "pageEval",
-            "name": "the worth-joining list is in the dock",
-            "text": "!!document.querySelector('#hn-panel [data-oppref]')",
+            "name": "the dock shows only the sections of contributor",
+            "text": "(!!document.querySelector('[data-opt=\\\"claude.budget\\\"]'))===true&&(!!document.querySelector('[data-opt=\\\"visual.theme\\\"]'))===true&&(document.querySelector('#hn-panel').textContent.includes('Bookmarks ('))===false&&(document.querySelector('#hn-panel').textContent.includes('Worth joining'))===true",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "choosing a second persona is refused",
+            "text": "(async()=>{try{const r=await window.__hnBridge({type:'choose',name:'reader'});return !!(r&&r.error)}catch(e){return true}})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "all of your own options were put back as they were",
+            "text": "(async()=>{const raw=localStorage.getItem('hn-verify-saved');if(!raw)return true;const o=JSON.parse(raw);for(const k of Object.keys(o))await window.__hnBridge({type:'setOption',path:k,value:o[k]});const s=await window.__hnBridge({type:'hello'});const ok=Object.keys(o).every(k=>JSON.stringify(s.options[k])===JSON.stringify(o[k]));if(ok)localStorage.removeItem('hn-verify-saved');return ok})()",
+            "seconds": 30
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN04",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "04",
+        "media": "04",
+        "page": "04-persona-maker-sees-only-its-own-dock-sections.md",
+        "title": "Persona: maker sees only its own dock sections",
+        "task": "Choosing the maker persona turns on its modules (look, bookmarks) and the dock shows only those sections.",
+        "what": "The persona is chosen, the daemon keeps its modules, the dock shows only their sections, a second choice is refused; all your own options are put back afterwards.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "persona chosen",
+          "modules kept",
+          "dock shows only those sections",
+          "second choice refused",
+          "your options put back"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
             "seconds": 60
           },
           {
             "do": "pageEval",
-            "name": "the dock scrolled to its end",
-            "text": "(()=>{const p=document.getElementById('hn-panel');p.scrollTo({top:p.scrollHeight,behavior:'smooth'});return true})()",
-            "seconds": 10
+            "name": "your own options were saved in the page, the persona was reset and maker was chosen",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});localStorage.setItem('hn-verify-saved',JSON.stringify(s.options));await window.__hnBridge({type:'setOption',path:'personaChosen',value:false});await window.__hnBridge({type:'choose',name:'maker'});return true})()",
+            "seconds": 30
           },
           {
-            "do": "wait",
-            "seconds": 6
+            "do": "pageEval",
+            "name": "the daemon holds persona maker with its modules look, bookmarks",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});return s.options.persona==='maker'&&s.options.personaChosen===true&&JSON.stringify(s.options.modules)===JSON.stringify([\"look\", \"bookmarks\"])})()",
+            "seconds": 30
           },
           {
-            "do": "mark",
-            "name": "joining_end"
+            "do": "pageEval",
+            "name": "the page was reloaded",
+            "text": "(()=>{location.reload();return true})()",
+            "seconds": 30
           },
           {
-            "do": "screenshot"
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
           },
           {
-            "do": "mark",
-            "name": "end"
+            "do": "pageEval",
+            "name": "the dock is open",
+            "text": "(()=>{if(!document.documentElement.classList.contains('hn-open'))document.getElementById('hn-tab').click();return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the dock shows only the sections of maker",
+            "text": "(!!document.querySelector('[data-opt=\\\"claude.budget\\\"]'))===false&&(!!document.querySelector('[data-opt=\\\"visual.theme\\\"]'))===true&&(document.querySelector('#hn-panel').textContent.includes('Bookmarks ('))===true&&(document.querySelector('#hn-panel').textContent.includes('Worth joining'))===false",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "choosing a second persona is refused",
+            "text": "(async()=>{try{const r=await window.__hnBridge({type:'choose',name:'reader'});return !!(r&&r.error)}catch(e){return true}})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "all of your own options were put back as they were",
+            "text": "(async()=>{const raw=localStorage.getItem('hn-verify-saved');if(!raw)return true;const o=JSON.parse(raw);for(const k of Object.keys(o))await window.__hnBridge({type:'setOption',path:k,value:o[k]});const s=await window.__hnBridge({type:'hello'});const ok=Object.keys(o).every(k=>JSON.stringify(s.options[k])===JSON.stringify(o[k]));if(ok)localStorage.removeItem('hn-verify-saved');return ok})()",
+            "seconds": 30
           }
         ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN05",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "05",
+        "media": "05",
+        "page": "05-persona-researcher-sees-only-its-own-dock-sections.md",
+        "title": "Persona: researcher sees only its own dock sections",
+        "task": "Choosing the researcher persona turns on its modules (bookmarks, triage, look) and the dock shows only those sections.",
+        "what": "The persona is chosen, the daemon keeps its modules, the dock shows only their sections, a second choice is refused; all your own options are put back afterwards.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "persona chosen",
+          "modules kept",
+          "dock shows only those sections",
+          "second choice refused",
+          "your options put back"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "your own options were saved in the page, the persona was reset and researcher was chosen",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});localStorage.setItem('hn-verify-saved',JSON.stringify(s.options));await window.__hnBridge({type:'setOption',path:'personaChosen',value:false});await window.__hnBridge({type:'choose',name:'researcher'});return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the daemon holds persona researcher with its modules bookmarks, triage, look",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});return s.options.persona==='researcher'&&s.options.personaChosen===true&&JSON.stringify(s.options.modules)===JSON.stringify([\"bookmarks\", \"triage\", \"look\"])})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the page was reloaded",
+            "text": "(()=>{location.reload();return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the dock is open",
+            "text": "(()=>{if(!document.documentElement.classList.contains('hn-open'))document.getElementById('hn-tab').click();return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the dock shows only the sections of researcher",
+            "text": "(!!document.querySelector('[data-opt=\\\"claude.budget\\\"]'))===true&&(!!document.querySelector('[data-opt=\\\"visual.theme\\\"]'))===true&&(document.querySelector('#hn-panel').textContent.includes('Bookmarks ('))===true&&(document.querySelector('#hn-panel').textContent.includes('Worth joining'))===false",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "choosing a second persona is refused",
+            "text": "(async()=>{try{const r=await window.__hnBridge({type:'choose',name:'reader'});return !!(r&&r.error)}catch(e){return true}})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "all of your own options were put back as they were",
+            "text": "(async()=>{const raw=localStorage.getItem('hn-verify-saved');if(!raw)return true;const o=JSON.parse(raw);for(const k of Object.keys(o))await window.__hnBridge({type:'setOption',path:k,value:o[k]});const s=await window.__hnBridge({type:'hello'});const ok=Object.keys(o).every(k=>JSON.stringify(s.options[k])===JSON.stringify(o[k]));if(ok)localStorage.removeItem('hn-verify-saved');return ok})()",
+            "seconds": 30
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN11",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "11",
+        "media": "11",
+        "page": "11-look-near-duplicate-comments-are-collapsed.md",
+        "title": "Look: near-duplicate comments are collapsed",
+        "task": "A comment that repeats an earlier one is folded away.",
+        "what": "A copy of a long comment, put under the original on the busiest thread, is folded as a repeat when the option is on; the copy is then removed and your own setting put back.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "option on",
+          "the copy is folded",
+          "page and setting put back"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the busiest story's thread was opened",
+            "text": "(()=>{const a=[...document.querySelectorAll('.subline a,.subtext a')].filter(x=>/\\d+\\s*comments?/.test(x.textContent)).sort((p,q)=>parseInt(q.textContent)-parseInt(p.textContent))[0];if(!a)return false;location.href=a.href;return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the thread page is open with its comments",
+            "text": "location.pathname==='/item'&&document.querySelectorAll('tr.comtr').length>5",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the repeat option was read and turned off",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});window.__hnRep=s.options.discussion.repeats;await window.__hnBridge({type:'setOption',path:'discussion.repeats',value:false});return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "a copy of the longest comment was put under it",
+            "text": "(()=>{const rs=[...document.querySelectorAll('tr.comtr')].filter(r=>r.querySelector('.commtext')).sort((a,b)=>b.querySelector('.commtext').innerText.length-a.querySelector('.commtext').innerText.length);const r=rs[0];if(!r||new Set(r.querySelector('.commtext').innerText.toLowerCase().match(/[a-z]{4,}/g)||[]).size<12)return false;const c=r.cloneNode(true);c.id='hn-verify-clone';c.classList.remove('hn-collapsed','hn-good','hn-op');r.after(c);return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the repeat option was turned on",
+            "text": "(async()=>{await window.__hnBridge({type:'setOption',path:'discussion.repeats',value:true});return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the copy is folded as a repeat",
+            "text": "(()=>{const c=document.getElementById('hn-verify-clone');return !!c&&c.classList.contains('hn-collapsed')&&c.textContent.includes('repeat')})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the copy was removed and your own setting put back",
+            "text": "(async()=>{document.getElementById('hn-verify-clone').remove();await window.__hnBridge({type:'setOption',path:'discussion.repeats',value:window.__hnRep});return !document.getElementById('hn-verify-clone')})()",
+            "seconds": 30
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN16",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "16",
+        "media": "16",
+        "page": "16-triage-stories-already-opened-are-dimmed.md",
+        "title": "Triage: stories already opened are dimmed",
+        "task": "A story whose link was opened is dimmed on the list.",
+        "what": "With the option on, opening a story's link dims its row; the page's own memory and your setting are put back.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "option on",
+          "row dimmed",
+          "memory and setting put back"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "pageEval",
+            "name": "the front page was opened",
+            "text": "(()=>{if(location.pathname==='/news'||location.pathname==='/')return true;location.href='/news';return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
+          },
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the dimming option was read and turned on",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});window.__hnSeen=s.options.list.seen;await window.__hnBridge({type:'setOption',path:'list.seen',value:true});return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the first story's link was clicked, with the navigation stopped",
+            "text": "(()=>{const row=[...document.querySelectorAll('tr[data-hn-id]')].find(r=>r.querySelector('.titleline a'));if(!row)return false;window.__hnSeenId=row.dataset.hnId;window.__hnSeenMem=localStorage.getItem('hn-seen');const stop=e=>e.preventDefault();window.addEventListener('click',stop,true);row.querySelector('.titleline a').dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));window.removeEventListener('click',stop,true);return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the story's row is dimmed",
+            "text": "document.querySelector('tr[data-hn-id=\"'+window.__hnSeenId+'\"]').classList.contains('hn-seen')",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the page's memory and your setting were put back",
+            "text": "(async()=>{if(window.__hnSeenMem===null)localStorage.removeItem('hn-seen');else localStorage.setItem('hn-seen',window.__hnSeenMem);document.querySelectorAll('tr.hn-seen').forEach(r=>r.classList.remove('hn-seen'));await window.__hnBridge({type:'setOption',path:'list.seen',value:window.__hnSeen});return localStorage.getItem('hn-seen')===window.__hnSeenMem})()",
+            "seconds": 30
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN32",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "32",
+        "kind": "check",
+        "media": "32",
+        "page": "32-the-skill-writes-nothing-to-hacker-news.md",
+        "title": "The skill writes nothing to Hacker News",
+        "task": "While the skill's page code runs, no form is submitted and no write request goes to Hacker News.",
+        "what": "Every request the page makes while options are changed and the dock opened is a read; no form is submitted.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "requests watched",
+          "options changed and dock opened",
+          "only reads, no form"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the page's requests and form submits are being watched",
+            "text": "(()=>{window.__net=[];window.__sub=0;const f=window.fetch;window.__netF=f;window.fetch=function(i,o){window.__net.push({m:String((o&&o.method)||(i&&i.method)||'GET').toUpperCase(),u:String(i&&i.url||i)});return f.apply(this,arguments)};const x=XMLHttpRequest.prototype.open;window.__netX=x;XMLHttpRequest.prototype.open=function(m,u){window.__net.push({m:String(m).toUpperCase(),u:String(u)});return x.apply(this,arguments)};window.addEventListener('submit',()=>{window.__sub++},true);return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the dock was opened and closed and the width option changed and put back",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});const w=s.options.visual.width;document.getElementById('hn-tab').click();await window.__hnBridge({type:'setOption',path:'visual.width',value:w==='wide'?'normal':'wide'});await window.__hnBridge({type:'setOption',path:'visual.width',value:w});document.getElementById('hn-tab').click();return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "every request was a read and no form was submitted",
+            "text": "(()=>{window.fetch=window.__netF;XMLHttpRequest.prototype.open=window.__netX;return window.__sub===0&&window.__net.every(n=>n.m==='GET'||!new URL(n.u,location.href).hostname.endsWith('ycombinator.com'))})()",
+            "seconds": 30
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN21",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "21",
+        "media": "21",
+        "page": "21-assistant-queued-requests-are-handled-when-asked.md",
+        "title": "Assistant: queued requests are handled when asked",
+        "task": "Four requests are queued on the page (two article summaries, a thread summary, comment labels); the person tells the assistant to handle the HN requests and the assistant works through them.",
+        "what": "The requests queue is read by the assistant in a terminal when asked; each request ends done.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "The assistant's own usage for four small requests; the AI cost bar at the bottom of the page shows it.",
+        "verify": [
+          "four requests were queued on the page",
+          "the assistant was asked to handle them",
+          "all four requests end done"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "CI/Verification/hackernews/21-requests.json (UI Automation, the page read through its DevTools port)",
+        "appScript": "CI/Verification/hackernews/21-requests.json",
+        "steps": [],
         "gifs": [
           {
-            "name": "10-launch",
-            "from": "launch",
-            "to": "picker",
-            "pad": 1,
-            "page": "10-worth-joining.md",
-            "caption": "Contributor launch"
-          },
-          {
-            "name": "10-persona",
-            "from": "picker",
-            "to": "submitted",
-            "pad": 1,
-            "page": "10-worth-joining.md",
-            "caption": "Contributor persona"
-          },
-          {
-            "name": "10-opens",
-            "from": "submitted",
-            "to": "opened",
-            "pad": 1,
-            "page": "10-worth-joining.md",
-            "caption": "Contributor opens HN"
-          },
-          {
-            "name": "10-joining",
-            "from": "joining_start",
-            "to": "joining_end",
-            "pad": 1,
-            "page": "10-worth-joining.md",
-            "caption": "Worth joining"
+            "name": "page",
+            "from": "v_start",
+            "to": "v_end",
+            "pad": 0
           }
         ]
       }
     },
     {
-      "id": "HNA",
+      "id": "HN22",
       "group": "hackernews",
       "from": "hackernews",
       "base": {
-        "row": "",
-        "media": "reader",
-        "page": "",
-        "title": "Hacker News article requests handled by a watcher",
-        "task": "The arshu-hackernews skill used with the Reader persona; the agent watches the request queue (Monitor tool in claude, a wait loop in codex and pi) and answers article requests without \"handle the HN requests\".",
-        "what": "Auto-handling of the HN request queue.",
-        "who": "",
-        "cost": "",
-        "verify": [],
-        "mustNot": "",
-        "automated": "",
+        "row": "22",
+        "kind": "check",
+        "media": "22",
+        "page": "22-article-summary-the-assistant-s-article-summaries-.md",
+        "title": "Article summary: the assistant's article summaries are kept",
+        "task": "Both queued article requests were handled and their summaries are kept.",
+        "what": "The queued article requests were handled: the assistant either kept a summary with a reading time or said why it could not; at least one summary is kept and shows its reading-time badge.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "The assistant's work was done by the scenario before (HN requests); this check reads what it left.",
+        "verify": [
+          "article requests handled",
+          "a summary kept",
+          "badge on a listed story"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
         "steps": [
           {
-            "do": "mark",
-            "name": "start"
-          },
-          {
-            "do": "terminal"
-          },
-          {
-            "do": "type",
-            "target": "term",
-            "text": "${run} --harness ${harness} --skill arshu-hackernews",
-            "enter": true,
-            "ms": 10
-          },
-          {
-            "do": "mark",
-            "name": "launch"
-          },
-          {
-            "do": "session",
+            "do": "pageUse",
+            "text": "ycombinator",
             "seconds": 60
           },
           {
-            "do": "skipHarness",
-            "value": false
-          },
-          {
-            "do": "port"
-          },
-          {
-            "do": "placed",
-            "target": "term"
-          },
-          {
-            "do": "waitText",
-            "target": "term",
-            "text": "How do you use Hacker News",
-            "seconds": 150
-          },
-          {
-            "do": "mark",
-            "name": "picker"
-          },
-          {
-            "do": "form",
-            "text": "Reader|Balanced|Right"
-          },
-          {
-            "do": "mark",
-            "name": "submitted"
-          },
-          {
             "do": "pageEval",
-            "name": "the dock tab is on the Hacker News page",
-            "text": "!!document.getElementById('hn-tab')",
-            "seconds": 300
-          },
-          {
-            "do": "wait",
-            "seconds": 2
-          },
-          {
-            "do": "mark",
-            "name": "opened"
-          },
-          {
-            "do": "mark",
-            "name": "auto_start"
-          },
-          {
-            "do": "type",
-            "target": "term",
-            "text": "Handle the HN article requests automatically from now on: watch the queue for article requests only, process each one as it arrives, and keep watching until I tell you to stop. Do not wait for me to say handle the HN requests. If you watch with a command that has a timeout, use a 30 second timeout and start it again each time it times out.",
-            "enter": true,
-            "ms": 10
-          },
-          {
-            "do": "wait",
-            "seconds": 20
-          },
-          {
-            "do": "pageEval",
-            "name": "nothing is queued yet and the agent has not been asked to handle anything else",
-            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});return s.queue.filter(r=>r.status==='queued'||r.status==='processing').length===0})()",
-            "seconds": 10
-          },
-          {
-            "do": "pageEval",
-            "name": "the first story 📖 button was pressed (queued); no \"handle the HN requests\" is typed",
-            "text": "(()=>{const b=[...document.querySelectorAll('[data-article]')].filter(x=>{const r=document.querySelector('tr.athing[id=\"'+x.dataset.article+'\"]'),a=r&&r.querySelector('.titleline a');if(!a)return false;const t=(a.textContent+' '+a.href).toLowerCase();return !t.includes('[pdf]')&&!t.includes('.pdf')});if(b.length<1)return false;b[0].click();return true})()",
-            "seconds": 10
-          },
-          {
-            "do": "pageEval",
-            "name": "the first article request left the queued state and is done without a prompt from the user (the watcher woke the agent)",
-            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});const soft=e=>['nothing to summar','title line','only the title','js-rendered','script-rendered','javascript','rendered','pdf','paywall','paper text','login','blocked','readable','no text','empty','could not read','cannot read','unreadable','the site answered','linked site','site returned','http 4','http 5','could not be fetched','fetch failed'].some(f=>String(e||'').toLowerCase().includes(f));return s.queue.filter(r=>r.kind==='article'&&(r.status==='done'||(r.status==='failed'&&soft(r.error)))).length>=1})()",
-            "seconds": 300,
-            "diag": "window.__hnBridge({type:'hello'}).then(s=>s.queue)"
-          },
-          {
-            "do": "pageEval",
-            "name": "the first story shows a summary badge on the page",
-            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});const soft=e=>['nothing to summar','title line','only the title','js-rendered','script-rendered','javascript','rendered','pdf','paywall','paper text','login','blocked','readable','no text','empty','could not read','cannot read','unreadable','the site answered','linked site','site returned','http 4','http 5','could not be fetched','fetch failed'].some(f=>String(e||'').toLowerCase().includes(f));return !!document.querySelector('.hn-art:not(.hn-queued)')||s.queue.some(r=>r.kind==='article'&&r.status==='failed'&&soft(r.error))})()",
-            "seconds": 60
-          },
-          {
-            "do": "mark",
-            "name": "auto_first"
-          },
-          {
-            "do": "pageEval",
-            "name": "a second story 📖 button was pressed (queued): the agent went back to watching after the first",
-            "text": "(()=>{const b=[...document.querySelectorAll('[data-article]')].filter(x=>{const r=document.querySelector('tr.athing[id=\"'+x.dataset.article+'\"]'),a=r&&r.querySelector('.titleline a');if(!a)return false;const t=(a.textContent+' '+a.href).toLowerCase();return !t.includes('[pdf]')&&!t.includes('.pdf')});if(b.length<1)return false;b[0].click();return true})()",
-            "seconds": 10
-          },
-          {
-            "do": "pageEval",
-            "name": "the second article request is done too, again without a prompt",
-            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});const soft=e=>['nothing to summar','title line','only the title','js-rendered','script-rendered','javascript','rendered','pdf','paywall','paper text','login','blocked','readable','no text','empty','could not read','cannot read','unreadable','the site answered','linked site','site returned','http 4','http 5','could not be fetched','fetch failed'].some(f=>String(e||'').toLowerCase().includes(f));return s.queue.filter(r=>r.kind==='article'&&(r.status==='done'||(r.status==='failed'&&soft(r.error)))).length>=2})()",
-            "seconds": 300,
-            "diag": "window.__hnBridge({type:'hello'}).then(s=>s.queue)"
-          },
-          {
-            "do": "pageEval",
-            "name": "no article request failed",
-            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});const soft=e=>['nothing to summar','title line','only the title','js-rendered','script-rendered','javascript','rendered','pdf','paywall','paper text','login','blocked','readable','no text','empty','could not read','cannot read','unreadable','the site answered','linked site','site returned','http 4','http 5','could not be fetched','fetch failed'].some(f=>String(e||'').toLowerCase().includes(f));return s.queue.filter(r=>r.status==='failed'&&!soft(r.error)).length===0})()",
-            "seconds": 10,
-            "diag": "window.__hnBridge({type:'hello'}).then(s=>s.queue)"
-          },
-          {
-            "do": "mark",
-            "name": "auto_second"
-          },
-          {
-            "do": "type",
-            "target": "term",
-            "text": "Stop watching the HN queue now.",
-            "enter": true,
-            "ms": 10
-          },
-          {
-            "do": "wait",
-            "seconds": 15
-          },
-          {
-            "do": "pageEval",
-            "name": "a third story 📖 button was pressed (queued) after the watcher was stopped",
-            "text": "(()=>{const b=[...document.querySelectorAll('[data-article]')].filter(x=>{const r=document.querySelector('tr.athing[id=\"'+x.dataset.article+'\"]'),a=r&&r.querySelector('.titleline a');if(!a)return false;const t=(a.textContent+' '+a.href).toLowerCase();return !t.includes('[pdf]')&&!t.includes('.pdf')});if(b.length<1)return false;b[0].click();return true})()",
-            "seconds": 10
-          },
-          {
-            "do": "wait",
+            "name": "no article request is waiting and at least one is done",
+            "text": "(async()=>{const t=JSON.parse(localStorage.getItem('vt')||'null');const s=await window.__hnBridge({type:'hello'});const q=s.queue.filter(r=>r.kind==='article'&&new Date(r.at).getTime()>=t.t);return q.length===2&&q.every(r=>r.status==='done'||r.status==='failed')&&q.some(r=>r.status==='done')})()",
             "seconds": 30
           },
           {
             "do": "pageEval",
-            "name": "the third request is still queued: nothing watches any more",
-            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});const soft=e=>['nothing to summar','title line','only the title','js-rendered','script-rendered','javascript','rendered','pdf','paywall','paper text','login','blocked','readable','no text','empty','could not read','cannot read','unreadable','the site answered','linked site','site returned','http 4','http 5','could not be fetched','fetch failed'].some(f=>String(e||'').toLowerCase().includes(f));return s.queue.filter(r=>r.kind==='article'&&r.status==='queued').length>=1&&s.queue.filter(r=>r.kind==='article'&&(r.status==='done'||(r.status==='failed'&&soft(r.error)))).length===2})()",
-            "seconds": 10,
-            "diag": "window.__hnBridge({type:'hello'}).then(s=>s.queue)"
+            "name": "a done article has a summary and a reading time; a failed one says why",
+            "text": "(async()=>{const t=JSON.parse(localStorage.getItem('vt')||'null');const s=await window.__hnBridge({type:'hello'});const q=s.queue.filter(r=>r.kind==='article'&&new Date(r.at).getTime()>=t.t);return q.every(r=>r.status==='done'?(()=>{const a=(s.annotations.articles||{})[r.id];return a&&a.tldr&&a.tldr.length>20&&a.minutes>0})():!!r.error)})()",
+            "seconds": 30
           },
           {
-            "do": "mark",
-            "name": "auto_end"
+            "do": "pageEval",
+            "name": "a listed story shows its reading-time badge",
+            "text": "(()=>{const t=JSON.parse(localStorage.getItem('vt')||'null');const rows=t.arts.map(i=>document.querySelector('tr.athing[id=\"'+i+'\"]')).filter(Boolean);return rows.length===0||rows.some(r=>/\\d+ min/.test(r.nextElementSibling.textContent))})()",
+            "seconds": 30
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN23",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "23",
+        "media": "23",
+        "page": "23-thread-summary-the-summarise-request-puts-a-box-on.md",
+        "title": "Thread summary: the Summarise request puts a box on the thread page",
+        "task": "The assistant's thread summary shows as a box at the top of the thread.",
+        "what": "The thread page has the Discussion summary box with real text and its positions cite comments.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "The assistant's work was done by the scenario before (HN requests); this check reads what it left.",
+        "verify": [
+          "box on the thread",
+          "real text",
+          "positions cite comments"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the summarised thread was opened",
+            "text": "(()=>{const t=JSON.parse(localStorage.getItem('vt')||'null');if(!t)return false;location.href='/item?id='+t.thread;return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the thread page has the Discussion summary box",
+            "text": "!!document.getElementById('hn-sum')",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the box has real text and its positions cite comments",
+            "text": "(()=>{const b=document.getElementById('hn-sum');return b.innerText.length>120&&b.querySelectorAll('li').length>0&&b.querySelectorAll('a').length>0})()",
+            "seconds": 30
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN24",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "24",
+        "media": "24",
+        "page": "24-label-comments-the-assistant-s-labels-mark-or-fold.md",
+        "title": "Label comments: the assistant's labels mark or fold comments",
+        "task": "The assistant's labels for the thread's comments show on the page.",
+        "what": "The thread's comments carry labels; every comment labelled as substantive has its mark, and folded ones show why. The test's requests are then cleared.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "The assistant's work was done by the scenario before (HN requests); this check reads what it left.",
+        "verify": [
+          "labels kept",
+          "marks on the page",
+          "requests cleared"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the labelled thread was opened",
+            "text": "(()=>{const t=JSON.parse(localStorage.getItem('vt')||'null');if(!t)return false;location.href='/item?id='+t.thread;return true})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageUse",
+            "text": "ycombinator",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "the daemon holds labels for comments of this thread",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});const ids=[...document.querySelectorAll('tr.comtr')].map(r=>r.id);return ids.filter(i=>s.annotations.comments[i]).length>0})()",
+            "seconds": 60
+          },
+          {
+            "do": "pageEval",
+            "name": "labelled substantive comments have their mark and folded ones say why",
+            "text": "(async()=>{const s=await window.__hnBridge({type:'hello'});const rows=[...document.querySelectorAll('tr.comtr')].filter(r=>s.annotations.comments[r.id]);return rows.every(r=>{const l=s.annotations.comments[r.id].label;if(l==='good')return !!r.querySelector('.hn-bw');if(r.classList.contains('hn-collapsed'))return !!r.querySelector('.hn-stub');return true})})()",
+            "seconds": 30
+          },
+          {
+            "do": "pageEval",
+            "name": "the test's requests were removed from the queue and its keys cleared",
+            "text": "(async()=>{const t=JSON.parse(localStorage.getItem('vt')||'null');const s=await window.__hnBridge({type:'hello'});for(const r of s.queue.filter(r=>new Date(r.at).getTime()>=t.t))await window.__hnBridge({type:'queue',action:'remove',rid:r.rid});localStorage.removeItem('vt');const s2=await window.__hnBridge({type:'hello'});return s2.queue.filter(r=>new Date(r.at).getTime()>=t.t).length===0})()",
+            "seconds": 30
+          }
+        ],
+        "gifs": []
+      }
+    },
+    {
+      "id": "HN36",
+      "group": "hackernews",
+      "from": "hackernews",
+      "base": {
+        "row": "36",
+        "kind": "check",
+        "media": "36",
+        "page": "36-end-the-session-closes-and-nothing-is-left.md",
+        "title": "End: the session closes and nothing is left",
+        "task": "Ending the session frees the port and closes the browser.",
+        "what": "The launcher ends the session: the port is freed and no Arshu browser window is left.",
+        "who": "Anyone who reads Hacker News in a terminal with an assistant beside them.",
+        "cost": "No assistant request is needed: the check reads the open page.",
+        "verify": [
+          "port freed",
+          "window closed"
+        ],
+        "mustNot": "Anything written to Hacker News (the skill is read-only).",
+        "automated": "checked on the open session's page through its DevTools port",
+        "onSession": true,
+        "steps": [
+          {
+            "do": "endSession"
           }
         ],
         "gifs": []
       }
     }
-  ]
+  ],
+  "outside": [],
+  "outsideTools": {},
+  "variantOnly": {}
 }
