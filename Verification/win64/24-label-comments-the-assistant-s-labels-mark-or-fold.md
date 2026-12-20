@@ -18,9 +18,9 @@ The assistant's work was done by the scenario before (HN requests); this check r
 Anything written to Hacker News (the skill is read-only).
 
 ## Evidence
+- claude: [page](media/launcher-claude-24-page.gif) / [mp4](media/launcher-claude-24.mp4)
 
-
-No recording of its own: it reads the open session's page, which the film of the first scenario shows being started. Checked 2026-12-20 by runToolsLocal from CI/Scenarios.json (scenario HN24); only a scenario whose every step passed is written.
+Recording: generated 2026-12-20 by runToolsLocal from CI/Scenarios.json (scenario HN24): one film of the run, cut between the marks of the steps; only an agent whose every step passed is written.
 
 ## Automated check
 checked on the open session's page through its DevTools port

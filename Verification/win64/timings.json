@@ -6,7 +6,7 @@
     "HN05": { "seconds": 28.3, "pass": true, "date": "2026-12-20", "host": "I9PC" },
     "HN06": { "seconds": 11.2, "pass": true, "date": "2026-12-20", "host": "I9PC" },
     "HN07": { "seconds": 2.0, "pass": true, "date": "2026-12-20", "host": "I9PC" },
-    "HN08": { "seconds": 1.2, "pass": true, "date": "2026-12-20", "host": "I9PC" },
+    "HN08": { "seconds": 11.3, "pass": true, "date": "2026-12-20", "host": "I9PC" },
     "HN09": { "seconds": 4.9, "pass": true, "date": "2026-12-20", "host": "I9PC" },
     "HN10": { "seconds": 4.9, "pass": true, "date": "2026-12-20", "host": "I9PC" },
     "HN11": { "seconds": 3.8, "pass": true, "date": "2026-12-20", "host": "I9PC" },
@@ -20,9 +20,9 @@
     "HN19": { "seconds": 3.1, "pass": true, "date": "2026-12-20", "host": "I9PC" },
     "HN20": { "seconds": 3.1, "pass": true, "date": "2026-12-20", "host": "I9PC" },
     "HN21": { "seconds": 133.1, "pass": true, "date": "2026-12-20", "host": "I9PC" },
-    "HN22": { "seconds": 0.1, "pass": true, "date": "2026-12-20", "host": "I9PC" },
-    "HN23": { "seconds": 4.0, "pass": true, "date": "2026-12-20", "host": "I9PC" },
-    "HN24": { "seconds": 1.2, "pass": true, "date": "2026-12-20", "host": "I9PC" },
+    "HN22": { "seconds": 6.1, "pass": true, "date": "2026-12-20", "host": "I9PC" },
+    "HN23": { "seconds": 1.5, "pass": true, "date": "2026-12-20", "host": "I9PC" },
+    "HN24": { "seconds": 3.6, "pass": true, "date": "2026-12-20", "host": "I9PC" },
     "HN25": { "seconds": 1.0, "pass": true, "date": "2026-12-20", "host": "I9PC" },
     "HN26": { "seconds": 11.5, "pass": true, "date": "2026-12-20", "host": "I9PC" },
     "HN27": { "seconds": 3.3, "pass": true, "date": "2026-12-20", "host": "I9PC" },
@@ -34,7 +34,7 @@
     "HN33": { "seconds": 2.1, "pass": true, "date": "2026-12-20", "host": "I9PC" },
     "HN34": { "seconds": 0.1, "pass": true, "date": "2026-12-20", "host": "I9PC" },
     "HN35": { "seconds": 2.0, "pass": true, "date": "2026-12-20", "host": "I9PC" },
-    "HN36": { "seconds": 8.3, "pass": true, "date": "2026-12-20", "host": "I9PC" }
+    "HN36": { "seconds": 6.8, "pass": true, "date": "2026-12-20", "host": "I9PC" }
   },
   "claudeapp": {
     "HN": { "seconds": 209.5, "pass": false, "date": "2026-12-20", "host": "I9PC" },

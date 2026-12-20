@@ -31,8 +31,8 @@ Each row is a scenario that ran in the Claude desktop app (`claudeapp`) and pass
 | 20 | The book button on a story queues a request for the assistant to summarise the article, and the request can be taken back. | [20 win64](win64/20-article-summary-the-book-button-queues-a-request.md) | [media](#media-20) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
 | 21 | Four requests are queued on the page (two article summaries, a thread summary, comment labels); the person tells the assistant to handle the HN requests and the assistant works through them. | [21 win64](win64/21-assistant-queued-requests-are-handled-when-asked.md) | [media](#media-21) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
 | 22 | Both queued article requests were handled and their summaries are kept. | [22 win64](win64/22-article-summary-the-assistant-s-article-summaries-.md) | | win64: checked on the open page; asserted by runToolsLocal | win64: 2026-12-20 |
-| 23 | The assistant's thread summary shows as a box at the top of the thread. | [23 win64](win64/23-thread-summary-the-summarise-request-puts-a-box-on.md) | | win64: checked on the open page; asserted by runToolsLocal | win64: 2026-12-20 |
-| 24 | The assistant's labels for the thread's comments show on the page. | [24 win64](win64/24-label-comments-the-assistant-s-labels-mark-or-fold.md) | | win64: checked on the open page; asserted by runToolsLocal | win64: 2026-12-20 |
+| 23 | The assistant's thread summary shows as a box at the top of the thread. | [23 win64](win64/23-thread-summary-the-summarise-request-puts-a-box-on.md) | [media](#media-23) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
+| 24 | The assistant's labels for the thread's comments show on the page. | [24 win64](win64/24-label-comments-the-assistant-s-labels-mark-or-fold.md) | [media](#media-24) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
 | 25 | A star saves a story to the bookmarks and shows as set. | [25 win64](win64/25-bookmarks-a-star-saves-a-story.md) | [media](#media-25) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
 | 26 | With twelve stars the dock lists the latest five, newest first, and says so. | [26 win64](win64/26-bookmarks-the-dock-lists-the-latest-five-of-twelve.md) | [media](#media-26) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
 | 27 | The link in the dock opens a page that lists every bookmark, with no dock. | [27 win64](win64/27-bookmarks-the-all-bookmarks-page-lists-all-twelve.md) | [media](#media-27) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
@@ -165,6 +165,18 @@ Each row is a scenario that ran in the Claude desktop app (`claudeapp`) and pass
 |----|---------|-------|
 | **win64** | `claude` | [page](win64/media/launcher-claude-21-page.gif) / [mp4](win64/media/launcher-claude-21.mp4) |
 
+### Media 23
+
+| OS | Harness | Links |
+|----|---------|-------|
+| **win64** | `claude` | [page](win64/media/launcher-claude-23-page.gif) / [mp4](win64/media/launcher-claude-23.mp4) |
+
+### Media 24
+
+| OS | Harness | Links |
+|----|---------|-------|
+| **win64** | `claude` | [page](win64/media/launcher-claude-24-page.gif) / [mp4](win64/media/launcher-claude-24.mp4) |
+
 ### Media 25
 
 | OS | Harness | Links |
@@ -217,7 +229,7 @@ Seconds each scenario took (the sum of its steps), per platform and harness; wri
 | HN05 | 28.3 s | 0.5 s FAIL |
 | HN06 | 11.2 s | 0.5 s FAIL |
 | HN07 | 2.0 s | 0.5 s FAIL |
-| HN08 | 1.2 s | 0.5 s FAIL |
+| HN08 | 11.3 s | 0.5 s FAIL |
 | HN09 | 4.9 s | 0.5 s FAIL |
 | HN10 | 4.9 s | 0.5 s FAIL |
 | HN11 | 3.8 s | 0.5 s FAIL |
@@ -231,9 +243,9 @@ Seconds each scenario took (the sum of its steps), per platform and harness; wri
 | HN19 | 3.1 s | 0.5 s FAIL |
 | HN20 | 3.1 s | 0.5 s FAIL |
 | HN21 | 133.1 s | 71.6 s FAIL |
-| HN22 | 0.1 s | 0.5 s FAIL |
-| HN23 | 4.0 s | 0.5 s FAIL |
-| HN24 | 1.2 s | 0.5 s FAIL |
+| HN22 | 6.1 s | 0.5 s FAIL |
+| HN23 | 1.5 s | 0.5 s FAIL |
+| HN24 | 3.6 s | 0.5 s FAIL |
 | HN25 | 1.0 s | 0.5 s FAIL |
 | HN26 | 11.5 s | 0.5 s FAIL |
 | HN27 | 3.3 s | 0.5 s FAIL |
@@ -245,8 +257,8 @@ Seconds each scenario took (the sum of its steps), per platform and harness; wri
 | HN33 | 2.1 s | 0.5 s FAIL |
 | HN34 | 0.1 s | 0.5 s FAIL |
 | HN35 | 2.0 s | 0.5 s FAIL |
-| HN36 | 8.3 s | 0.5 s FAIL |
-| **total** | 6.9 min (35 of 35) | 5.0 min (35 of 35) |
+| HN36 | 6.8 s | 0.5 s FAIL |
+| **total** | 7.2 min (35 of 35) | 5.0 min (35 of 35) |
 | measured | 2026-12-20 I9PC | 2026-12-20 I9PC |
 
 <!-- timings:end -->

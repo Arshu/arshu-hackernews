@@ -256,6 +256,10 @@
             "seconds": 30
           },
           {
+            "do": "wait",
+            "seconds": 2
+          },
+          {
             "do": "pageEval",
             "name": "the dark theme and the wide layout were chosen",
             "text": "(async()=>{await window.__hnBridge({type:'setOption',path:'visual.theme',value:'dark'});await window.__hnBridge({type:'setOption',path:'visual.width',value:'wide'});return true})()",
@@ -266,6 +270,10 @@
             "name": "the page is dark and wide",
             "text": "document.documentElement.classList.contains('hn-t-dark')&&document.documentElement.classList.contains('hn-wide')",
             "seconds": 30
+          },
+          {
+            "do": "wait",
+            "seconds": 2
           },
           {
             "do": "pageEval",
