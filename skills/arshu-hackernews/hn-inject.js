@@ -584,7 +584,7 @@
         const id = row.dataset.hnId, seen = store.get('hn-seen', []);
         if (!seen.includes(id)) { seen.push(id); store.set('hn-seen', seen.slice(-3000)); }
         // dim it now: Back restores this page from the back/forward cache, where apply() does not run again
-        $$('tr[data-hn-id="' + id + '"], tr[data-hn-id="' + id + '"] + tr').forEach((r) => r.classList.add('hn-seen'));
+        $$('tr[data-hn-id="' + id + '"]').forEach((r) => r.classList.add('hn-seen'));
       }
     }
   }, true);
