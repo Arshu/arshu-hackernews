@@ -19,6 +19,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { autoPlan, describePlan } from './hn-auto.mjs';
+import { resultFile } from './hn-results.mjs';
 import { BUILT_KINDS, DEFAULT_MODELS, DEFAULT_TIMEOUT_MS, articlePrompt, flattenThread, parseSummary, parseTldr, runWorker, threadPrompt } from './hn-worker.mjs';
 const nowS = () => Math.floor(Date.now() / 1000);
 const alg = async (q) => {                                       // HN's public Algolia search (read-only), for "worth joining"
@@ -69,6 +70,7 @@ const USAGE = `Usage: node hn.mjs <command>
                              handle the queue without being asked (opt-in: it spends tokens): article and summary requests go to a headless worker on the
                              cheap model, labels/classify/picks wake the harness (PLAN/PLAN_HN_AUTOHANDLE.md). status says what waits and what is not built yet.
   cost                       re-read the AI cost now
+  backup | restore           set the options, bookmarks and annotations aside (starting clean) / put them back; walkthrough.mjs uses them
   persona [list|choose <id>]  who you are (reader, contributor, maker, researcher): chosen ONCE, then fixed; the dock shows only that persona's sections
   opps [--refresh]           the raw candidate threads behind "worth joining" (the dock scores them with your groups)
   budget frugal|balanced|thorough   how much of a page \`read\` gives the agent (fewer comments, shorter, shallower = fewer tokens); frugal also uses the free classifier only
@@ -252,6 +254,32 @@ async function serve() {
   // They are NOT Hacker News "favorites" (those write to the user's HN account, which this skill never does).
   const bmPath = () => (options.bookmarks.path ? path.resolve(options.bookmarks.path) : F.bookmarks);
   let bookmarks = readJson(bmPath(), {});
+
+  // A walkthrough or verification run changes the persona and options and deletes bookmarks, so the user's data is set aside first and
+  // put back after it. The backup is a file: a daemon that starts and finds one (a run that was killed) restores it.
+  const BACKUP = path.join(HOME, 'run-backup.json');
+  const useData = (d) => {
+    options = d.options; annotations = d.annotations; requests = d.requests; bookmarks = d.bookmarks;
+    writeJson(F.options, options); writeJson(F.ann, annotations); writeJson(F.requests, requests);
+    fs.mkdirSync(path.dirname(bmPath()), { recursive: true }); fs.writeFileSync(bmPath(), JSON.stringify(bookmarks, null, 2));
+  };
+  const backupData = () => {
+    if (fs.existsSync(BACKUP)) return { ok: false, error: `a run is already in progress, or one was interrupted: node hn.mjs restore (backup: ${BACKUP})` };
+    writeJson(BACKUP, { options, annotations, requests, bookmarks });
+    const fresh = clone(DEFAULTS);
+    fresh.bookmarks = { ...fresh.bookmarks, path: options.bookmarks.path };   // the same bookmarks file, emptied for the run
+    useData({ options: fresh, annotations: { stories: {}, comments: {}, summaries: {}, articles: {}, picks: {} }, requests: [], bookmarks: {} });
+    return { ok: true, backup: BACKUP };
+  };
+  const restoreData = () => {
+    if (!fs.existsSync(BACKUP)) return { ok: true, restored: false };
+    const d = JSON.parse(fs.readFileSync(BACKUP, 'utf8'));
+    options = d.options;                                                      // first: bmPath() reads the options
+    useData(d);
+    fs.rmSync(BACKUP, { force: true });
+    return { ok: true, restored: true };
+  };
+  if (restoreData().restored) console.log('[hn] restored the data set aside by an interrupted run');
   const saveBm = () => { const f = bmPath(), t = f + '.tmp'; fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(t, JSON.stringify(bookmarks, null, 2)); fs.renameSync(t, f); };
   const today = () => { const d = new Date(), p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
   const GROUP_OK = /^[\w &+/-]{1,24}$/;
@@ -362,7 +390,8 @@ async function serve() {
     return { ok: true, claude: options.claude, classifier: options.list.classifier };
   };
   const token = crypto.randomBytes(16).toString('hex');
-  const stateFor = () => ({ agent: AGENT, options, annotations, cost, requests: waiting().length, auto: autoView(), queuedArticles: requests.filter((r) => r.kind === 'article' && (r.status === 'queued' || r.status === 'processing')).map((r) => r.id), queue: requests.slice(-60), bookmarks, catalog: catalogView() });
+  let record = { mode: '', running: false, line: '' };   // the last walkthrough or verification run, shown at the top of the dock
+  const stateFor = () => ({ record, agent: AGENT, options, annotations, cost, requests: waiting().length, auto: autoView(), queuedArticles: requests.filter((r) => r.kind === 'article' && (r.status === 'queued' || r.status === 'processing')).map((r) => r.id), queue: requests.slice(-60), bookmarks, catalog: catalogView() });
   const hnPages = () => ctx.pages().filter((p) => { try { return new URL(p.url()).hostname === 'news.ycombinator.com'; } catch { return false; } });
   const push = async () => { const st = stateFor(); await Promise.all(hnPages().map((p) => p.evaluate((s) => window.__hnApply && window.__hnApply(s), st).catch(() => {}))); };
 
@@ -499,7 +528,25 @@ async function serve() {
   };
 
   // the page asks for things through this binding
+  // Record Walkthrough / Record Verification (walkthrough.mjs beside this file, its own browser and state folder). The binding is
+  // reachable from every page of the shared browser and this starts a process, so only a Hacker News top page may ask.
+  const startRecording = (source, mode) => {
+    const at = new URL(source.frame.url());
+    if (source.frame !== source.page.mainFrame() || at.protocol !== 'https:' || at.hostname !== 'news.ycombinator.com') throw new Error('not allowed from this page');
+    if (!['walkthrough', 'verify'].includes(mode)) throw new Error('unknown mode');
+    if (record.running) return { ok: false, error: 'a recording is already running' };
+    record = { mode, running: true, line: 'starting' };
+    const p = spawn(process.execPath, [path.join(HERE, 'walkthrough.mjs'), mode], { cwd: process.cwd(), windowsHide: true });
+    let last = '';
+    const read = (d) => { last = String(d).trim().split('\n').pop() || last; record = { mode, running: true, line: last.slice(0, 200) }; push(); };
+    p.stdout.on('data', read); p.stderr.on('data', read);
+    p.on('error', (e) => { record = { mode, running: false, line: 'could not start: ' + e.message }; push(); });
+    p.on('close', (code) => { restoreData(); record = { mode, running: false, line: last.replace(/: [^:]*[A-Za-z]:\\.*README\.md$|: \/.*README\.md$/, '').slice(0, 200) || `ended with code ${code}` }; push(); });
+    push();
+    return { ok: true };
+  };
   await ctx.exposeBinding('__hnBridge', async (source, m) => {
+    if (m.type === 'record') return startRecording(source, m.mode);
     if (m.type === 'hello') return stateFor();
     if (m.type === 'karma') return fetchKarma(Array.isArray(m.users) ? m.users.slice(0, 60) : []);
     if (m.type === 'choose') { const r = choosePersona(m.name); if (!r.ok) throw new Error(r.error); return options; }
@@ -545,6 +592,11 @@ async function serve() {
     (route) => route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: fs.readFileSync(path.join(HERE, 'hn-summaries.html'), 'utf8') }));
   await ctx.route((u) => u.hostname === 'news.ycombinator.com' && u.pathname === '/arshu-bookmarks',
     (route) => route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: fs.readFileSync(path.join(HERE, 'hn-bookmarks.html'), 'utf8') }));
+  // the result pages of walkthrough.mjs (ArshuCaptures/hn-<mode>/ of the working folder), answered here and never sent to HN
+  await ctx.route((u) => u.hostname === 'news.ycombinator.com' && /^\/arshu-(walkthrough|verify)\//.test(u.pathname), (route) => {
+    const [, mode, rest] = /^\/arshu-(walkthrough|verify)\/(.*)$/.exec(new URL(route.request().url()).pathname);
+    return route.fulfill(resultFile(path.resolve('ArshuCaptures', `hn-${mode}`), decodeURIComponent(rest)));
+  });
   await Promise.all(hnPages().map((p) => p.reload().catch(() => {})));   // existing HN tabs get the script
 
   const newestHn = () => { const l = hnPages(); return l[l.length - 1]; };
@@ -552,6 +604,8 @@ async function serve() {
     status: async () => ({ ok: true, pid: process.pid, cdp: CDP, pages: hnPages().map((p) => p.url()), pendingRequests: waiting().length, cost, optionsFile: F.options }),
     get: async (m) => ({ ok: true, value: m.path ? m.path.split('.').reduce((a, k) => (a == null ? a : a[k]), options) : options }),
     set: async (m) => { setPath(options, m.path, m.value); writeJson(F.options, options); await push(); return { ok: true, path: m.path, value: m.value }; },
+    backup: async () => { const r = backupData(); await push(); return r; },
+    restore: async () => { const r = restoreData(); await push(); return r; },
     reset: async () => { options = clone(DEFAULTS); writeJson(F.options, options); await push(); return { ok: true }; },
     open: async (m) => {
       const url = m.url || 'https://news.ycombinator.com/';
@@ -779,6 +833,7 @@ try {
   }
   else if (cmd === 'requests') { const fi = rest.indexOf('--fail'); print(await call({ cmd: 'requests', all: rest.includes('--all'), claim: rest.includes('--claim'), clear: rest.includes('--clear'), clearDone: rest.includes('--clear-done'), fail: fi >= 0 ? rest[fi + 1] : undefined, why: fi >= 0 ? rest.slice(fi + 2).join(' ') : undefined })); }
   else if (cmd === 'auto') { const [action = 'status'] = rest; const pi = rest.indexOf('--per-hour'); const r = await call({ cmd: 'auto', action, perHour: pi >= 0 ? rest[pi + 1] : undefined }); print(r); process.exitCode = r.ok === false ? 1 : 0; }
+  else if (cmd === 'backup' || cmd === 'restore') { const r = await call({ cmd }); print(r); process.exitCode = r.ok === false ? 1 : 0; }
   else if (cmd === 'cost') print(await call({ cmd: 'cost' }));
   else if (cmd === 'budget') print(await call({ cmd: 'budget', name: rest[0] }));
   else if (cmd === 'persona') { const [action = 'list', a] = rest; print(await call({ cmd: 'persona', action, name: a })); }

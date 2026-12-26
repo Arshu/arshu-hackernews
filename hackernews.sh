@@ -20,7 +20,7 @@ curl -fsSL "$base/csharp/Tools/ArshuLauncher/runArshuLauncher.cs" -o runArshuLau
 for f in arshu-browser/SKILL.md arshu-browser/browser.mjs; do
   curl -fsSL "$base/skills/$f" -o "skills/$f"
 done
-for f in arshu-hackernews/SKILL.md arshu-hackernews/hn.mjs arshu-hackernews/hn-inject.js arshu-hackernews/modules.json; do
+for f in arshu-hackernews/SKILL.md arshu-hackernews/hn.mjs arshu-hackernews/hn-inject.js arshu-hackernews/modules.json arshu-hackernews/hn-auto.mjs arshu-hackernews/hn-worker.mjs arshu-hackernews/hn-results.mjs arshu-hackernews/walkthrough.mjs arshu-hackernews/verification.json arshu-hackernews/hn-bookmarks.html arshu-hackernews/hn-summaries.html; do
   curl -fsSL "$hnbase/skills/$f" -o "skills/$f"
 done
 [ -f runArshuLauncher.json ] || printf '{\n  "DefaultHarness": "claude",\n  "DefaultSkill": "",\n  "DefaultPosition": "left:right",\n  "DefaultRatio": "1:2",\n  "DefaultBrowser": "",\n  "Skills": { "arshu-hackernews": "skills/arshu-hackernews/SKILL.md" }\n}\n' > runArshuLauncher.json

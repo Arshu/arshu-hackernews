@@ -12,7 +12,7 @@ Set-Location $dir
 if (-not (Get-Command dotnet -ErrorAction SilentlyContinue) -or [int](& dotnet --version).Split('.')[0] -lt 10) { throw '.NET 10 or newer is needed: see https://launcher.arshucs.com/docs/INSTALL-WITH-CLAUDE.html (paste its text into your assistant) or run: winget install --id Microsoft.DotNet.SDK.10 -e' }
 Invoke-WebRequest "$base/csharp/Tools/ArshuLauncher/runArshuLauncher.cs" -OutFile runArshuLauncher.cs
 # arshu-browser comes from the launcher's repository, arshu-hackernews from this one.
-foreach ($f in 'arshu-browser/SKILL.md', 'arshu-browser/browser.mjs', 'arshu-hackernews/SKILL.md', 'arshu-hackernews/hn.mjs', 'arshu-hackernews/hn-inject.js', 'arshu-hackernews/modules.json') {
+foreach ($f in 'arshu-browser/SKILL.md', 'arshu-browser/browser.mjs', 'arshu-hackernews/SKILL.md', 'arshu-hackernews/hn.mjs', 'arshu-hackernews/hn-inject.js', 'arshu-hackernews/modules.json', 'arshu-hackernews/hn-auto.mjs', 'arshu-hackernews/hn-worker.mjs', 'arshu-hackernews/hn-results.mjs', 'arshu-hackernews/walkthrough.mjs', 'arshu-hackernews/verification.json', 'arshu-hackernews/hn-bookmarks.html', 'arshu-hackernews/hn-summaries.html') {
   $from = if ($f.StartsWith('arshu-browser/')) { $base } else { $hnbase }
   Invoke-WebRequest "$from/skills/$f" -OutFile "skills\$($f.Replace('/', '\'))"
 }
