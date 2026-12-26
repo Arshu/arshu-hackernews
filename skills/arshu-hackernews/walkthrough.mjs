@@ -152,7 +152,12 @@ if (mode === 'thread') {
 // ------------------------------------------------------------------ recording: DevTools screencast frames, joined by ffmpeg
 const ffmpeg = spawnSync('ffmpeg', ['-version'], { windowsHide: true }).status === 0;
 let frames = null, cast = null;
+// the launcher's bar shows the user's folder and AI cost, and the record buttons an old status: both kept out of this run's tabs, so out of the recordings
+const bare = new WeakSet();
+const HIDE = "(()=>{const add=()=>{const s=document.createElement('style');s.textContent='#jc-costbar,#hn-rec{display:none!important}';document.documentElement.appendChild(s)};document.documentElement?add():addEventListener('DOMContentLoaded',add)})()";
 async function follow(page) {
+  if (!bare.has(page)) { bare.add(page); await page.addInitScript(HIDE); }
+  await page.evaluate(HIDE).catch(() => {});
   if (!ffmpeg || !frames || (cast && cast.page === page)) return;
   await cast?.session.send('Page.stopScreencast').catch(() => {});
   const session = await page.context().newCDPSession(page);
@@ -268,7 +273,7 @@ try {
   const takes = [];
   for (const part of parts) {
     console.log(`${++n}/${parts.length} ${part.id} ${part.title}`);
-    const r = { id: part.id, title: part.title, task: part.task || part.title, page: pageName(part), ai: !!part.ai, result: 'pass', media: false, note: '', date: new Date().toISOString().slice(0, 10) };
+    const r = { id: part.id, title: part.title, task: part.task || part.title, page: pageName(part), ai: !!part.ai, result: 'pass', media: false, clean: true, note: '', date: new Date().toISOString().slice(0, 10) };
     results.push(r);
     if (part.ai && process.env.HN_NO_AI) { r.result = 'skipped'; r.note = 'needs the assistant (HN_NO_AI is set)'; writePage(part, r); continue; }
     const started = Date.now();
