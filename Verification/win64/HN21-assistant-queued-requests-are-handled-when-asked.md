@@ -21,7 +21,7 @@ Anything written to Hacker News (the skill is read-only).
 This part uses AI: the assistant answers (or has answered) a request made on the page. Its wording differs from run to run.
 
 ## Result
-pass on 2026-12-26
+pass on 2026-12-27
 
 ## Evidence
 - [page](media/HN21.gif) / [mp4](media/HN21.mp4)

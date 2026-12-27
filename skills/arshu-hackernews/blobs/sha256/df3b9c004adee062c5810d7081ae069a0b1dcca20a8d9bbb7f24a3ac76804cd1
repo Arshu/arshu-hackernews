@@ -456,16 +456,35 @@
 
   // The dock shows only what the chosen persona turned on. The persona is picked once (here, or by Claude's first question) and is then fixed.
   // the top of the dock: record the walkthrough or the verification (the daemon runs walkthrough.mjs; AI steps are off)
+  // A run costs tokens and takes minutes: the first click only adds "?" (as the Quit button does), a second click within 3 s runs it.
+  // Kept outside the button, because the dock is redrawn while it waits.
+  const REC = { walkthrough: 'Record Walkthrough', verify: 'Record Verification' };
+  let armed = { mode: '', until: 0 };
+  function labelRecordButtons() {
+    for (const mode in REC) {
+      const b = document.getElementById('hn-rec-' + mode);
+      if (b) b.textContent = REC[mode] + (armed.mode === mode && Date.now() < armed.until ? '?' : '');
+    }
+  }
   function recordBar() {
     const r = S.record || {};
-    const button = (mode, text) => {
-      const b = el('button', { type: 'button', id: 'hn-rec-' + mode, text });
+    const button = (mode) => {
+      const b = el('button', { type: 'button', id: 'hn-rec-' + mode, text: REC[mode] + (armed.mode === mode && Date.now() < armed.until ? '?' : '') });
       b.disabled = !!r.running;
-      b.addEventListener('click', () => bridge({ type: 'record', mode }).then((o) => { if (o && o.ok === false) alertLine(o.error); }, (e) => alertLine(e.message)));
+      b.addEventListener('click', () => {
+        if (armed.mode !== mode || Date.now() >= armed.until) {
+          armed = { mode, until: Date.now() + 3000 };
+          labelRecordButtons(); setTimeout(labelRecordButtons, 3050);
+          return;
+        }
+        armed = { mode: '', until: 0 };
+        labelRecordButtons();
+        bridge({ type: 'record', mode }).then((o) => { if (o && o.ok === false) alertLine(o.error); }, (e) => alertLine(e.message));
+      });
       return b;
     };
     const alertLine = (t) => { const l = document.getElementById('hn-rec-line'); if (l) l.textContent = t; };
-    return el('div', { id: 'hn-rec' }, button('walkthrough', 'Record Walkthrough'), ' ', button('verify', 'Record Verification'),
+    return el('div', { id: 'hn-rec' }, button('walkthrough'), ' ', button('verify'),
       el('div', {}, el('a', { id: 'hn-res-walkthrough', href: '/arshu-walkthrough/README.md', target: '_blank', text: 'Walkthrough results' }), ' · ',
         el('a', { id: 'hn-res-verify', href: '/arshu-verify/README.md', target: '_blank', text: 'Verification index' })),
       el('div', { class: 'bm-meta', id: 'hn-rec-line', text: r.line ? (r.mode === 'verify' ? 'Verification: ' : 'Walkthrough: ') + r.line : '' }));

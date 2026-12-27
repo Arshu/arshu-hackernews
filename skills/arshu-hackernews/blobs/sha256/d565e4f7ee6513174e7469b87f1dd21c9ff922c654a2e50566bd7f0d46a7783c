@@ -239,7 +239,12 @@ try {
     else if (s.do === 'open') { await page.bringToFront(); await page.goto(s.url, { waitUntil: 'domcontentloaded' }); await page.waitForSelector('#hn-tab', { timeout: 30000 }); await follow(page); }
     else if (s.do === 'persona') { hn('reset'); const r = hn('persona', 'choose', s.name); if (r.status !== 0) throw new Error('persona: ' + r.stdout.trim()); }
     else if (s.do === 'click') await (await point(s.selector)).click();
-    else if (s.do === 'assistant') await assistant(hn);
+    else if (s.do === 'assistant') {
+      // the wait for the answer is not shown: of the frames that arrived during it only the last is kept, the page as it is afterwards
+      const from = frames?.length || 0;
+      await assistant(hn);
+      if (frames && frames.length > from) frames.splice(from, frames.length - from - 1);
+    }
     else if (s.do === 'tip') {
       // a page capture shows no native tooltip: draw the element's own title beside it
       await page.evaluate(`(()=>{const e=${s.script};if(!e)return;e.scrollIntoView({block:'center'});const at=e.getBoundingClientRect(),d=document.createElement('div');d.id='hn-tip';d.textContent=e.title;d.style.cssText='position:fixed;z-index:2147483647;max-width:420px;padding:8px 10px;font:13px/1.4 system-ui;background:#222;color:#fff;border-radius:6px;left:'+Math.min(at.left,innerWidth-440)+'px;top:'+(at.bottom+8)+'px';document.body.append(d)})()`);

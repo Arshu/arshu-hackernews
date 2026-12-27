@@ -14,7 +14,12 @@ csharp/
 runArshu*AST*
 *.exe
 
-# arshu-browser and arshu-launcher come from the launcher's repository (hackernews.sh fetches them beside the skill); a
+# arshu-browser and arshu-launcher come from the launcher's repository (runArshuLauncherHackerNews.cs fetches them beside the skill); a
 # local copy (..\recordHackerNews.bat puts the fresh ones from ..\skills here) is never committed.
 skills/arshu-browser/
 skills/arshu-launcher/
+
+# outputs of recordings: the skill's own runs are in ArshuCaptures/ (above); these are what earlier launchers and the cost reader left
+JointCaptures/
+.joint/
+.joint-cost/

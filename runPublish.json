@@ -1,0 +1,16 @@
+{
+  "captures": "ArshuCaptures",
+  "gifCompare": {
+    "note": "A gif counts as changed when its size differs, or when the mean grey difference (0-255) of `samples` evenly spaced frames, each shrunk to 96x54, is at least `threshold`. A byte difference alone is not a change: every re-recording differs in bytes.",
+    "threshold": 10,
+    "samples": 8
+  },
+  "website": {
+    "part": "03",
+    "gif": "assets/hackernews-groups.gif",
+    "caption": "The Hacker News page in the shared browser with the skill: stories carry topic chips and coloured rows, and clicking a topic in the dock picks its stories out. The skill records this itself.",
+    "alt": "A recording of the Hacker News page with the skill: topic chips on the stories and a topic clicked in the dock"
+  },
+  "launcherReports": "https://launcher.arshucs.com/Verification/verification-report.html",
+  "indexUrl": "https://github.com/Arshu/arshu-hackernews/blob/main/Verification/README.md"
+}
