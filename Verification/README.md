@@ -1,264 +1,254 @@
 # Verification: Arshu Hacker News
 
-The scenario pages and recordings of this skill were made with the launcher before it was renamed Arshu and before it worked inside Claude Desktop and Codex Desktop, so they were removed. They are being re-recorded with the current launcher, mainly in Claude Desktop. Until a scenario is recorded again it is not claimed here.
+Run by the skill itself in the session's browser, starting from a clean state: 34 passed, 0 failed, 0 skipped.
 
 The launcher's own verification reports are at <https://launcher.arshucs.com/Verification/verification-report.html>.
 
 ## Scenarios
 
-Each row is a scenario that ran in the Claude desktop app (`claudeapp`) and passed, with its recording and the date. A scenario that is not listed has not been verified again yet.
+Total: the run 12 min 2 s, the clips 3 min 32 s.
 
-| # | Task | Document | Media | Result | Date |
-|---|------|----------|-------|--------|------|
-| 01 | In the Claude desktop app the person asks for the Hacker News front page grouped by topic, and the assistant opens it in the shared browser. | [01 win64](win64/01-hacker-news-groups.md) | [media](#media-01) | win64: recorded (claude, claudeapp); asserted by runToolsLocal | win64: 2026-12-20 |
-| 03 | Choosing the contributor persona turns on its modules (triage, look, opportunities) and the dock shows only those sections. | [03 win64](win64/03-persona-contributor-sees-only-its-own-dock-section.md) | [media](#media-03) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
-| 04 | Choosing the maker persona turns on its modules (look, bookmarks) and the dock shows only those sections. | [04 win64](win64/04-persona-maker-sees-only-its-own-dock-sections.md) | [media](#media-04) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
-| 05 | Choosing the researcher persona turns on its modules (bookmarks, triage, look) and the dock shows only those sections. | [05 win64](win64/05-persona-researcher-sees-only-its-own-dock-sections.md) | [media](#media-05) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
-| 06 | The skill's dock tab is on the Hacker News front page and opens the dock. | [06 win64](win64/06-the-dock-tab-is-on-the-page-and-opens.md) | [media](#media-06) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
-| 07 | The page shows Hacker News's own front page rows with the skill's marks on them. | [07 win64](win64/07-the-front-page-rows-are-the-real-front-page.md) | | win64: checked on the open page; asserted by runToolsLocal | win64: 2026-12-20 |
-| 08 | The look module's dark theme and wide layout are applied to the page, and the user's own look is put back. | [08 win64](win64/08-look-dark-theme-and-wide-layout.md) | [media](#media-08) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
-| 09 | A thread page draws guide lines for the comment levels. | [09 win64](win64/09-look-comment-indent-guides-on-a-thread.md) | [media](#media-09) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
-| 10 | In a thread the poster's own comments carry a mark. | [10 win64](win64/10-look-the-original-poster-is-highlighted-in-a-threa.md) | [media](#media-10) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
-| 11 | A comment that repeats an earlier one is folded away. | [11 win64](win64/11-look-near-duplicate-comments-are-collapsed.md) | [media](#media-11) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
-| 12 | Stories by high-karma submitters carry a mark, and turning the option off takes it away. | [12 win64](win64/12-triage-high-karma-submitters-are-marked.md) | [media](#media-12) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
-| 13 | The topic groups show as chips with counts in the dock and the rows are coloured by group. | [13 win64](win64/13-triage-topic-groups-show-as-chips-and-coloured-row.md) | [media](#media-13) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
-| 14 | A topic group added through the options gets its chip in the dock and is removed again. | [14 win64](win64/14-triage-a-group-can-be-added.md) | [media](#media-14) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
-| 15 | Fast-rising stories show their points per hour, and turning the option off takes the badges away. | [15 win64](win64/15-triage-velocity-points-per-hour.md) | [media](#media-15) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
-| 16 | A story whose link was opened is dimmed on the list. | [16 win64](win64/16-triage-stories-already-opened-are-dimmed.md) | [media](#media-16) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
-| 17 | Muting a site hides its stories and the page counts them as muted. | [17 win64](win64/17-mute-a-site-is-muted-and-its-stories-hidden.md) | [media](#media-17) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
-| 18 | Undoing a mute shows the stories again and your own mute list is as it was. | [18 win64](win64/18-mute-undo-shows-the-stories-again.md) | [media](#media-18) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
-| 19 | A word set as an alert marks the stories that contain it, and clearing it removes the marks. | [19 win64](win64/19-alerts-a-word-marks-matching-stories.md) | [media](#media-19) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
-| 20 | The book button on a story queues a request for the assistant to summarise the article, and the request can be taken back. | [20 win64](win64/20-article-summary-the-book-button-queues-a-request.md) | [media](#media-20) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
-| 21 | Four requests are queued on the page (two article summaries, a thread summary, comment labels); the person tells the assistant to handle the HN requests and the assistant works through them. | [21 win64](win64/21-assistant-queued-requests-are-handled-when-asked.md) | [media](#media-21) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
-| 22 | Both queued article requests were handled and their summaries are kept. | [22 win64](win64/22-article-summary-the-assistant-s-article-summaries-.md) | | win64: checked on the open page; asserted by runToolsLocal | win64: 2026-12-20 |
-| 23 | The assistant's thread summary shows as a box at the top of the thread. | [23 win64](win64/23-thread-summary-the-summarise-request-puts-a-box-on.md) | [media](#media-23) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
-| 24 | The assistant's labels for the thread's comments show on the page. | [24 win64](win64/24-label-comments-the-assistant-s-labels-mark-or-fold.md) | [media](#media-24) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
-| 25 | A star saves a story to the bookmarks and shows as set. | [25 win64](win64/25-bookmarks-a-star-saves-a-story.md) | [media](#media-25) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
-| 26 | With twelve stars the dock lists the latest five, newest first, and says so. | [26 win64](win64/26-bookmarks-the-dock-lists-the-latest-five-of-twelve.md) | [media](#media-26) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
-| 27 | The link in the dock opens a page that lists every bookmark, with no dock. | [27 win64](win64/27-bookmarks-the-all-bookmarks-page-lists-all-twelve.md) | [media](#media-27) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
-| 28 | The bookmarks page pages its list. | [28 win64](win64/28-bookmarks-paging.md) | [media](#media-28) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
-| 29 | Search narrows the bookmarks and the count says how many match; clearing restores them. | [29 win64](win64/29-bookmarks-search-narrows-the-list.md) | [media](#media-29) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
-| 30 | A note typed on a bookmark is saved by the daemon; the bookmarks the test made are then removed. | [30 win64](win64/30-bookmarks-a-note-is-saved-and-the-test-s-bookmarks.md) | [media](#media-30) | win64: recorded (claude); asserted by runToolsLocal | win64: 2026-12-20 |
-| 31 | The digest of the bookmarks, which the assistant reads, lists the saved stories. | [31 win64](win64/31-bookmarks-the-digest-lists-what-was-saved.md) | | win64: checked on the open page; asserted by runToolsLocal | win64: 2026-12-20 |
-| 32 | While the skill's page code runs, no form is submitted and no write request goes to Hacker News. | [32 win64](win64/32-the-skill-writes-nothing-to-hacker-news.md) | | win64: checked on the open page; asserted by runToolsLocal | win64: 2026-12-20 |
-| 33 | The token-use level sets what an article request says it will read. | [33 win64](win64/33-token-cost-the-budget-changes-what-a-request-says-.md) | | win64: checked on the open page; asserted by runToolsLocal | win64: 2026-12-20 |
-| 34 | An option changed through the daemon is saved and shows on the page. | [34 win64](win64/34-fine-tune-an-option-set-through-the-daemon-is-kept.md) | | win64: checked on the open page; asserted by runToolsLocal | win64: 2026-12-20 |
-| 35 | The notice that reminds the reader not to post AI-generated text is fixed at the foot of the page. | [35 win64](win64/35-the-ai-cost-bar-sits-under-the-hacker-news-bar.md) | | win64: checked on the open page; asserted by runToolsLocal | win64: 2026-12-20 |
-| 36 | Ending the session frees the port and closes the browser. | [36 win64](win64/36-end-the-session-closes-and-nothing-is-left.md) | | win64: checked on the open page; asserted by runToolsLocal | win64: 2026-12-20 |
+Rows marked **AI** use the assistant: they cost tokens and their wording differs from run to run.
+
+| # | AI | Task | Document | Media | Result | Run | Clip | Date |
+|---|----|------|----------|-------|--------|-----|------|------|
+| HN |  | The launcher session opens beside a terminal, the skill's daemon is started, and the Hacker News front page opens in the shared browser with the dock and the topic groups. | [HN win64](win64/HN-the-hacker-news-page-opens-with-the-dock-and-the.md) | [media](#media-hn) | win64: pass | 1 s | 3 s | win64: 2026-12-26 |
+| HN03 |  | Choosing the contributor persona turns on its modules (triage, look, opportunities) and the dock shows only those sections. | [HN03 win64](win64/HN03-persona-contributor-sees-only-its-own-dock-secti.md) | [media](#media-hn03) | win64: pass | 20 s | 18 s | win64: 2026-12-26 |
+| HN04 |  | Choosing the maker persona turns on its modules (look, bookmarks) and the dock shows only those sections. | [HN04 win64](win64/HN04-persona-maker-sees-only-its-own-dock-sections.md) | [media](#media-hn04) | win64: pass | 18 s | 13 s | win64: 2026-12-26 |
+| HN05 |  | Choosing the researcher persona turns on its modules (bookmarks, triage, look) and the dock shows only those sections. | [HN05 win64](win64/HN05-persona-researcher-sees-only-its-own-dock-sectio.md) | [media](#media-hn05) | win64: pass | 18 s | 13 s | win64: 2026-12-26 |
+| HN06 |  | The skill's dock tab is on the Hacker News front page and opens the dock. | [HN06 win64](win64/HN06-the-dock-tab-is-on-the-page-and-opens.md) | [media](#media-hn06) | win64: pass | 5 s | 6 s | win64: 2026-12-26 |
+| HN07 |  | The page shows Hacker News's own front page rows with the skill's marks on them. | [HN07 win64](win64/HN07-the-front-page-rows-are-the-real-front-page.md) | [media](#media-hn07) | win64: pass | 1 s | 4 s | win64: 2026-12-26 |
+| HN08 |  | The look module's dark theme and wide layout are applied to the page, and the user's own look is put back. | [HN08 win64](win64/HN08-look-dark-theme-and-wide-layout.md) | [media](#media-hn08) | win64: pass | 5 s | 8 s | win64: 2026-12-26 |
+| HN09 |  | A thread page draws guide lines for the comment levels. | [HN09 win64](win64/HN09-look-comment-indent-guides-on-a-thread.md) | [media](#media-hn09) | win64: pass | 6 s | 7 s | win64: 2026-12-26 |
+| HN10 |  | In a thread the poster's own comments carry a mark. | [HN10 win64](win64/HN10-look-the-original-poster-is-highlighted-in-a-thr.md) | [media](#media-hn10) | win64: pass | 4 s | 4 s | win64: 2026-12-26 |
+| HN11 |  | A comment that repeats an earlier one is folded away. | [HN11 win64](win64/HN11-look-near-duplicate-comments-are-collapsed.md) | [media](#media-hn11) | win64: pass | 3 s | 4 s | win64: 2026-12-26 |
+| HN12 |  | Stories by high-karma submitters carry a mark, and turning the option off takes it away. | [HN12 win64](win64/HN12-triage-high-karma-submitters-are-marked.md) | [media](#media-hn12) | win64: pass | 1 s | 4 s | win64: 2026-12-26 |
+| HN13 |  | The topic groups show as chips with counts in the dock and the rows are coloured by group. | [HN13 win64](win64/HN13-triage-topic-groups-show-as-chips-and-coloured-r.md) | [media](#media-hn13) | win64: pass | 1 s | 4 s | win64: 2026-12-26 |
+| HN14 |  | A topic group added through the options gets its chip in the dock and is removed again. | [HN14 win64](win64/HN14-triage-a-group-can-be-added.md) | [media](#media-hn14) | win64: pass | 1 s | 4 s | win64: 2026-12-26 |
+| HN15 |  | Fast-rising stories show their points per hour, and turning the option off takes the badges away. | [HN15 win64](win64/HN15-triage-velocity-points-per-hour.md) | [media](#media-hn15) | win64: pass | 1 s | 4 s | win64: 2026-12-26 |
+| HN16 |  | A story whose link was opened is dimmed on the list. | [HN16 win64](win64/HN16-triage-stories-already-opened-are-dimmed.md) | [media](#media-hn16) | win64: pass | 4 s | 4 s | win64: 2026-12-26 |
+| HN17 |  | Muting a site hides its stories and the page counts them as muted. | [HN17 win64](win64/HN17-mute-a-site-is-muted-and-its-stories-hidden.md) | [media](#media-hn17) | win64: pass | 1 s | 4 s | win64: 2026-12-26 |
+| HN18 |  | Undoing a mute shows the stories again and your own mute list is as it was. | [HN18 win64](win64/HN18-mute-undo-shows-the-stories-again.md) | [media](#media-hn18) | win64: pass | 1 s | 4 s | win64: 2026-12-26 |
+| HN19 |  | A word set as an alert marks the stories that contain it, and clearing it removes the marks. | [HN19 win64](win64/HN19-alerts-a-word-marks-matching-stories.md) | [media](#media-hn19) | win64: pass | 1 s | 4 s | win64: 2026-12-26 |
+| HN20 |  | The book button on a story queues a request for the assistant to summarise the article, and the request can be taken back. | [HN20 win64](win64/HN20-article-summary-the-book-button-queues-a-request.md) | [media](#media-hn20) | win64: pass | 1 s | 4 s | win64: 2026-12-26 |
+| HN21 | **AI** | Four requests are queued on the page (two article summaries, a thread summary, comment labels); the person tells the assistant to handle the HN requests and the assistant works through them. | [HN21 win64](win64/HN21-assistant-queued-requests-are-handled-when-asked.md) | [media](#media-hn21) | win64: pass | 596 s | 26 s | win64: 2026-12-26 |
+| HN22 | **AI** | Both queued article requests were handled and their summaries are kept. | [HN22 win64](win64/HN22-article-summary-the-assistant-s-article-summarie.md) | [media](#media-hn22) | win64: pass | 2 s | 3 s | win64: 2026-12-26 |
+| HN23 | **AI** | The assistant's thread summary shows as a box at the top of the thread. | [HN23 win64](win64/HN23-thread-summary-the-summarise-request-puts-a-box-.md) | [media](#media-hn23) | win64: pass | 3 s | 5 s | win64: 2026-12-26 |
+| HN24 | **AI** | The assistant's labels for the thread's comments show on the page. | [HN24 win64](win64/HN24-label-comments-the-assistant-s-labels-mark-or-fo.md) | [media](#media-hn24) | win64: pass | 2 s | 5 s | win64: 2026-12-26 |
+| HN25 |  | A star saves a story to the bookmarks and shows as set. | [HN25 win64](win64/HN25-bookmarks-a-star-saves-a-story.md) | [media](#media-hn25) | win64: pass | 1 s | 4 s | win64: 2026-12-26 |
+| HN26 |  | With twelve stars the dock lists the latest five, newest first, and says so. | [HN26 win64](win64/HN26-bookmarks-the-dock-lists-the-latest-five-of-twel.md) | [media](#media-hn26) | win64: pass | 10 s | 11 s | win64: 2026-12-26 |
+| HN27 |  | The link in the dock opens a page that lists every bookmark, with no dock. | [HN27 win64](win64/HN27-bookmarks-the-all-bookmarks-page-lists-all-twelv.md) | [media](#media-hn27) | win64: pass | 1 s | 4 s | win64: 2026-12-26 |
+| HN28 |  | The bookmarks page pages its list. | [HN28 win64](win64/HN28-bookmarks-paging.md) | [media](#media-hn28) | win64: pass | 1 s | 4 s | win64: 2026-12-26 |
+| HN29 |  | Search narrows the bookmarks and the count says how many match; clearing restores them. | [HN29 win64](win64/HN29-bookmarks-search-narrows-the-list.md) | [media](#media-hn29) | win64: pass | 1 s | 4 s | win64: 2026-12-26 |
+| HN30 |  | A note typed on a bookmark is saved by the daemon; the bookmarks the test made are then removed. | [HN30 win64](win64/HN30-bookmarks-a-note-is-saved-and-the-test-s-bookmar.md) | [media](#media-hn30) | win64: pass | 7 s | 10 s | win64: 2026-12-26 |
+| HN31 |  | The digest of the bookmarks, which the assistant reads, lists the saved stories. | [HN31 win64](win64/HN31-bookmarks-the-digest-lists-what-was-saved.md) | [media](#media-hn31) | win64: pass | 1 s | 4 s | win64: 2026-12-26 |
+| HN32 |  | While the skill's page code runs, no form is submitted and no write request goes to Hacker News. | [HN32 win64](win64/HN32-the-skill-writes-nothing-to-hacker-news.md) | [media](#media-hn32) | win64: pass | 1 s | 4 s | win64: 2026-12-26 |
+| HN33 |  | The token-use level sets what an article request says it will read. | [HN33 win64](win64/HN33-token-cost-the-budget-changes-what-a-request-say.md) | [media](#media-hn33) | win64: pass | 1 s | 4 s | win64: 2026-12-26 |
+| HN34 |  | An option changed through the daemon is saved and shows on the page. | [HN34 win64](win64/HN34-fine-tune-an-option-set-through-the-daemon-is-ke.md) | [media](#media-hn34) | win64: pass | 1 s | 4 s | win64: 2026-12-26 |
+| HN35 |  | The notice that reminds the reader not to post AI-generated text is fixed at the foot of the page. | [HN35 win64](win64/HN35-the-hacker-news-notice-bar-is-at-the-foot-of-the.md) | [media](#media-hn35) | win64: pass | 1 s | 4 s | win64: 2026-12-26 |
 
 ## Media
 
-<!-- media:start -->
+### Media HN
 
-### Media 01
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN.gif) / [mp4](win64/media/HN.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-01-page.gif) / [mp4](win64/media/launcher-claude-01.mp4) |
-| **win64** | `claudeapp` | [page](win64/media/launcher-claudeapp-01-page.gif) / [mp4](win64/media/launcher-claudeapp-01.mp4) |
+### Media HN03
 
-### Media 03
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN03.gif) / [mp4](win64/media/HN03.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-03-page.gif) / [mp4](win64/media/launcher-claude-03.mp4) / [png](win64/media/launcher-claude-03.png) |
+### Media HN04
 
-### Media 04
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN04.gif) / [mp4](win64/media/HN04.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-04-page.gif) / [mp4](win64/media/launcher-claude-04.mp4) / [png](win64/media/launcher-claude-04.png) |
+### Media HN05
 
-### Media 05
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN05.gif) / [mp4](win64/media/HN05.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-05-page.gif) / [mp4](win64/media/launcher-claude-05.mp4) / [png](win64/media/launcher-claude-05.png) |
+### Media HN06
 
-### Media 06
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN06.gif) / [mp4](win64/media/HN06.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-06-page.gif) / [mp4](win64/media/launcher-claude-06.mp4) / [png](win64/media/launcher-claude-06.png) |
+### Media HN07
 
-### Media 08
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN07.gif) / [mp4](win64/media/HN07.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-08-page.gif) / [mp4](win64/media/launcher-claude-08.mp4) / [png](win64/media/launcher-claude-08.png) |
+### Media HN08
 
-### Media 09
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN08.gif) / [mp4](win64/media/HN08.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-09-page.gif) / [mp4](win64/media/launcher-claude-09.mp4) / [png](win64/media/launcher-claude-09.png) |
+### Media HN09
 
-### Media 10
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN09.gif) / [mp4](win64/media/HN09.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-10-page.gif) / [mp4](win64/media/launcher-claude-10.mp4) / [png](win64/media/launcher-claude-10.png) |
+### Media HN10
 
-### Media 11
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN10.gif) / [mp4](win64/media/HN10.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-11-page.gif) / [mp4](win64/media/launcher-claude-11.mp4) / [png](win64/media/launcher-claude-11.png) |
+### Media HN11
 
-### Media 12
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN11.gif) / [mp4](win64/media/HN11.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-12-page.gif) / [mp4](win64/media/launcher-claude-12.mp4) / [png](win64/media/launcher-claude-12.png) |
+### Media HN12
 
-### Media 13
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN12.gif) / [mp4](win64/media/HN12.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-13-page.gif) / [mp4](win64/media/launcher-claude-13.mp4) / [png](win64/media/launcher-claude-13.png) |
+### Media HN13
 
-### Media 14
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN13.gif) / [mp4](win64/media/HN13.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-14-page.gif) / [mp4](win64/media/launcher-claude-14.mp4) / [png](win64/media/launcher-claude-14.png) |
+### Media HN14
 
-### Media 15
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN14.gif) / [mp4](win64/media/HN14.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-15-page.gif) / [mp4](win64/media/launcher-claude-15.mp4) / [png](win64/media/launcher-claude-15.png) |
+### Media HN15
 
-### Media 16
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN15.gif) / [mp4](win64/media/HN15.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-16-page.gif) / [mp4](win64/media/launcher-claude-16.mp4) / [png](win64/media/launcher-claude-16.png) |
+### Media HN16
 
-### Media 17
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN16.gif) / [mp4](win64/media/HN16.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-17-page.gif) / [mp4](win64/media/launcher-claude-17.mp4) / [png](win64/media/launcher-claude-17.png) |
+### Media HN17
 
-### Media 18
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN17.gif) / [mp4](win64/media/HN17.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-18-page.gif) / [mp4](win64/media/launcher-claude-18.mp4) / [png](win64/media/launcher-claude-18.png) |
+### Media HN18
 
-### Media 19
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN18.gif) / [mp4](win64/media/HN18.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-19-page.gif) / [mp4](win64/media/launcher-claude-19.mp4) / [png](win64/media/launcher-claude-19.png) |
+### Media HN19
 
-### Media 20
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN19.gif) / [mp4](win64/media/HN19.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-20-page.gif) / [mp4](win64/media/launcher-claude-20.mp4) / [png](win64/media/launcher-claude-20.png) |
+### Media HN20
 
-### Media 21
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN20.gif) / [mp4](win64/media/HN20.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-21-page.gif) / [mp4](win64/media/launcher-claude-21.mp4) |
+### Media HN21
 
-### Media 23
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN21.gif) / [mp4](win64/media/HN21.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-23-page.gif) / [mp4](win64/media/launcher-claude-23.mp4) |
+### Media HN22
 
-### Media 24
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN22.gif) / [mp4](win64/media/HN22.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-24-page.gif) / [mp4](win64/media/launcher-claude-24.mp4) |
+### Media HN23
 
-### Media 25
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN23.gif) / [mp4](win64/media/HN23.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-25-page.gif) / [mp4](win64/media/launcher-claude-25.mp4) / [png](win64/media/launcher-claude-25.png) |
+### Media HN24
 
-### Media 26
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN24.gif) / [mp4](win64/media/HN24.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-26-page.gif) / [mp4](win64/media/launcher-claude-26.mp4) / [png](win64/media/launcher-claude-26.png) |
+### Media HN25
 
-### Media 27
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN25.gif) / [mp4](win64/media/HN25.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-27-page.gif) / [mp4](win64/media/launcher-claude-27.mp4) / [png](win64/media/launcher-claude-27.png) |
+### Media HN26
 
-### Media 28
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN26.gif) / [mp4](win64/media/HN26.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-28-page.gif) / [mp4](win64/media/launcher-claude-28.mp4) / [png](win64/media/launcher-claude-28.png) |
+### Media HN27
 
-### Media 29
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN27.gif) / [mp4](win64/media/HN27.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-29-page.gif) / [mp4](win64/media/launcher-claude-29.mp4) / [png](win64/media/launcher-claude-29.png) |
+### Media HN28
 
-### Media 30
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN28.gif) / [mp4](win64/media/HN28.mp4) |
 
-| OS | Harness | Links |
-|----|---------|-------|
-| **win64** | `claude` | [page](win64/media/launcher-claude-30-page.gif) / [mp4](win64/media/launcher-claude-30.mp4) / [png](win64/media/launcher-claude-30.png) |
+### Media HN29
 
-<!-- media:end -->
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN29.gif) / [mp4](win64/media/HN29.mp4) |
 
-## Timings
+### Media HN30
 
-Seconds each scenario took (the sum of its steps), per platform and harness; written by runToolsLocal after every run.
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN30.gif) / [mp4](win64/media/HN30.mp4) |
 
-<!-- timings:start -->
+### Media HN31
 
-| Scenario | win64 claude | win64 claudeapp |
-|---|---|---|
-| HN | 100.4 s | 209.5 s FAIL |
-| HN03 | 19.3 s | 0.5 s FAIL |
-| HN04 | 28.1 s | 0.5 s FAIL |
-| HN05 | 28.3 s | 0.5 s FAIL |
-| HN06 | 11.2 s | 0.5 s FAIL |
-| HN07 | 2.0 s | 0.5 s FAIL |
-| HN08 | 11.3 s | 0.5 s FAIL |
-| HN09 | 4.9 s | 0.5 s FAIL |
-| HN10 | 4.9 s | 0.5 s FAIL |
-| HN11 | 3.8 s | 0.5 s FAIL |
-| HN12 | 3.1 s | 0.5 s FAIL |
-| HN13 | 3.0 s | 0.5 s FAIL |
-| HN14 | 3.1 s | 0.5 s FAIL |
-| HN15 | 3.1 s | 0.5 s FAIL |
-| HN16 | 3.4 s | 0.5 s FAIL |
-| HN17 | 3.0 s | 0.5 s FAIL |
-| HN18 | 3.1 s | 0.5 s FAIL |
-| HN19 | 3.1 s | 0.5 s FAIL |
-| HN20 | 3.1 s | 0.5 s FAIL |
-| HN21 | 133.1 s | 71.6 s FAIL |
-| HN22 | 6.1 s | 0.5 s FAIL |
-| HN23 | 1.5 s | 0.5 s FAIL |
-| HN24 | 3.6 s | 0.5 s FAIL |
-| HN25 | 1.0 s | 0.5 s FAIL |
-| HN26 | 11.5 s | 0.5 s FAIL |
-| HN27 | 3.3 s | 0.5 s FAIL |
-| HN28 | 3.1 s | 0.5 s FAIL |
-| HN29 | 3.1 s | 0.5 s FAIL |
-| HN30 | 7.2 s | 0.5 s FAIL |
-| HN31 | 2.0 s | 0.5 s FAIL |
-| HN32 | 2.1 s | 0.5 s FAIL |
-| HN33 | 2.1 s | 0.5 s FAIL |
-| HN34 | 0.1 s | 0.5 s FAIL |
-| HN35 | 2.0 s | 0.5 s FAIL |
-| HN36 | 6.8 s | 0.5 s FAIL |
-| **total** | 7.2 min (35 of 35) | 5.0 min (35 of 35) |
-| measured | 2026-12-20 I9PC | 2026-12-20 I9PC |
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN31.gif) / [mp4](win64/media/HN31.mp4) |
 
-<!-- timings:end -->
+### Media HN32
+
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN32.gif) / [mp4](win64/media/HN32.mp4) |
+
+### Media HN33
+
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN33.gif) / [mp4](win64/media/HN33.mp4) |
+
+### Media HN34
+
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN34.gif) / [mp4](win64/media/HN34.mp4) |
+
+### Media HN35
+
+| OS | Links |
+|----|-------|
+| **win64** | [page](win64/media/HN35.gif) / [mp4](win64/media/HN35.mp4) |

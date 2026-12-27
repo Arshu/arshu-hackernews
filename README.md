@@ -55,9 +55,9 @@ comment labels) cost tokens; everything else is free. How each feature was check
 
 ## See it run
 
-In Claude Desktop, with the launcher open: the assistant finds the skill, opens Hacker News in the shared browser on the right, groups the front page by topic and lists the groups. The cost bar stays at the bottom.
+The Hacker News page in the shared browser with the skill: stories carry topic chips and coloured rows, and clicking a topic in the dock picks its stories out. The skill records this itself.
 
-![In Claude Desktop the assistant opens Hacker News in the shared browser, groups the front page by topic and lists the groups in the chat](assets/hackernews-groups.gif)
+![A recording of the Hacker News page with the skill: topic chips on the stories and a topic clicked in the dock](assets/hackernews-groups.gif)
 
 ## The other examples
 
