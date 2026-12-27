@@ -45,7 +45,7 @@ curl -fsSL https://raw.githubusercontent.com/Arshu/arshu-hackernews/main/runArsh
 `runArshuLauncherHackerNews.bat`, `runArshuLauncherHackerNews.sh` or `runArshuLauncherHackerNews.command`.)
 
 Already have the launcher? Pick **arshu-hackernews** on its first page (it is in the launcher's skills catalog), or
-start it directly: `./runArshuLauncher --harness claude --skill arshu-hackernews`.
+start it directly: `./runArshuLauncher --harness claude --skill arshu-hackernews --newterminal`.
 
 ## What it does
 
