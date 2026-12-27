@@ -183,7 +183,8 @@ badges, a screenshot), never by "no error". The dock's 📖 on a story and the S
 ## Record the walkthrough or the verification
 
 The top of the HN dock has **Record Walkthrough** and **Record Verification**, with links to their result pages
-(**Walkthrough results**, **Verification index**). A button plays a fixed script (`walkthrough.mjs`, checks in
+(**Walkthrough results**, **Verification index**). **Clear Recordings** above them, pressed twice, removes the runs'
+recordings in `ArshuCaptures/` to free disk space; the repository's `Verification/` stays. A button plays a fixed script (`walkthrough.mjs`, checks in
 `verification.json`) in a new tab of the session's browser. The script drives the clicks and records; the parts that
 need AI (article and thread summaries, comment labels) wait for **you, the terminal agent, to answer them**. Never
 start another assistant process for this (no `claude -p`, `codex exec` or `pi -p`). **A run costs your tokens: say so

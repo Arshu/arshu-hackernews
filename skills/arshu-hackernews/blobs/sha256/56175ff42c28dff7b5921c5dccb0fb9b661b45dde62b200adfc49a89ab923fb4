@@ -391,7 +391,10 @@ async function serve() {
   };
   const token = crypto.randomBytes(16).toString('hex');
   let record = { mode: '', running: false, line: '' };   // the last walkthrough or verification run, shown at the top of the dock
-  const stateFor = () => ({ record, agent: AGENT, options, annotations, cost, requests: waiting().length, auto: autoView(), queuedArticles: requests.filter((r) => r.kind === 'article' && (r.status === 'queued' || r.status === 'processing')).map((r) => r.id), queue: requests.slice(-60), bookmarks, catalog: catalogView() });
+  // what the runs left in ArshuCaptures/ (git-ignored); Clear Recordings removes it, never the repository's Verification/
+  const RECORDINGS = ['hn-verify', 'hn-walkthrough'].map((d) => path.resolve('ArshuCaptures', d));
+  const sizeOf = (p) => { try { const s = fs.statSync(p); return s.isDirectory() ? fs.readdirSync(p).reduce((n, f) => n + sizeOf(path.join(p, f)), 0) : s.size; } catch { return 0; } };
+  const stateFor = () => ({ record: { ...record, size: RECORDINGS.reduce((n, d) => n + sizeOf(d), 0) }, agent: AGENT, options, annotations, cost, requests: waiting().length, auto: autoView(), queuedArticles: requests.filter((r) => r.kind === 'article' && (r.status === 'queued' || r.status === 'processing')).map((r) => r.id), queue: requests.slice(-60), bookmarks, catalog: catalogView() });
   const hnPages = () => ctx.pages().filter((p) => { try { return new URL(p.url()).hostname === 'news.ycombinator.com'; } catch { return false; } });
   const push = async () => { const st = stateFor(); await Promise.all(hnPages().map((p) => p.evaluate((s) => window.__hnApply && window.__hnApply(s), st).catch(() => {}))); };
 
@@ -547,6 +550,13 @@ async function serve() {
   };
   await ctx.exposeBinding('__hnBridge', async (source, m) => {
     if (m.type === 'record') return startRecording(source, m.mode);
+    if (m.type === 'clearRecordings') {
+      if (record.running) return { ok: false, error: 'a recording is running' };
+      for (const d of RECORDINGS) fs.rmSync(d, { recursive: true, force: true });
+      record = { mode: '', running: false, line: 'recordings cleared' };
+      await push();
+      return { ok: true };
+    }
     if (m.type === 'hello') return stateFor();
     if (m.type === 'karma') return fetchKarma(Array.isArray(m.users) ? m.users.slice(0, 60) : []);
     if (m.type === 'choose') { const r = choosePersona(m.name); if (!r.ok) throw new Error(r.error); return options; }

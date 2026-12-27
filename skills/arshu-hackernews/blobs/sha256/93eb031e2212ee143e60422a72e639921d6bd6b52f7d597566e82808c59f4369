@@ -458,19 +458,23 @@
   // the top of the dock: record the walkthrough or the verification (the daemon runs walkthrough.mjs; AI steps are off)
   // A run costs tokens and takes minutes: the first click only adds "?" (as the Quit button does), a second click within 3 s runs it.
   // Kept outside the button, because the dock is redrawn while it waits.
-  const REC = { walkthrough: 'Record Walkthrough', verify: 'Record Verification' };
+  const REC = { walkthrough: 'Record Walkthrough', verify: 'Record Verification', clear: 'Clear Recordings' };
   let armed = { mode: '', until: 0 };
+  function recLabel(mode) {
+    const size = (S.record || {}).size || 0;
+    return REC[mode] + (mode === 'clear' && size ? ` (${Math.max(1, Math.round(size / 1e6))} MB)` : '') + (armed.mode === mode && Date.now() < armed.until ? '?' : '');
+  }
   function labelRecordButtons() {
     for (const mode in REC) {
       const b = document.getElementById('hn-rec-' + mode);
-      if (b) b.textContent = REC[mode] + (armed.mode === mode && Date.now() < armed.until ? '?' : '');
+      if (b) b.textContent = recLabel(mode);
     }
   }
   function recordBar() {
     const r = S.record || {};
     const button = (mode) => {
-      const b = el('button', { type: 'button', id: 'hn-rec-' + mode, text: REC[mode] + (armed.mode === mode && Date.now() < armed.until ? '?' : '') });
-      b.disabled = !!r.running;
+      const b = el('button', { type: 'button', id: 'hn-rec-' + mode, text: recLabel(mode) });
+      b.disabled = !!r.running || (mode === 'clear' && !r.size);
       b.addEventListener('click', () => {
         if (armed.mode !== mode || Date.now() >= armed.until) {
           armed = { mode, until: Date.now() + 3000 };
@@ -479,12 +483,12 @@
         }
         armed = { mode: '', until: 0 };
         labelRecordButtons();
-        bridge({ type: 'record', mode }).then((o) => { if (o && o.ok === false) alertLine(o.error); }, (e) => alertLine(e.message));
+        bridge(mode === 'clear' ? { type: 'clearRecordings' } : { type: 'record', mode }).then((o) => { if (o && o.ok === false) alertLine(o.error); }, (e) => alertLine(e.message));
       });
       return b;
     };
     const alertLine = (t) => { const l = document.getElementById('hn-rec-line'); if (l) l.textContent = t; };
-    return el('div', { id: 'hn-rec' }, button('walkthrough'), ' ', button('verify'),
+    return el('div', { id: 'hn-rec' }, el('div', {}, button('clear')), button('walkthrough'), ' ', button('verify'),
       el('div', {}, el('a', { id: 'hn-res-walkthrough', href: '/arshu-walkthrough/README.md', target: '_blank', text: 'Walkthrough results' }), ' · ',
         el('a', { id: 'hn-res-verify', href: '/arshu-verify/README.md', target: '_blank', text: 'Verification index' })),
       el('div', { class: 'bm-meta', id: 'hn-rec-line', text: r.line ? (r.mode === 'verify' ? 'Verification: ' : 'Walkthrough: ') + r.line : '' }));
