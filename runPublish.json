@@ -8,7 +8,7 @@
   "website": {
     "part": "03",
     "gif": "assets/hackernews-groups.gif",
-    "caption": "The Hacker News page in the shared browser with the skill: stories carry topic chips and coloured rows, and clicking a topic in the dock picks its stories out.",
+    "caption": "Topic chips on the stories; a topic clicked in the dock picks them out.",
     "alt": "A recording of the Hacker News page with the skill: topic chips on the stories and a topic clicked in the dock"
   },
   "launcherReports": "https://launcher.arshucs.com/Verification/verification-report.html",
