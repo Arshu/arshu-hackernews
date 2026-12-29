@@ -25,24 +25,26 @@ you want them. The cost of the session is always on screen. It only reads: it ne
 ## Try it
 
 Needs your assistant installed and signed in, .NET 10+, Chrome or Edge, and Node.js 20+ (don't have them? paste the
-[install text](https://launcher.arshucs.com/docs/INSTALL-WITH-CLAUDE.html) into your assistant and it installs them). One command downloads the launcher's source file and this skill into
-`~/AIWork`, and opens the two windows.
+[install text](https://launcher.arshucs.com/docs/INSTALL-WITH-CLAUDE.html) into your assistant and it installs them). These commands download the launcher's source file into
+`~/AIWork` and start it on this skill, which the launcher downloads from this repository (answer yes when it asks).
 
 Windows (PowerShell):
 
 ```
-irm https://raw.githubusercontent.com/Arshu/arshu-hackernews/main/runArshuLauncherHackerNews.cs -OutFile runArshuLauncherHackerNews.cs; dotnet run runArshuLauncherHackerNews.cs
+mkdir $HOME\AIWork -Force; cd $HOME\AIWork
+iwr https://raw.githubusercontent.com/Arshu/ArshuLauncher/main/csharp/Tools/ArshuLauncher/runArshuLauncher.cs -OutFile runArshuLauncher.cs
+dotnet run runArshuLauncher.cs -- --harness claude --skill arshu-hackernews --newterminal
 ```
 
 Mac and Linux:
 
 ```
-curl -fsSL https://raw.githubusercontent.com/Arshu/arshu-hackernews/main/runArshuLauncherHackerNews.sh | sh
+mkdir -p ~/AIWork && cd ~/AIWork
+curl -fsSLO https://raw.githubusercontent.com/Arshu/ArshuLauncher/main/csharp/Tools/ArshuLauncher/runArshuLauncher.cs
+dotnet run runArshuLauncher.cs -- --harness claude --skill arshu-hackernews --newterminal
 ```
 
-(Read [runArshuLauncherHackerNews.cs](runArshuLauncherHackerNews.cs) first if you like: it does the work. Pass `codex` or `pi` to
-`sh` for another assistant; on Windows add `-- codex` to `dotnet run`. From a copy of this repository, run
-`runArshuLauncherHackerNews.bat`, `runArshuLauncherHackerNews.sh` or `runArshuLauncherHackerNews.command`.)
+(Pass `--harness codex` or `--harness pi` for another assistant.)
 
 Already have the launcher? Pick **arshu-hackernews** on its first page (it is in the launcher's skills catalog), or
 start it directly: `./runArshuLauncher --harness claude --skill arshu-hackernews --newterminal`.

@@ -101,12 +101,16 @@
 
   <section id="try-it">
     <h2>Try it</h2>
-    <p class="note">You need your AI assistant (Claude Code, Codex or pi) installed and signed in, Chrome or Edge, Node.js 20 or newer and .NET 10 or newer (the <a href="https://launcher.arshucs.com/docs/INSTALL-WITH-CLAUDE.html">install text</a> pasted into your assistant installs them). One command downloads the launcher's source file and this skill into <code>~/AIWork</code> and opens the two windows.</p>
+    <p class="note">You need your AI assistant (Claude Code, Codex or pi) installed and signed in, Chrome or Edge, Node.js 20 or newer and .NET 10 or newer (the <a href="https://launcher.arshucs.com/docs/INSTALL-WITH-CLAUDE.html">install text</a> pasted into your assistant installs them). These commands download the launcher's source file into <code>~/AIWork</code> and start it on this skill, which the launcher downloads (answer yes when it asks).</p>
     <h3 class="sub">Windows (PowerShell)</h3>
-    <pre class="cmd"><code>irm https://raw.githubusercontent.com/Arshu/arshu-hackernews/main/runArshuLauncherHackerNews.cs -OutFile runArshuLauncherHackerNews.cs; dotnet run runArshuLauncherHackerNews.cs</code></pre>
+    <pre class="cmd"><code>mkdir $HOME\AIWork -Force; cd $HOME\AIWork
+iwr https://raw.githubusercontent.com/Arshu/ArshuLauncher/main/csharp/Tools/ArshuLauncher/runArshuLauncher.cs -OutFile runArshuLauncher.cs
+dotnet run runArshuLauncher.cs -- --harness claude --skill arshu-hackernews --newterminal</code></pre>
     <h3 class="sub">Mac and Linux</h3>
-    <pre class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/Arshu/arshu-hackernews/main/runArshuLauncherHackerNews.sh | sh</code></pre>
-    <p class="note">You can read <a href="https://github.com/Arshu/arshu-hackernews/blob/main/runArshuLauncherHackerNews.cs">runArshuLauncherHackerNews.cs</a> first: it does the work. Already have the launcher? Pick <strong>arshu-hackernews</strong> on its first page.</p>
+    <pre class="cmd"><code>mkdir -p ~/AIWork &amp;&amp; cd ~/AIWork
+curl -fsSLO https://raw.githubusercontent.com/Arshu/ArshuLauncher/main/csharp/Tools/ArshuLauncher/runArshuLauncher.cs
+dotnet run runArshuLauncher.cs -- --harness claude --skill arshu-hackernews --newterminal</code></pre>
+    <p class="note">Pass <code>--harness codex</code> or <code>--harness pi</code> for another assistant. Already have the launcher? Pick <strong>arshu-hackernews</strong> on its first page.</p>
   </section>
 
   <section>

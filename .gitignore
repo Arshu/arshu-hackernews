@@ -23,3 +23,6 @@ skills/arshu-launcher/
 JointCaptures/
 .joint/
 .joint-cost/
+
+# the published launcher, copied or downloaded here to run the skill
+runArshuLauncher.cs
