@@ -4,7 +4,7 @@
 > [!WARNING]
 > **Fully vibe engineered and verified.** This software was written entirely with an AI coding assistant, Claude, and verified in two ways. [Behaviour Verification](https://launcher.arshucs.com/Verification/behaviour-report.html) is the screen recordings made with the [C# Launcher](https://launcher.arshucs.com), listed in the Verification Index, and the tests that apply. [Structure Verification](https://launcher.arshucs.com/Verification/structure-report.html) is the shape, proof and function shape checks against a backing Lean4 implementation. It comes with no warranty (see the [0BSD License](https://launcher.arshucs.com/license.html)): use it at your own risk.
 >
-> **Verification index:** [Verification/README.md](Verification/README.md) lists 34 scenarios, all passed on 2026-12-27, run and recorded by the skill itself: the run 2 min 20 s, the clips 3 min 14 s (GIF 18.1 MB, MP4 11.8 MB).
+> **Verification index:** [Verification/README.md](Verification/README.md) lists 34 scenarios, all passed on 2026-12-27.
 >
 > **Working today, not perfect.** Verified here means it passed the checks we wrote, on the dates shown. A requirement or a check may be missing or wrong, so the honest claim is that it works as far as we know today; it will improve as issues are found. Read the [verification report](https://launcher.arshucs.com/Verification/verification-report.html).
 >
@@ -58,7 +58,7 @@ comment labels) cost tokens; everything else is free. How each feature was check
 
 ## See it run
 
-The Hacker News page in the shared browser with the skill: stories carry topic chips and coloured rows, and clicking a topic in the dock picks its stories out. The skill records this itself. (12 s, 1.2 MB)
+The Hacker News page in the shared browser with the skill: stories carry topic chips and coloured rows, and clicking a topic in the dock picks its stories out.
 
 ![A recording of the Hacker News page with the skill: topic chips on the stories and a topic clicked in the dock](assets/hackernews-groups.gif)
 
@@ -66,7 +66,8 @@ The Hacker News page in the shared browser with the skill: stories carry topic c
 
 - **Active Learning**: [Local AI Learning](https://localai.arshucs.com), a hands-on lesson your assistant teaches and
   checks on your own PC.
-- **Active Testing**: coming soon.
+- **Active Learning**: [Edge AI Learning](https://edgeai.arshucs.com), serving a model on a rented GPU server.
+- **Active Testing**: [arshu-launcher-verify](https://launcherverify.arshucs.com), on request.
 
 <!-- contributing:start v=1 ai -->
 ## Contributing
