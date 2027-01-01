@@ -1,0 +1,50 @@
+{
+  "brand": "Arshu",
+  "name": "arshu-hackernews",
+  "displayName": "Arshu Hacker News",
+  "organisation": "Arshu",
+  "domain": "hackernews.arshucs.com",
+  "owner": "Sridharan Srinivasan",
+  "contact": "",
+  "notices": [],
+  "replace": {
+    "https://launcher.arshucs.com/license.html": "LICENSE"
+  },
+  "dropBlocks": [
+    [
+      "disclaimer:start",
+      "disclaimer:end"
+    ],
+    [
+      "## The other examples",
+      "launcherverify.arshucs.com"
+    ],
+    [
+      "## See it run",
+      "](assets/hackernews-groups.gif)"
+    ],
+    [
+      "<section id=\"see-it-run\">",
+      "</section>"
+    ],
+    [
+      "<h2>Part of Arshu Launcher</h2>",
+      "</section>",
+      "<section"
+    ],
+    [
+      "Already have the launcher? Pick **",
+      "start it directly:"
+    ]
+  ],
+  "dropLines": [
+    "href=\"#see-it-run\"",
+    "example for [Arshu Launcher]",
+    "example of <a href=\"https://launcher.arshucs.com\">"
+  ],
+  "dropText": [
+    " You can fork, rename and rebrand it without acknowledging Arshu.",
+    " See the [verification notes](Verification/README.md).",
+    " Already have the launcher? Pick <strong>arshu-hackernews</strong> on its first page."
+  ]
+}
