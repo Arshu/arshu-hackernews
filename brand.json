@@ -252,5 +252,9 @@
       "text": "style=\"color:{};font-weight:normal\"",
       "value": "#000"
     }
-  ]
+  ],
+  "verification": {
+    "run": "ArshuCaptures/hn-verify",
+    "parts": "skills/arshu-hackernews/verification.json"
+  }
 }
