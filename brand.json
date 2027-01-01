@@ -46,5 +46,211 @@
     " You can fork, rename and rebrand it without acknowledging Arshu.",
     " See the [verification notes](Verification/README.md).",
     " Already have the launcher? Pick <strong>arshu-hackernews</strong> on its first page."
+  ],
+  "theme": [
+    {
+      "role": "accent",
+      "file": "index.html",
+      "text": "--accent: {};",
+      "value": "#c2410c"
+    },
+    {
+      "role": "ink",
+      "file": "index.html",
+      "text": "--accent-ink: {};",
+      "value": "#ffffff"
+    },
+    {
+      "role": "accentForDark",
+      "file": "index.html",
+      "text": "--accent: {};",
+      "value": "#fb923c"
+    },
+    {
+      "role": "inkForDark",
+      "file": "index.html",
+      "text": "--accent-ink: {};",
+      "value": "#1a0d04"
+    },
+    {
+      "role": "font",
+      "file": "index.html",
+      "text": "font: 17px/1.6 {}; }",
+      "value": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+    },
+    {
+      "role": "tagline",
+      "file": "index.html",
+      "text": "<h1>{}</h1>",
+      "value": "Read Hacker News with your AI assistant"
+    },
+    {
+      "role": "tagline",
+      "file": "index.html",
+      "text": "<title>arshu-hackernews: {}</title>",
+      "value": "read Hacker News with your AI assistant"
+    },
+    {
+      "role": "tagline",
+      "file": "index.html",
+      "text": "<meta property=\"og:title\" content=\"arshu-hackernews: {}\">",
+      "value": "read Hacker News with your AI assistant"
+    },
+    {
+      "role": "lead",
+      "file": "index.html",
+      "text": "<p class=\"lead\">{}</p>",
+      "value": "Browse as usual; your assistant adds helpful things to the page and answers when you ask. It never posts, replies or votes."
+    },
+    {
+      "role": "lead",
+      "file": "index.html",
+      "text": "<meta name=\"description\" content=\"{}\">",
+      "value": "Read Hacker News with your AI assistant beside you: topic groups, fast-rising stories, tidier threads and summaries when you ask. Read-only, free and open source (0BSD)."
+    },
+    {
+      "role": "lead",
+      "file": "index.html",
+      "text": "<meta property=\"og:description\" content=\"{}\">",
+      "value": "Topic groups, fast-rising stories, tidier threads and summaries when you ask. It only reads: it never posts for you."
+    },
+    {
+      "role": "icon",
+      "file": "index.html",
+      "text": "<link rel=\"icon\" href=\"{}\">",
+      "value": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e8590c'/%3E%3Cpath d='M10 8l6 9 6-9M16 17v8' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
+    },
+    {
+      "role": "accent",
+      "file": "skills/arshu-hackernews/hn-bookmarks.html",
+      "text": "--accent: {};",
+      "value": "#ff6600"
+    },
+    {
+      "role": "font",
+      "file": "skills/arshu-hackernews/hn-bookmarks.html",
+      "text": "font: 14px/1.4 {}",
+      "value": "Verdana, Geneva, sans-serif"
+    },
+    {
+      "role": "accent",
+      "file": "skills/arshu-hackernews/hn-summaries.html",
+      "text": "--accent: {};",
+      "value": "#ff6600"
+    },
+    {
+      "role": "font",
+      "file": "skills/arshu-hackernews/hn-summaries.html",
+      "text": "font: 14px/1.4 {}",
+      "value": "Verdana, Geneva, sans-serif"
+    },
+    {
+      "role": "accent",
+      "file": "skills/arshu-hackernews/hn-inject.js",
+      "text": "var(--hn-bar,{})",
+      "value": "#ff6600"
+    },
+    {
+      "role": "ink",
+      "file": "skills/arshu-hackernews/hn-inject.js",
+      "text": "var(--hn-bar-fg,{})",
+      "value": "#000"
+    },
+    {
+      "role": "accent",
+      "file": "skills/arshu-hackernews/hn-inject.js",
+      "text": ".hn-bf{background:{};",
+      "value": "#ff6600"
+    },
+    {
+      "role": "accent",
+      "file": "skills/arshu-hackernews/hn-inject.js",
+      "text": ".hn-queued{color:{}!important}",
+      "value": "#ff6600"
+    },
+    {
+      "role": "accent",
+      "file": "skills/arshu-hackernews/hn-inject.js",
+      "text": ".hn-art[data-article]:hover,.hn-mutebtn:hover{color:{}",
+      "value": "#ff6600"
+    },
+    {
+      "role": "accent",
+      "file": "skills/arshu-hackernews/hn-inject.js",
+      "text": "tr.hn-op>td.default{box-shadow:inset 3px 0 0 {}}",
+      "value": "#ff6600"
+    },
+    {
+      "role": "accent",
+      "file": "skills/arshu-hackernews/hn-inject.js",
+      "text": ".hn-flash{outline:2px solid {};",
+      "value": "#ff6600"
+    },
+    {
+      "role": "accent",
+      "file": "skills/arshu-hackernews/hn-inject.js",
+      "text": "border-left:4px solid {};",
+      "value": "#ff6600"
+    },
+    {
+      "role": "accentDeep",
+      "file": "skills/arshu-hackernews/hn-inject.js",
+      "text": "html.hn-t-dark{--hn-line:#555;--hn-bar:{};",
+      "value": "#8a3d00"
+    },
+    {
+      "role": "accentDeep",
+      "file": "skills/arshu-hackernews/hn-inject.js",
+      "text": "html.hn-t-dark #hnmain td[bgcolor=\"#ff6600\"]{background-color:{}}",
+      "value": "#8a3d00"
+    },
+    {
+      "role": "accent",
+      "file": "skills/arshu-hackernews/hn-inject.js",
+      "text": "html.hn-t-sepia{--hn-bar:{};",
+      "value": "#c8691f"
+    },
+    {
+      "role": "accent",
+      "file": "skills/arshu-hackernews/hn-inject.js",
+      "text": "html.hn-t-sepia #hnmain td[bgcolor=\"#ff6600\"]{background-color:{}}",
+      "value": "#c8691f"
+    },
+    {
+      "role": "ink",
+      "file": "skills/arshu-hackernews/hn-bookmarks.html",
+      "text": "header { background: var(--accent); color: {};",
+      "value": "#000"
+    },
+    {
+      "role": "ink",
+      "file": "skills/arshu-hackernews/hn-summaries.html",
+      "text": "header { background: var(--accent); color: {};",
+      "value": "#000"
+    },
+    {
+      "role": "ink",
+      "file": "skills/arshu-hackernews/hn-bookmarks.html",
+      "text": ".badge { background: var(--accent); color: {};",
+      "value": "#000"
+    },
+    {
+      "role": "ink",
+      "file": "skills/arshu-hackernews/hn-summaries.html",
+      "text": "background: var(--accent); color: {}; }",
+      "value": "#000"
+    },
+    {
+      "role": "ink",
+      "file": "skills/arshu-hackernews/hn-bookmarks.html",
+      "text": "style=\"color:{};font-weight:normal\"",
+      "value": "#000"
+    },
+    {
+      "role": "ink",
+      "file": "skills/arshu-hackernews/hn-summaries.html",
+      "text": "style=\"color:{};font-weight:normal\"",
+      "value": "#000"
+    }
   ]
 }
