@@ -1,6 +1,7 @@
 ---
 name: arshu-hackernews-monitor
 description: Follow Hacker News without a browser - watch replies to your comments, new comments under your own submissions (a Show HN), a user, a thread or a keyword, and get opt-in OS notifications with counts only. Free, read-only, no daemon, no Chromium, no Claude tokens while it runs. Use for "monitor hacker news", "watch my HN replies", "notify me about HN", "/arshu-hackernews-monitor".
+part-of: arshu-hackernews
 ---
 
 # arshu-hackernews-monitor
