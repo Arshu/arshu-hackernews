@@ -6,7 +6,8 @@ description: Browse Hacker News together with the user in the Arshu session's sh
 # arshu-hackernews
 
 **First output.** Before anything else, print one line, so the user can tell which browser this terminal belongs to:
-`Arshu session browser: CDP 127.0.0.1:<port>`, the port taken from `cdp` in the session's file,
+`Arshu session browser: CDP 127.0.0.1:<port>`, the port taken from `cdp` in the session's file: `<working folder>/.agent-session/session.json`,
+else the Launcher's own,
 `<working folder>/.arshu/arshu-launcher/session.json` (a web session: `.arshu/arshu-launcher-web/session.json`; a
 launcher started with `--folder`: under that folder; no such file: `Arshu session browser: no session file`).
 Skip it when this conversation already shows that line.
@@ -55,7 +56,7 @@ subfolder) is not counted: the line would show $0.00 for the whole session.
 **Port.** The DevTools port is not always 9222. `hn.mjs` reads it from the session's file by itself; `browser.mjs` does not, so add
 `--cdp <cdp>` (the `cdp` value of the session's file) to every `browser.mjs` command of this skill.
 
-1. `node <this folder>/../arshu-browser/browser.mjs status --cdp <cdp>` must name a `browser` (Node 20+, Playwright, the session's
+1. `node <browser skill>/browser.mjs status --cdp <cdp>` (`<browser skill>`: `browserSkill` of the session file, else `<this folder>/../arshu-browser`) must name a `browser` (Node 20+, Playwright, the session's
    browser). If not, follow arshu-browser's section 0 and ask the user to start the launcher.
 2. `node <this folder>/hn.mjs start`: the daemon (it stays attached, so the options survive every navigation).
    It reads the AI cost with `ArshuCostAST.cs`; `status` shows `cost` (an `error` there is shown in the dock as

@@ -33,6 +33,13 @@ const HOME = path.join(os.homedir(), '.arshu-hackernews');
 // the harness this skill lives under (.agents = codex, .pi = pi): the worker and the cost reader use it, so another harness's calls never mix in
 const HARNESS = HERE.includes(`${path.sep}.agents${path.sep}`) ? 'codex' : HERE.includes(`${path.sep}.pi${path.sep}`) ? 'pi' : 'claude';
 const AGENT = { claude: 'Claude', codex: 'Codex', pi: 'Pi' }[HARNESS];   // the name the dock shows in its labels
+// what any launcher offers a skill: SKILL_SESSION names the session file, else .agent-session/session.json in the working folder
+function skillSession() {
+  for (const file of [process.env.SKILL_SESSION, path.join(process.cwd(), '.agent-session', 'session.json')]) {
+    try { if (file) return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { /* the next */ }
+  }
+  return {};
+}
 // the session's browser: ARSHU_CDP, else ARSHU_CDP_PORT, else the `cdp` the launcher recorded in the working folder's session.json (the newer of the
 // desktop and the web one; an AST launcher takes a free port, and a harness it did not start has no variable), else 9222
 function sessionCdp() {
@@ -41,7 +48,7 @@ function sessionCdp() {
     try { const { cdp } = JSON.parse(fs.readFileSync(file, 'utf8')); return cdp ? [{ cdp, at: fs.statSync(file).mtimeMs }] : []; } catch { return []; }
   }).sort((a, b) => b.at - a.at)[0]?.cdp;
 }
-const CDP = process.env.ARSHU_CDP || (process.env.ARSHU_CDP_PORT ? `http://127.0.0.1:${process.env.ARSHU_CDP_PORT}` : sessionCdp() || 'http://127.0.0.1:9222');
+const CDP = process.env.ARSHU_CDP || (process.env.ARSHU_CDP_PORT ? `http://127.0.0.1:${process.env.ARSHU_CDP_PORT}` : skillSession().cdp || sessionCdp() || 'http://127.0.0.1:9222');
 const PLAYWRIGHT_DIR = path.join(os.homedir(), '.arshu-browser', 'node');
 const F = { daemon: path.join(HOME, 'daemon.json'), options: path.join(HOME, 'options.json'), ann: path.join(HOME, 'annotations.json'),
   karma: path.join(HOME, 'karma.json'), costBase: path.join(HOME, 'cost-base.json'), bookmarks: path.join(HOME, 'bookmarks.json'), requests: path.join(HOME, 'requests.json'), log: path.join(HOME, 'daemon.log') };
@@ -149,7 +156,7 @@ function checkOpen(raw) {
 
 // ------------------------------------------------------------------ daemon
 function loadPlaywright() {
-  for (const base of [process.cwd(), PLAYWRIGHT_DIR]) {
+  for (const base of [process.cwd(), skillSession().playwright, PLAYWRIGHT_DIR].filter(Boolean)) {
     const require = createRequire(path.join(base, 'arshu-hackernews.cjs'));
     for (const name of ['playwright', 'playwright-core']) { try { return require(require.resolve(name)); } catch { /* next */ } }
   }
@@ -158,6 +165,7 @@ function loadPlaywright() {
 
 function findCostReader() {
   if (process.env.HN_COST_READER) return process.env.HN_COST_READER;
+  if (skillSession().costReader) return skillSession().costReader;
   if (process.env.ARSHU_COST_READER) return process.env.ARSHU_COST_READER;   // the launcher's: the script, or a tool binary that carries the reader
   for (let dir of [process.cwd(), HERE]) {
     for (let i = 0; i < 8; i++, dir = path.dirname(dir)) {
